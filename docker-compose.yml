@@ -1,0 +1,20 @@
+name: tarot-prod
+services:
+  tarot:
+    build: .
+    restart: unless-stopped
+    env_file: /home/ubuntu/.tarot-prod.env
+    volumes:
+      - /data/disk/projects/tarot-prod:/data
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=traefik-net"
+      - "traefik.http.routers.tarot.rule=Host(`tarot.maxime-she.site`)"
+      - "traefik.http.routers.tarot.entrypoints=websecure"
+      - "traefik.http.routers.tarot.tls=true"
+      - "traefik.http.routers.tarot.tls.certresolver=cloudflare"
+      - "traefik.http.services.tarot.loadbalancer.server.port=8011"
+    networks: [default,traefik-net]
+networks:
+  traefik-net:
+    external: true

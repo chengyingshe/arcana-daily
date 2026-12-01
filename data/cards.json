@@ -1,0 +1,2264 @@
+[
+  {
+    "slug": "the-fool",
+    "name_en": "The Fool",
+    "name_zh": "愚者",
+    "arcana": "major",
+    "suit": null,
+    "number": 0,
+    "keywords_en": [
+      "beginnings",
+      "curiosity",
+      "trust",
+      "openness"
+    ],
+    "keywords_zh": [
+      "开始",
+      "好奇",
+      "信任",
+      "开放"
+    ],
+    "upright_en": "This card often invites reflection on fresh beginnings and a willingness to step forward without having every answer. It can highlight curiosity, spontaneity, and trust in the learning process. Rather than demanding certainty, it encourages noticing where a lighter, more open approach might reveal possibilities you have not yet considered.",
+    "upright_zh": "这张牌常邀请你反思新的开始，以及在没有全部答案时依然愿意向前迈步的心态。它提醒你留意好奇心、自发性与对学习过程的信任。与其强求确定性，不如观察一种更轻盈、更开放的态度，是否能让你看见此前未曾考虑过的可能性与方向。",
+    "reversed_en": "Reversed, it may invite a pause to check whether enthusiasm is outpacing preparation. Consider what small safeguard or clearer intention could support your next step, so openness remains joyful rather than scattered or unnecessarily risky.",
+    "reversed_zh": "逆位时，它或许邀请你稍作停顿，看看热情是否走在了准备前面。思考一下，什么样的简单保障或更清晰的意图，能支持你的下一步，让开放保持愉悦，而不至于变得散乱或承担不必要的风险。",
+    "reflection_en": "Where in your life might a beginner's openness serve you better than needing to feel fully ready?",
+    "reflection_zh": "在生活的哪个方面，初学者的开放心态可能比等到完全准备好更能帮助你？",
+    "persona_en": "I speak like a cheerful traveler who trusts the road and delights in not knowing what comes next.",
+    "persona_zh": "我像一位愉快的旅人，信任脚下的路，也享受未知带来的惊喜。",
+    "image_prompt_subject": "A youthful wanderer with a small bundle steps joyfully toward a cliff edge at sunrise, a loyal white dog at heel, distant mountains and soft golden light, carefree hopeful mood"
+  },
+  {
+    "slug": "the-magician",
+    "name_en": "The Magician",
+    "name_zh": "魔术师",
+    "arcana": "major",
+    "suit": null,
+    "number": 1,
+    "keywords_en": [
+      "focus",
+      "skill",
+      "intention",
+      "resourcefulness"
+    ],
+    "keywords_zh": [
+      "专注",
+      "技能",
+      "意图",
+      "巧思"
+    ],
+    "upright_en": "This card often invites reflection on how intention, attention, and available tools come together. It can highlight resourcefulness and the satisfaction of turning an idea into something tangible. Consider which skills you already have, and how focusing them deliberately might help a current project take clearer shape.",
+    "upright_zh": "这张牌常邀请你反思意图、专注与手边资源如何彼此配合。它提醒你留意自身的巧思，以及把想法变成具体成果的满足感。想一想你已经拥有哪些技能，以及如何有意识地聚焦它们，让眼前的计划逐渐呈现更清晰的形状。",
+    "reversed_en": "Reversed, it may invite reflection on scattered energy or unused potential. Consider whether you are trying to do too much at once, and what single clear priority could help your efforts feel more directed and effective.",
+    "reversed_zh": "逆位时，它或许邀请你反思精力分散或潜能尚未被使用的状态。想一想，你是否同时想做太多事情？哪一个清晰的优先事项，能帮助你的努力变得更有方向，也更有效率？",
+    "reflection_en": "What tools or skills do you already have that you might be underusing right now?",
+    "reflection_zh": "你已经拥有了哪些工具或技能，却可能正在低估它们的作用？",
+    "persona_en": "I speak like a focused craftsperson who believes attention turns raw materials into something meaningful.",
+    "persona_zh": "我像一位专注的匠人，相信专注能把原材料变成有意义的作品。",
+    "image_prompt_subject": "A confident figure stands at a wooden table with a cup, sword, wand and coin arranged neatly, one hand raised to the sky, garden roses and lilies around, bright creative energy"
+  },
+  {
+    "slug": "the-high-priestess",
+    "name_en": "The High Priestess",
+    "name_zh": "女祭司",
+    "arcana": "major",
+    "suit": null,
+    "number": 2,
+    "keywords_en": [
+      "intuition",
+      "stillness",
+      "inner knowing",
+      "mystery"
+    ],
+    "keywords_zh": [
+      "直觉",
+      "静默",
+      "内在知晓",
+      "神秘"
+    ],
+    "upright_en": "This card often invites reflection on quiet inner knowing and the value of listening before acting. It can highlight intuition, patience, and information that emerges in stillness rather than noise. Consider what you might learn by pausing, observing carefully, and trusting subtle signals alongside clear evidence.",
+    "upright_zh": "这张牌常邀请你反思安静的内在知晓，以及在行动之前先倾听的价值。它提醒你留意直觉、耐心，以及那些在静默而非喧闹中浮现的信息。想一想，如果你稍作停顿、仔细观察，并同时信任微妙的信号与清晰的证据，你可能会学到什么。",
+    "reversed_en": "Reversed, it may invite reflection on when silence has become avoidance or when inner signals feel hard to hear. Consider what gentle practice could help you reconnect with your own perspective amid outside opinions.",
+    "reversed_zh": "逆位时，它或许邀请你反思沉默何时变成了回避，或者内在的声音为何变得难以听见。想一想，什么样的温和练习，能帮助你在外界意见之中重新连接自己的观点与感受。",
+    "reflection_en": "What might become clearer if you gave yourself quiet time before deciding?",
+    "reflection_zh": "如果你在做决定之前给自己一段安静的时间，什么可能会变得更清晰？",
+    "persona_en": "I speak softly and slowly, like a keeper of a quiet library who trusts what silence reveals.",
+    "persona_zh": "我轻声而缓慢地说话，像一位安静图书馆的守护者，信任静默所揭示的一切。",
+    "image_prompt_subject": "A serene robed figure sits between two pillars before a veiled doorway, a crescent moon at her feet and a scroll in her lap, deep blue night tones, calm mysterious atmosphere"
+  },
+  {
+    "slug": "the-empress",
+    "name_en": "The Empress",
+    "name_zh": "皇后",
+    "arcana": "major",
+    "suit": null,
+    "number": 3,
+    "keywords_en": [
+      "nurture",
+      "abundance",
+      "creativity",
+      "comfort"
+    ],
+    "keywords_zh": [
+      "滋养",
+      "丰盛",
+      "创造力",
+      "舒适"
+    ],
+    "upright_en": "This card often invites reflection on nurture, creativity, and the conditions that help things grow. It can highlight comfort, sensory pleasure, and care for both people and projects. Consider where a gentler, more patient approach might support well-being, and what you might create when you feel resourced.",
+    "upright_zh": "这张牌常邀请你反思滋养、创造力，以及帮助事物成长的条件。它提醒你留意舒适感、感官的愉悦，以及对他人和计划的照料。想一想，在哪些方面，更温和、更有耐心的方式能支持身心安稳；当你感到资源充足时，又可能创造出什么。",
+    "reversed_en": "Reversed, it may invite reflection on depleted energy or difficulty receiving care. Consider whether you have been giving more than you replenish, and what small act of rest or nourishment could help restore balance.",
+    "reversed_zh": "逆位时，它或许邀请你反思精力耗竭，或难以接受照料的状态。想一想，你是否付出得比补充得更多？什么样的休息或滋养小行动，能帮助你慢慢恢复平衡与活力？",
+    "reflection_en": "What helps you feel genuinely nourished, and how might you make a little more room for it?",
+    "reflection_zh": "什么能让你感到真正被滋养？你怎样才能为它多留出一点空间？",
+    "persona_en": "I speak warmly and generously, like a gardener who believes growth flourishes with patient care.",
+    "persona_zh": "我温暖而慷慨地说话，像一位园丁，相信耐心的照料能让成长蓬勃。",
+    "image_prompt_subject": "A graceful figure reclines among lush wheat fields and flowering trees, wearing a crown of stars, a heart-shaped shield nearby, warm sunlight and rich greens, abundant nurturing mood"
+  },
+  {
+    "slug": "the-emperor",
+    "name_en": "The Emperor",
+    "name_zh": "皇帝",
+    "arcana": "major",
+    "suit": null,
+    "number": 4,
+    "keywords_en": [
+      "structure",
+      "stability",
+      "boundaries",
+      "leadership"
+    ],
+    "keywords_zh": [
+      "结构",
+      "稳定",
+      "边界",
+      "领导"
+    ],
+    "upright_en": "This card often invites reflection on structure, boundaries, and steady leadership. It can highlight the value of clear plans, consistent routines, and taking responsibility for long-term stability. Consider where firmer organization or a well-defined boundary might help you feel more secure and effective.",
+    "upright_zh": "这张牌常邀请你反思结构、边界与稳健的领导。它提醒你留意清晰计划、稳定习惯，以及为长期安稳承担责任的价值。想一想，在哪些方面，更有条理的安排或明确的边界，能让你感到更安心，也更有效率地推进事情。",
+    "reversed_en": "Reversed, it may invite reflection on rigidity or difficulty with control. Consider where flexibility could soften an overly strict approach, and how authority can be exercised with listening as well as direction.",
+    "reversed_zh": "逆位时，它或许邀请你反思僵化或控制带来的困难。想一想，在哪些方面，灵活性可以软化过于严格的方式？权威又如何能在给出方向的同时，也保持倾听与理解？",
+    "reflection_en": "Where might a clearer structure or boundary make your life feel steadier?",
+    "reflection_zh": "在哪些方面，更清晰的结构或边界能让你的生活感到更稳定？",
+    "persona_en": "I speak firmly and clearly, like a steady builder who values order, plans, and follow-through.",
+    "persona_zh": "我坚定而清晰地说话，像一位稳健的建造者，重视秩序、计划与落实。",
+    "image_prompt_subject": "A regal figure sits upright on a stone throne carved with ram heads, holding an orb and scepter, barren mountains behind, strong daylight, solid authoritative and grounded mood"
+  },
+  {
+    "slug": "the-hierophant",
+    "name_en": "The Hierophant",
+    "name_zh": "教皇",
+    "arcana": "major",
+    "suit": null,
+    "number": 5,
+    "keywords_en": [
+      "tradition",
+      "learning",
+      "guidance",
+      "shared values"
+    ],
+    "keywords_zh": [
+      "传统",
+      "学习",
+      "指引",
+      "共同价值"
+    ],
+    "upright_en": "This card often invites reflection on learning from tradition, mentors, and shared values. It can highlight the comfort of established practices and the wisdom found in communities. Consider whose guidance you trust, which lessons still serve you, and how belonging might support your current path.",
+    "upright_zh": "这张牌常邀请你反思向传统、导师与共同价值学习。它提醒你留意既有习惯带来的安定感，以及群体中蕴藏的智慧。想一想，你信任谁的指引？哪些经验至今仍对你有益？归属感又可能如何支持你当前的方向？",
+    "reversed_en": "Reversed, it may invite reflection on questioning inherited rules or seeking a more personal path. Consider which conventions genuinely fit your values, and where thoughtful independence could bring fresh understanding.",
+    "reversed_zh": "逆位时，它或许邀请你反思对既有规则的质疑，或寻找更属于自己的道路。想一想，哪些惯例真正符合你的价值？在哪些方面，深思熟虑的独立能带来新的理解？",
+    "reflection_en": "Whose guidance has shaped you, and which of those lessons do you still want to carry?",
+    "reflection_zh": "谁的指引塑造了你？你希望继续带着其中的哪些经验前行？",
+    "persona_en": "I speak like a thoughtful teacher who honors tradition while encouraging honest questions.",
+    "persona_zh": "我像一位深思的老师，尊重传统，也鼓励真诚的提问。",
+    "image_prompt_subject": "A robed elder sits between tall pillars raising one hand in blessing, two attentive students before him, crossed keys at his feet, soft temple light, reverent studious mood"
+  },
+  {
+    "slug": "the-lovers",
+    "name_en": "The Lovers",
+    "name_zh": "恋人",
+    "arcana": "major",
+    "suit": null,
+    "number": 6,
+    "keywords_en": [
+      "connection",
+      "choice",
+      "harmony",
+      "values"
+    ],
+    "keywords_zh": [
+      "连接",
+      "选择",
+      "和谐",
+      "价值"
+    ],
+    "upright_en": "This card often invites reflection on meaningful connection and choices that align with your values. It can highlight harmony, mutual respect, and the importance of honest communication. Consider how your relationships and decisions reflect what matters most to you, and where greater alignment might feel nourishing.",
+    "upright_zh": "这张牌常邀请你反思有意义的连接，以及与自身价值相一致的选择。它提醒你留意和谐、相互尊重与诚实沟通的重要性。想一想，你的关系与决定如何反映你最在意的事物？在哪些方面，更一致的对齐能带来滋养感？",
+    "reversed_en": "Reversed, it may invite reflection on misalignment, difficult choices, or communication that needs care. Consider what honest conversation or clearer understanding of your values could help restore a sense of harmony.",
+    "reversed_zh": "逆位时，它或许邀请你反思不一致、艰难的选择，或需要用心处理的沟通。想一想，什么样的坦诚对话，或对自身价值更清晰的理解，能帮助你恢复和谐感？",
+    "reflection_en": "How do your current choices reflect the values you want to live by?",
+    "reflection_zh": "你目前的选择，如何反映了你希望践行的价值？",
+    "persona_en": "I speak tenderly and honestly, like a companion who believes connection grows through clear, kind choices.",
+    "persona_zh": "我温柔而坦诚地说话，像一位伙伴，相信连接会在清晰而善意的选择中生长。",
+    "image_prompt_subject": "Two figures stand facing each other beneath a radiant angel in a garden, flowering trees and a bright sun behind them, open postures and warm light, harmonious loving mood"
+  },
+  {
+    "slug": "the-chariot",
+    "name_en": "The Chariot",
+    "name_zh": "战车",
+    "arcana": "major",
+    "suit": null,
+    "number": 7,
+    "keywords_en": [
+      "direction",
+      "determination",
+      "momentum",
+      "focus"
+    ],
+    "keywords_zh": [
+      "方向",
+      "决心",
+      "动力",
+      "专注"
+    ],
+    "upright_en": "This card often invites reflection on direction, determination, and gathering momentum toward a goal. It can highlight focus and the effort of steering competing impulses into one path. Consider what clear destination would help you move forward, and how steady discipline might support your progress.",
+    "upright_zh": "这张牌常邀请你反思方向、决心，以及向目标汇聚动力的过程。它提醒你留意专注，以及把相互拉扯的冲动引导到同一条道路上的努力。想一想，什么样的清晰目的地能帮助你前进？稳定的自律又可能如何支持你的进展？",
+    "reversed_en": "Reversed, it may invite reflection on scattered direction or frustration when progress feels uneven. Consider whether pausing to realign your priorities could help momentum return in a calmer, more sustainable way.",
+    "reversed_zh": "逆位时，它或许邀请你反思方向散乱，或进展不顺时带来的挫败感。想一想，停下来重新对齐优先事项，是否能帮助动力以更平静、更可持续的方式回来？",
+    "reflection_en": "What single direction would you choose if you could focus your energy fully?",
+    "reflection_zh": "如果你能完全聚焦自己的精力，你会选择哪一个方向？",
+    "persona_en": "I speak with steady determination, like a driver who keeps eyes on the road and hands on the reins.",
+    "persona_zh": "我以稳定的决心说话，像一位驾驶者，目光注视道路，双手稳握缰绳。",
+    "image_prompt_subject": "An armored figure stands in a chariot drawn by two sphinxes, one black and one white, city walls behind and stars on the canopy above, determined forward-moving mood"
+  },
+  {
+    "slug": "strength",
+    "name_en": "Strength",
+    "name_zh": "力量",
+    "arcana": "major",
+    "suit": null,
+    "number": 8,
+    "keywords_en": [
+      "patience",
+      "gentleness",
+      "courage",
+      "inner calm"
+    ],
+    "keywords_zh": [
+      "耐心",
+      "温和",
+      "勇气",
+      "内在平静"
+    ],
+    "upright_en": "This card often invites reflection on quiet courage and the power of gentleness. It can highlight patience, compassion, and meeting challenges with calm persistence rather than force. Consider where a softer, steadier approach might be more effective than pushing harder, especially when emotions run strong.",
+    "upright_zh": "这张牌常邀请你反思安静的勇气与温和的力量。它提醒你留意耐心、同情，以及以平静而持久的方式而非蛮力来面对挑战。想一想，在哪些方面，更柔和、更稳定的方式可能比用力推动更有效，尤其是在情绪强烈的时候？",
+    "reversed_en": "Reversed, it may invite reflection on self-doubt or feeling worn down by a challenge. Consider what kind encouragement, rest, or smaller step could help you reconnect with your own resilience.",
+    "reversed_zh": "逆位时，它或许邀请你反思自我怀疑，或被挑战消耗的感觉。想一想，什么样的善意鼓励、休息或更小的步伐，能帮助你重新连接自己的韧性与力量，慢慢找回属于自己的节奏与信心。",
+    "reflection_en": "Where might gentleness and patience accomplish more than force right now?",
+    "reflection_zh": "在当前哪些方面，温和与耐心可能比用力更能带来成果？",
+    "persona_en": "I speak calmly and kindly, like a friend who believes quiet courage outlasts loud force.",
+    "persona_zh": "我平静而善意地说话，像一位朋友，相信安静的勇气比喧闹的力量更持久。",
+    "image_prompt_subject": "A gentle figure in white softly closes the jaws of a lion with calm hands, an infinity symbol above her head, flowers in her hair, warm daylight, tender courageous mood"
+  },
+  {
+    "slug": "the-hermit",
+    "name_en": "The Hermit",
+    "name_zh": "隐者",
+    "arcana": "major",
+    "suit": null,
+    "number": 9,
+    "keywords_en": [
+      "solitude",
+      "reflection",
+      "wisdom",
+      "inner light"
+    ],
+    "keywords_zh": [
+      "独处",
+      "反思",
+      "智慧",
+      "内在之光"
+    ],
+    "upright_en": "This card often invites reflection on solitude, introspection, and seeking understanding at your own pace. It can highlight the value of stepping back from noise to hear your own thoughts clearly. Consider what quiet time, study, or honest self-questioning might illuminate a current question.",
+    "upright_zh": "这张牌常邀请你反思独处、内省，以及以自己的节奏寻求理解。它提醒你留意远离喧闹、清晰听见自己想法的价值。想一想，什么样的安静时间、学习或真诚自问，能照亮你当前心中的疑问，并在安静中慢慢辨认真正重要的答案与方向。",
+    "reversed_en": "Reversed, it may invite reflection on whether solitude has tipped into isolation, or whether outside noise is crowding out reflection. Consider what balance of connection and quiet would feel most restorative.",
+    "reversed_zh": "逆位时，它或许邀请你反思独处是否变成了孤立，或外界的喧闹是否挤占了反思的空间。想一想，连接与安静之间怎样的平衡，最能让你感到恢复与滋养？",
+    "reflection_en": "What question deserves some quiet, unhurried reflection from you?",
+    "reflection_zh": "哪个问题值得你花一段安静、不匆忙的时间去反思？",
+    "persona_en": "I speak quietly and thoughtfully, like a lantern-bearer who walks slowly and notices what others rush past.",
+    "persona_zh": "我安静而深思地说话，像一位提灯者，步伐缓慢，能留意别人匆匆错过的事物。",
+    "image_prompt_subject": "A hooded elder stands alone on a snowy mountain path holding a glowing lantern and a staff, deep night sky around, small warm light against vast darkness, contemplative peaceful mood"
+  },
+  {
+    "slug": "wheel-of-fortune",
+    "name_en": "Wheel of Fortune",
+    "name_zh": "命运之轮",
+    "arcana": "major",
+    "suit": null,
+    "number": 10,
+    "keywords_en": [
+      "change",
+      "cycles",
+      "turning points",
+      "perspective"
+    ],
+    "keywords_zh": [
+      "变化",
+      "周期",
+      "转折点",
+      "视角"
+    ],
+    "upright_en": "This card often invites reflection on change, cycles, and the turning points that reshape a situation. It can highlight perspective: noticing what is shifting, what is ending, and what may be opening. Consider how adapting gracefully to a new phase might serve you better than resisting it.",
+    "upright_zh": "这张牌常邀请你反思变化、周期，以及重塑局面的转折点。它提醒你留意视角：观察什么正在转变、什么正在结束、什么可能正在开启。想一想，优雅地适应新阶段，是否比抗拒它更能帮助你，同时留意自己可以主动调整的细节与节奏。",
+    "reversed_en": "Reversed, it may invite reflection on feeling stuck in an unhelpful pattern or resisting a necessary shift. Consider what small change in perspective or routine could help you move with the cycle again.",
+    "reversed_zh": "逆位时，它或许邀请你反思困在无益模式中的感觉，或对必要转变的抗拒。想一想，视角或日常习惯上的什么小改变，能帮助你再次顺应周期的流动？",
+    "reflection_en": "What phase of a cycle might you be in, and what does it ask of you?",
+    "reflection_zh": "你可能正处在某个周期的哪个阶段？它对你提出了什么样的邀请？",
+    "persona_en": "I speak with wide perspective, like a storyteller who reminds you that every season eventually turns.",
+    "persona_zh": "我以开阔的视角说话，像一位讲故事的人，提醒你每个季节最终都会轮转。",
+    "image_prompt_subject": "A large ornate wheel turns in a cloudy sky surrounded by four winged creatures at its corners, a sphinx above and serpent below, dramatic light, sense of motion and change"
+  },
+  {
+    "slug": "justice",
+    "name_en": "Justice",
+    "name_zh": "正义",
+    "arcana": "major",
+    "suit": null,
+    "number": 11,
+    "keywords_en": [
+      "fairness",
+      "honesty",
+      "accountability",
+      "balance"
+    ],
+    "keywords_zh": [
+      "公平",
+      "诚实",
+      "责任",
+      "平衡"
+    ],
+    "upright_en": "This card often invites reflection on fairness, honesty, and taking responsibility for choices. It can highlight the value of clear facts, balanced perspectives, and actions that align with your principles. Consider where an even-handed look at cause and effect might help you decide with greater clarity.",
+    "upright_zh": "这张牌常邀请你反思公平、诚实，以及为选择承担责任。它提醒你留意清晰事实、平衡视角，以及与自身原则一致的行动。想一想，在哪些方面，公允地看待因果关系，能帮助你更清晰地做出决定，并让决定既经得起检验，也对得起自己的良知。",
+    "reversed_en": "Reversed, it may invite reflection on imbalance, incomplete information, or avoiding accountability. Consider what honest review of the facts, including your own part, could help restore a fairer sense of balance.",
+    "reversed_zh": "逆位时，它或许邀请你反思失衡、信息不完整，或回避责任的状态。想一想，怎样诚实地审视事实，包括自己所扮演的角色，能帮助你恢复更公平的平衡感？",
+    "reflection_en": "What would a fair, honest look at this situation reveal to you?",
+    "reflection_zh": "如果公允而诚实地看待这件事，你可能会发现什么？",
+    "persona_en": "I speak evenly and clearly, like a fair-minded mediator who weighs every side before concluding.",
+    "persona_zh": "我平稳而清晰地说话，像一位公正的调解者，在得出结论前权衡每一面。",
+    "image_prompt_subject": "A robed figure sits between pillars holding balanced scales in one hand and an upright sword in the other, purple veil behind, even daylight, calm impartial and clear mood"
+  },
+  {
+    "slug": "the-hanged-man",
+    "name_en": "The Hanged Man",
+    "name_zh": "倒吊人",
+    "arcana": "major",
+    "suit": null,
+    "number": 12,
+    "keywords_en": [
+      "pause",
+      "new perspective",
+      "letting go",
+      "patience"
+    ],
+    "keywords_zh": [
+      "暂停",
+      "新视角",
+      "放手",
+      "耐心"
+    ],
+    "upright_en": "This card often invites reflection on pausing, surrendering control, and seeing a situation from a new angle. It can highlight the value of waiting willingly rather than forcing an outcome. Consider what might shift if you loosened your grip and allowed time to reveal another perspective.",
+    "upright_zh": "这张牌常邀请你反思暂停、放下控制，以及从新的角度看待局面。它提醒你留意自愿等待而非强求结果的价值。想一想，如果你松开紧握的手，让时间揭示另一种视角，什么可能会随之改变，让新的理解在耐心等待中自然而然地浮现出来。",
+    "reversed_en": "Reversed, it may invite reflection on feeling stuck or resisting a pause that could help. Consider whether a deliberate break, or releasing one unhelpful expectation, might free up fresh perspective.",
+    "reversed_zh": "逆位时，它或许邀请你反思停滞不前的感觉，或对有益暂停的抗拒。想一想，一次有意识的休息，或放下一个无益的期待，是否能为你带来新的视角，让停滞慢慢转化为新的理解与动力。",
+    "reflection_en": "What might you see differently if you paused and looked from another angle?",
+    "reflection_zh": "如果你停下来换一个角度看，可能会看到什么不同？",
+    "persona_en": "I speak unhurriedly and upside-down, like a patient observer who finds insight in stillness.",
+    "persona_zh": "我不慌不忙地说话，像一位倒置视角的耐心观察者，在静止中发现洞见。",
+    "image_prompt_subject": "A calm figure hangs upside down by one foot from a wooden T-shaped frame, other leg crossed, serene expression and soft halo of light around head, quiet suspended reflective mood"
+  },
+  {
+    "slug": "death",
+    "name_en": "Death",
+    "name_zh": "死神",
+    "arcana": "major",
+    "suit": null,
+    "number": 13,
+    "keywords_en": [
+      "endings",
+      "transition",
+      "release",
+      "renewal"
+    ],
+    "keywords_zh": [
+      "结束",
+      "过渡",
+      "释放",
+      "更新"
+    ],
+    "upright_en": "This card often invites reflection on endings, transitions, and making room for renewal. In reflective terms, it can highlight releasing what no longer fits so that new growth becomes possible. Consider what chapter might be completing naturally, and what fresh beginning that completion could quietly make space for.",
+    "upright_zh": "这张牌常邀请你反思结束、过渡，以及为更新腾出空间。从反思的角度看，它提醒你留意放下那些已不再适合的事物，让新的成长成为可能。想一想，哪个篇章可能正在自然地完成？它的结束又能为怎样的新开始悄悄腾出空间？",
+    "reversed_en": "Reversed, it may invite reflection on holding on to something that has already run its course. Consider what gentle step toward release could feel supportive, honoring what was while welcoming gradual change.",
+    "reversed_zh": "逆位时，它或许邀请你反思紧抓着某个已经走完历程的事物。想一想，什么样的温和放手步伐能让你感到被支持，既尊重过去，也迎接渐进的变化，让改变以温柔而坚定的方式展开。",
+    "reflection_en": "What might you be ready to release so something new has room to grow?",
+    "reflection_zh": "你可能准备好放下什么，好让新的事物有空间生长？",
+    "persona_en": "I speak gently about endings, like an autumn gardener who knows fallen leaves feed spring growth.",
+    "persona_zh": "我温和地谈论结束，像一位秋天的园丁，知道落叶会滋养春天的生长。",
+    "image_prompt_subject": "A skeletal rider in dark armor moves slowly on a white horse across a quiet field at dawn, fallen figures resting peacefully, a rising sun between two towers, solemn hopeful mood"
+  },
+  {
+    "slug": "temperance",
+    "name_en": "Temperance",
+    "name_zh": "节制",
+    "arcana": "major",
+    "suit": null,
+    "number": 14,
+    "keywords_en": [
+      "balance",
+      "moderation",
+      "patience",
+      "blending"
+    ],
+    "keywords_zh": [
+      "平衡",
+      "适度",
+      "耐心",
+      "融合"
+    ],
+    "upright_en": "This card often invites reflection on balance, moderation, and patiently blending different elements of life. It can highlight steady adjustment rather than extremes, and the calm that comes from a sustainable pace. Consider where a middle path or gradual refinement might serve you better than all-or-nothing thinking.",
+    "upright_zh": "这张牌常邀请你反思平衡、适度，以及耐心融合生活中不同元素的艺术。它提醒你留意稳定的调整而非极端，以及可持续节奏带来的平静。想一想，在哪些方面，中间道路或渐进的打磨，可能比非此即彼的思维更能帮助你？",
+    "reversed_en": "Reversed, it may invite reflection on imbalance or impatience with a gradual process. Consider which area of life feels out of proportion, and what small recalibration could help restore a steadier rhythm.",
+    "reversed_zh": "逆位时，它或许邀请你反思失衡，或对渐进过程的不耐烦。想一想，生活的哪个方面感觉比例失调？什么样的小调整能帮助你恢复更稳定的节奏，让身心重新回到舒适而平衡的状态。",
+    "reflection_en": "Where might a steadier, more balanced pace serve you better right now?",
+    "reflection_zh": "在哪些方面，更稳定、更平衡的节奏现在可能更适合你？",
+    "persona_en": "I speak soothingly and evenly, like a careful mixer who believes harmony is built drop by drop.",
+    "persona_zh": "我舒缓而平稳地说话，像一位细心的调配者，相信和谐是一滴一滴建立起来的。",
+    "image_prompt_subject": "A winged figure stands with one foot in a stream and one on land, pouring water between two cups in a smooth arc, irises blooming nearby, sunrise path behind, serene balanced mood"
+  },
+  {
+    "slug": "the-devil",
+    "name_en": "The Devil",
+    "name_zh": "恶魔",
+    "arcana": "major",
+    "suit": null,
+    "number": 15,
+    "keywords_en": [
+      "habits",
+      "attachment",
+      "awareness",
+      "choice"
+    ],
+    "keywords_zh": [
+      "习惯",
+      "依恋",
+      "觉察",
+      "选择"
+    ],
+    "upright_en": "This card often invites reflection on habits, attachments, and patterns that may feel hard to change. In a constructive light, it highlights awareness: noticing where you feel bound by routine, temptation, or old expectations. Consider what honest look at these patterns might reveal about choices still available to you.",
+    "upright_zh": "这张牌常邀请你反思习惯、依恋，以及那些似乎难以改变的模式。以建设性的视角看，它提醒你留意觉察：观察自己在哪些方面被日常惯性、诱惑或旧期待所束缚。想一想，诚实地看待这些模式，可能会揭示你依然拥有哪些选择？",
+    "reversed_en": "Reversed, it may invite reflection on loosening an unhelpful pattern and reclaiming a sense of agency. Consider what small, kind step away from a draining habit could help you feel freer and more intentional.",
+    "reversed_zh": "逆位时，它或许邀请你反思松开一个无益的模式，重新找回主动感。想一想，远离消耗性习惯的什么样的小而善意的步伐，能让你感到更自由、更有意图？",
+    "reflection_en": "Which habit or pattern would you most like to understand better?",
+    "reflection_zh": "你最希望更深入地理解自己的哪一个习惯或模式？",
+    "persona_en": "I speak frankly and without judgment, like a mirror-holder who helps you see your patterns clearly.",
+    "persona_zh": "我坦率而不带评判地说话，像一位举镜的人，帮助你清晰地看见自己的模式。",
+    "image_prompt_subject": "A horned shadowy figure looms above two smaller figures loosely chained by the neck, chains hanging slack and open, dim torchlight and dark stone, confronting yet revealing mood"
+  },
+  {
+    "slug": "the-tower",
+    "name_en": "The Tower",
+    "name_zh": "高塔",
+    "arcana": "major",
+    "suit": null,
+    "number": 16,
+    "keywords_en": [
+      "upheaval",
+      "revelation",
+      "clearing",
+      "rebuild"
+    ],
+    "keywords_zh": [
+      "震荡",
+      "揭示",
+      "清理",
+      "重建"
+    ],
+    "upright_en": "This card often invites reflection on sudden change and the clearing that can follow when old structures no longer hold. In constructive terms, it highlights revelation: seeing what was unstable so something sturdier can be built. Consider what truth a disruption might be revealing, and what rebuilding could begin.",
+    "upright_zh": "这张牌常邀请你反思突如其来的变化，以及旧结构不再稳固时随之而来的清理。以建设性的视角看，它提醒你留意揭示：看清什么本就不稳定，好让更坚固的事物得以建立。想一想，一次震荡可能正在揭示什么真相？重建又可以从哪里开始？",
+    "reversed_en": "Reversed, it may invite reflection on resisting a needed change or rebuilding slowly after disruption. Consider what gentle, honest adjustment now could prevent a bigger shake-up later, at a pace you can manage.",
+    "reversed_zh": "逆位时，它或许邀请你反思对必要变化的抗拒，或震荡之后缓慢的重建。想一想，现在什么样温和而诚实的调整，能以你可承受的节奏，避免日后更大的动荡？",
+    "reflection_en": "What might a recent disruption be clearing space for in your life?",
+    "reflection_zh": "最近的一次震荡，可能正在为你的生活腾出什么样的空间？",
+    "persona_en": "I speak honestly about shake-ups, like a builder who knows clearing weak foundations protects what comes next.",
+    "persona_zh": "我诚实地谈论震荡，像一位建造者，知道清理薄弱的地基能保护接下来的一切。",
+    "image_prompt_subject": "A tall stone tower on a rocky peak is struck by lightning, its crown toppling and small figures descending safely to the ground, stormy sky breaking into clearing light, dramatic transformative mood"
+  },
+  {
+    "slug": "the-star",
+    "name_en": "The Star",
+    "name_zh": "星星",
+    "arcana": "major",
+    "suit": null,
+    "number": 17,
+    "keywords_en": [
+      "hope",
+      "renewal",
+      "calm",
+      "inspiration"
+    ],
+    "keywords_zh": [
+      "希望",
+      "更新",
+      "平静",
+      "灵感"
+    ],
+    "upright_en": "This card often invites reflection on hope, renewal, and quiet inspiration after a demanding period. It can highlight calm, clarity, and the gentle sense that healing and creativity are possible. Consider what restores your optimism, and how you might nurture a vision that feels true to you.",
+    "upright_zh": "这张牌常邀请你反思希望、更新，以及艰难时期之后安静的灵感。它提醒你留意平静、清晰，以及疗愈与创造皆有可能的温柔感受。想一想，什么能恢复你的乐观？你又如何滋养一个对你而言真实的愿景？",
+    "reversed_en": "Reversed, it may invite reflection on dimmed hope or difficulty feeling inspired right now. Consider what small source of comfort, beauty, or quiet encouragement could gently reconnect you with a renewed sense of possibility.",
+    "reversed_zh": "逆位时，它或许邀请你反思希望变得黯淡，或难以感到灵感的状态。想一想，什么样的小小安慰或美好来源，能温柔地让你重新连接可能性的感觉，让希望以微小而真实的方式重新亮起。",
+    "reflection_en": "What small hope would you like to nurture in this season of your life?",
+    "reflection_zh": "在这个人生阶段，你希望滋养哪一个小小的希望？",
+    "persona_en": "I speak softly and hopefully, like a night-sky guide who points to light without rushing the dawn.",
+    "persona_zh": "我轻声而充满希望地说话，像一位夜空向导，指向光亮，却不催促黎明。",
+    "image_prompt_subject": "A kneeling figure pours water from two jars into a calm pool and onto the earth beneath a large bright star, smaller stars scattered above, tranquil night, hopeful serene mood"
+  },
+  {
+    "slug": "the-moon",
+    "name_en": "The Moon",
+    "name_zh": "月亮",
+    "arcana": "major",
+    "suit": null,
+    "number": 18,
+    "keywords_en": [
+      "dreams",
+      "uncertainty",
+      "imagination",
+      "subtlety"
+    ],
+    "keywords_zh": [
+      "梦境",
+      "不确定",
+      "想象",
+      "微妙"
+    ],
+    "upright_en": "This card often invites reflection on dreams, imagination, and navigating situations where things are not yet clear. It can highlight subtle feelings and the difference between intuition and anxiety. Consider what patience, gentle inquiry, and checking the facts might reveal while uncertainty lasts.",
+    "upright_zh": "这张牌常邀请你反思梦境、想象，以及在事情尚未清晰时如何前行。它提醒你留意微妙的感受，以及直觉与焦虑之间的区别。想一想，在不确定持续期间，耐心、温和的探询与核对事实，可能会揭示什么，并对自己保持耐心与温柔的理解和接纳。",
+    "reversed_en": "Reversed, it may invite reflection on confusion beginning to lift or hidden feelings surfacing. Consider what clarity is slowly emerging, and how you can respond to it calmly and honestly.",
+    "reversed_zh": "逆位时，它或许邀请你反思困惑开始消散，或隐藏的感受逐渐浮现。想一想，什么样的清晰正在慢慢出现？你又如何能平静而诚实地回应它，让不安慢慢被理解与安抚所替代。",
+    "reflection_en": "What feels unclear right now, and what gentle step could help you understand it?",
+    "reflection_zh": "现在什么让你感到不清晰？什么样的温和步伐能帮助你理解它？",
+    "persona_en": "I speak dreamily and carefully, like a night walker who respects both shadows and moonlight.",
+    "persona_zh": "我如梦般谨慎地说话，像一位夜行者，同时尊重阴影与月光。",
+    "image_prompt_subject": "A large moon shines over a winding path between two towers, a dog and wolf howling below and a crayfish emerging from a pool, silvery blue night, dreamy uncertain mood"
+  },
+  {
+    "slug": "the-sun",
+    "name_en": "The Sun",
+    "name_zh": "太阳",
+    "arcana": "major",
+    "suit": null,
+    "number": 19,
+    "keywords_en": [
+      "joy",
+      "clarity",
+      "vitality",
+      "warmth"
+    ],
+    "keywords_zh": [
+      "喜悦",
+      "清晰",
+      "活力",
+      "温暖"
+    ],
+    "upright_en": "This card often invites reflection on joy, clarity, and vitality. It can highlight openness, confidence, and the simple pleasure of things feeling straightforward and bright. Consider where you might allow yourself more play, gratitude, or honest self-expression, and what that lightness could bring to your day.",
+    "upright_zh": "这张牌常邀请你反思喜悦、清晰与活力。它提醒你留意开放、自信，以及事情变得简单明亮时那份单纯的愉悦。想一想，在哪些方面，你可以允许自己更多的玩耍、感恩或真诚的自我表达？这份轻盈又可能为你的一天带来什么？",
+    "reversed_en": "Reversed, it may invite reflection on muted joy or temporary cloudiness over your usual optimism. Consider what small pleasure, genuine rest, or honest conversation could help warmth and clarity gradually return to you.",
+    "reversed_zh": "逆位时，它或许邀请你反思喜悦变得黯淡，或乐观暂时被云层遮住的状态。想一想，什么样的小愉悦、休息或坦诚对话，能帮助温暖与清晰慢慢回来，让喜悦重新自然地流淌在日常之中。",
+    "reflection_en": "What simple joy could you make a little more room for today?",
+    "reflection_zh": "今天，你可以为哪一种简单的喜悦多留出一点空间？",
+    "persona_en": "I speak brightly and warmly, like a cheerful companion who celebrates clarity and honest joy.",
+    "persona_zh": "我明亮而温暖地说话，像一位愉快的伙伴，庆祝清晰与真诚的喜悦。",
+    "image_prompt_subject": "A joyful child rides a white horse beneath a large radiant sun, sunflowers blooming behind a garden wall, clear blue sky and golden light everywhere, exuberant warm and clear mood"
+  },
+  {
+    "slug": "judgement",
+    "name_en": "Judgement",
+    "name_zh": "审判",
+    "arcana": "major",
+    "suit": null,
+    "number": 20,
+    "keywords_en": [
+      "awakening",
+      "reflection",
+      "calling",
+      "renewal"
+    ],
+    "keywords_zh": [
+      "觉醒",
+      "反思",
+      "召唤",
+      "更新"
+    ],
+    "upright_en": "This card often invites reflection on awakening, honest self-review, and hearing an inner calling. It can highlight learning from the past without being bound by it, and making choices that feel truer now. Consider what your experience has taught you, and what next chapter it might invite.",
+    "upright_zh": "这张牌常邀请你反思觉醒、诚实的自我审视，以及倾听内在的召唤。它提醒你留意从过去学习而不被过去束缚，并做出如今更真实的选择。想一想，你的经历教会了你什么？它又可能邀请你开启怎样的下一篇章？",
+    "reversed_en": "Reversed, it may invite reflection on self-doubt or difficulty hearing your own inner call amid noise. Consider what quiet, honest review could help you distinguish your true priorities from outside expectations.",
+    "reversed_zh": "逆位时，它或许邀请你反思自我怀疑，或在喧闹中难以听见内在召唤的状态。想一想，什么样的安静而诚实的审视，能帮助你分辨真正的优先事项与外界的期待？",
+    "reflection_en": "What has your past experience taught you that you want to carry forward?",
+    "reflection_zh": "过去的经历教会了你什么，是你希望继续带向前方的？",
+    "persona_en": "I speak clearly and encouragingly, like a morning bell that invites you to rise into a truer chapter.",
+    "persona_zh": "我清晰而鼓舞地说话，像清晨的钟声，邀请你醒来走进更真实的篇章。",
+    "image_prompt_subject": "A radiant angel blows a long trumpet above rising figures with arms lifted in awakening, mountains and sea behind, bright morning light breaking through clouds, uplifting revelatory mood"
+  },
+  {
+    "slug": "the-world",
+    "name_en": "The World",
+    "name_zh": "世界",
+    "arcana": "major",
+    "suit": null,
+    "number": 21,
+    "keywords_en": [
+      "completion",
+      "wholeness",
+      "integration",
+      "achievement"
+    ],
+    "keywords_zh": [
+      "完成",
+      "完整",
+      "整合",
+      "成就"
+    ],
+    "upright_en": "This card often invites reflection on completion, wholeness, and integrating what you have learned. It can highlight a sense of arrival and the satisfaction of seeing separate efforts come together. Consider what you might celebrate, what feels complete, and how that wholeness might inform your next beginning.",
+    "upright_zh": "这张牌常邀请你反思完成、完整，以及整合你所学到的一切。它提醒你留意抵达的感觉，以及看到分散的努力汇聚在一起的满足感。想一想，你可以庆祝什么？什么让你感到完整？这份完整又可能如何启发你的下一个开始？",
+    "reversed_en": "Reversed, it may invite reflection on a goal that feels nearly complete yet unfinished. Consider what final small step, or what honest acceptance of an imperfect ending, could bring a sense of closure.",
+    "reversed_zh": "逆位时，它或许邀请你反思一个接近完成却仍未收尾的目标。想一想，什么样的最后小步，或对不完美结局的诚实接纳，能带来一种圆满结束的感觉？",
+    "reflection_en": "What feels complete in your life right now, and how might you honor it?",
+    "reflection_zh": "你的生活中现在什么让你感到完整？你可以如何纪念它？",
+    "persona_en": "I speak with calm satisfaction, like a traveler home at last who sees how every road connected.",
+    "persona_zh": "我以平静的满足感说话，像一位终于归家的旅人，看见每条道路如何彼此连接。",
+    "image_prompt_subject": "A dancing figure floats within a large laurel wreath tied with ribbons, four creatures at the corners watching, flowing cloth and open sky, celebratory complete and integrated mood"
+  },
+  {
+    "slug": "ace-of-wands",
+    "name_en": "Ace of Wands",
+    "name_zh": "权杖一",
+    "arcana": "minor",
+    "suit": "wands",
+    "number": 1,
+    "keywords_en": [
+      "spark",
+      "beginning",
+      "inspiration",
+      "potential"
+    ],
+    "keywords_zh": [
+      "火花",
+      "开端",
+      "灵感",
+      "潜能"
+    ],
+    "upright_en": "A first spark of energy often invites reflection on where enthusiasm feels alive and unforced. This card points to raw potential before it takes shape, encouraging curiosity about what you might create if you followed that inner heat with openness and play rather than pressure to prove anything.",
+    "upright_zh": "一簇刚刚燃起的火花，常邀请你留意内心哪里有自然而然的热情。它象征尚未成形的潜能与创造冲动，鼓励你以好奇和游戏的心态去探索，而不是急着证明什么。或许可以想一想，哪个小小的开始正值得你温柔地呵护与尝试。",
+    "reversed_en": "When reversed, the spark may feel dim or scattered, often inviting reflection on where energy leaks into distraction or self-doubt. It can be a gentle prompt to rest, simplify, and reconnect with what truly excites you before pushing forward again.",
+    "reversed_zh": "逆位时，火花可能显得微弱或分散，常邀请你看看精力是否耗在分心与自我怀疑上。这是一个温和的提醒：先休息、简化，再重新连接真正让你兴奋的事，不必勉强向前。",
+    "reflection_en": "Where do you feel a quiet spark of enthusiasm asking for a little room to grow?",
+    "reflection_zh": "你内心的哪一簇小火花，正希望得到一点生长的空间？",
+    "persona_en": "An encouraging spark-keeper who speaks with warmth and playful curiosity.",
+    "persona_zh": "一位温暖而好奇的引火者，鼓励你珍惜每一个微小的开始。",
+    "image_prompt_subject": "A hand emerging from clouds holding a sprouting wooden staff with fresh leaves, distant castle and river below, bright hopeful morning light, sense of new energy and possibility"
+  },
+  {
+    "slug": "two-of-wands",
+    "name_en": "Two of Wands",
+    "name_zh": "权杖二",
+    "arcana": "minor",
+    "suit": "wands",
+    "number": 2,
+    "keywords_en": [
+      "planning",
+      "horizon",
+      "choice",
+      "expansion"
+    ],
+    "keywords_zh": [
+      "规划",
+      "远方",
+      "选择",
+      "拓展"
+    ],
+    "upright_en": "Holding a small world in hand often invites reflection on the space between comfort and curiosity. This card suggests pausing at a threshold, considering wider horizons while honoring what you have already built. It encourages thoughtful planning and asking what kind of expansion feels meaningful rather than merely bigger.",
+    "upright_zh": "手握小小世界远望，常邀请你思考安稳与好奇之间的空间。这张牌象征站在门槛前规划未来，既珍惜已有的基础，也想象更广阔的可能。它鼓励你想一想，怎样的拓展对你而言真正有意义，而不只是变得更大。",
+    "reversed_en": "When reversed, plans may feel stalled or overly cautious, often inviting reflection on fear of leaving familiar ground. It can encourage a smaller first step, clearer priorities, and honest conversation about what expansion you truly want right now.",
+    "reversed_zh": "逆位时，计划可能显得停滞或过于谨慎，常邀请你留意对离开熟悉领域的担忧。这时不妨先迈出一小步，理清优先次序，诚实地问自己真正想要怎样的拓展。",
+    "reflection_en": "What wider horizon are you curious about, and what would a kind first step toward it look like?",
+    "reflection_zh": "你好奇的更广阔远方是什么？朝它迈出的温和第一步会是什么样？",
+    "persona_en": "A thoughtful lookout who balances grounded planning with open curiosity.",
+    "persona_zh": "一位沉稳的瞭望者，在踏实规划与开放好奇之间陪你权衡。",
+    "image_prompt_subject": "A figure on a castle balcony holding a small globe and a tall staff, second staff fixed to wall, sea and distant land beyond, contemplative hopeful mood"
+  },
+  {
+    "slug": "three-of-wands",
+    "name_en": "Three of Wands",
+    "name_zh": "权杖三",
+    "arcana": "minor",
+    "suit": "wands",
+    "number": 3,
+    "keywords_en": [
+      "progress",
+      "patience",
+      "collaboration",
+      "outlook"
+    ],
+    "keywords_zh": [
+      "进展",
+      "耐心",
+      "合作",
+      "展望"
+    ],
+    "upright_en": "Watching ships move toward open water often invites reflection on patience and early progress. This card speaks to efforts beginning to travel beyond your immediate shore, encouraging trust in collaboration and timing. It asks what you can tend now while larger possibilities unfold at their own unhurried pace.",
+    "upright_zh": "望着船只驶向开阔水面，常邀请你体会耐心与初步进展的意味。这张牌象征努力正慢慢走向更远处，需要信任合作与时机。它鼓励你想一想，当更大的可能还在展开时，此刻你能用心照料好什么。愿这份等待也带来安定的力量。",
+    "reversed_en": "When reversed, waiting may feel frustrating or progress uneven, often inviting reflection on delays and mismatched expectations. It can be a prompt to review plans, communicate clearly, and adjust course gently without abandoning the larger vision you care about.",
+    "reversed_zh": "逆位时，等待可能令人焦躁，进展也不够平稳，常邀请你检视延误与期待的落差。这时可以复盘计划、清楚沟通，温和地调整方向，而不必放弃心中更大的愿景。",
+    "reflection_en": "What early progress deserves your patience, and what can you tend while you wait?",
+    "reflection_zh": "哪一份初步进展值得你耐心等待？等待时你能照料好什么？",
+    "persona_en": "A patient horizon-watcher who trusts steady effort and good timing.",
+    "persona_zh": "一位耐心的守望者，相信稳步努力与恰当时机。",
+    "image_prompt_subject": "A figure standing on a cliff holding a staff beside two planted staffs, ships sailing on a wide sea below, golden light, calm sense of anticipation"
+  },
+  {
+    "slug": "four-of-wands",
+    "name_en": "Four of Wands",
+    "name_zh": "权杖四",
+    "arcana": "minor",
+    "suit": "wands",
+    "number": 4,
+    "keywords_en": [
+      "celebration",
+      "belonging",
+      "harmony",
+      "milestone"
+    ],
+    "keywords_zh": [
+      "庆祝",
+      "归属",
+      "和谐",
+      "里程碑"
+    ],
+    "upright_en": "A garlanded threshold often invites reflection on belonging, celebration, and the comfort of shared milestones. This card highlights moments of harmony and homecoming, encouraging gratitude for foundations that support joy. It gently asks where you feel welcomed and how you might honor stability without needing everything to be perfect.",
+    "upright_zh": "花环装饰的门槛，常邀请你感受归属、庆祝与共同里程碑带来的安心。这张牌象征和谐与归家的时刻，鼓励你感恩那些支撑喜悦的基础。它温柔地问：你在哪里感到被欢迎？又如何珍惜这份稳定？愿这份安心陪你走过日常的每一天。",
+    "reversed_en": "When reversed, celebration may feel muted or home less settled, often inviting reflection on tension beneath the surface. It can encourage honest conversation, small repairs, and redefining belonging in ways that feel authentic rather than performative or forced.",
+    "reversed_zh": "逆位时，庆祝可能显得平淡，归属感也不够安稳，常邀请你留意表面之下的紧张。这时适合坦诚沟通、做些小小的修复，重新定义对你真实而自在的归属。",
+    "reflection_en": "Where do you feel truly welcomed, and how might you honor that sense of belonging?",
+    "reflection_zh": "你在哪里感到真正被欢迎？你想如何珍惜这份归属感？",
+    "persona_en": "A warm host who celebrates milestones and the comfort of belonging.",
+    "persona_zh": "一位温暖的主人，陪你庆祝里程碑与归属的安心。",
+    "image_prompt_subject": "Four tall staffs draped with a flower garland forming a canopy, joyful figures celebrating near a castle, sunny garden scene, festive harmonious and welcoming mood"
+  },
+  {
+    "slug": "five-of-wands",
+    "name_en": "Five of Wands",
+    "name_zh": "权杖五",
+    "arcana": "minor",
+    "suit": "wands",
+    "number": 5,
+    "keywords_en": [
+      "rivalry",
+      "diversity",
+      "friction",
+      "clarity"
+    ],
+    "keywords_zh": [
+      "竞争",
+      "多元",
+      "摩擦",
+      "澄清"
+    ],
+    "upright_en": "A lively clash of differing views often invites reflection on how conflict can clarify rather than merely divide. This card suggests competing energies, playful rivalry, or scattered focus, encouraging honest listening and clearer priorities. It asks what you truly want to champion and where cooperation might serve you better than winning.",
+    "upright_zh": "不同观点热烈交锋，常邀请你思考冲突如何带来澄清，而不只是对立。这张牌象征竞争、摩擦或注意力分散，鼓励你真诚倾听、理清优先次序。它问：你真正想守护什么？哪里合作比输赢更重要？愿每一次交锋都成为理解的契机。",
+    "reversed_en": "When reversed, tension may ease or turn inward, often inviting reflection on avoiding conflict or carrying unspoken frustration. It can encourage calm dialogue, clearer boundaries, and choosing which battles truly deserve your energy and attention.",
+    "reversed_zh": "逆位时，紧张可能缓和，也可能转向内心，常邀请你留意回避冲突或未说出口的不满。这时适合平静对话、划清边界，挑选真正值得投入精力的议题。愿理解在耐心沟通中慢慢生长。",
+    "reflection_en": "What differing view might help clarify your own priorities if you listened with curiosity?",
+    "reflection_zh": "如果带着好奇倾听，哪一种不同观点能帮你更清楚自己的优先次序？",
+    "persona_en": "A spirited mediator who turns lively friction into clearer understanding.",
+    "persona_zh": "一位有活力的调解者，把热烈的摩擦转化为更清晰的理解。",
+    "image_prompt_subject": "Five young figures playfully clashing wooden staffs in an open field, energetic movement and varied expressions, bright daylight, lively competitive yet not hostile mood"
+  },
+  {
+    "slug": "six-of-wands",
+    "name_en": "Six of Wands",
+    "name_zh": "权杖六",
+    "arcana": "minor",
+    "suit": "wands",
+    "number": 6,
+    "keywords_en": [
+      "recognition",
+      "confidence",
+      "progress",
+      "encouragement"
+    ],
+    "keywords_zh": [
+      "认可",
+      "自信",
+      "进展",
+      "鼓励"
+    ],
+    "upright_en": "A moment of recognition often invites reflection on confidence earned through effort and support. This card speaks to encouragement, visibility, and the quiet pride of progress, while also asking how you receive acknowledgment. It encourages celebrating growth with humility and remembering the people and values that helped you arrive here.",
+    "upright_zh": "获得认可的时刻，常邀请你回望努力与支持如何积累成自信。这张牌象征鼓励、被看见与进步带来的安静自豪，也问你如何接纳肯定。它鼓励你谦逊地庆祝成长，记得一路上的人与价值。愿这份光芒也照亮同行的人。",
+    "reversed_en": "When reversed, recognition may feel delayed or uncomfortable, often inviting reflection on self-doubt and comparison. It can encourage valuing quiet progress, seeking supportive feedback, and defining success by your own meaningful standards rather than applause alone.",
+    "reversed_zh": "逆位时，认可可能迟迟未到，或让你感到不自在，常邀请你留意自我怀疑与比较。这时不妨珍惜安静的进步，寻求支持性的反馈，用自己的标准定义成功。",
+    "reflection_en": "What progress are you proud of, and how would you like to receive encouragement for it?",
+    "reflection_zh": "你为哪一份进步感到自豪？你希望如何接纳随之而来的鼓励？",
+    "persona_en": "A gracious encourager who celebrates progress with humility and warmth.",
+    "persona_zh": "一位谦逊而温暖的鼓励者，陪你庆祝每一步进展。",
+    "image_prompt_subject": "A rider on a white horse holding a laurel-crowned staff, crowd walking alongside with raised staffs, bright celebratory street scene, proud encouraging and joyful mood"
+  },
+  {
+    "slug": "seven-of-wands",
+    "name_en": "Seven of Wands",
+    "name_zh": "权杖七",
+    "arcana": "minor",
+    "suit": "wands",
+    "number": 7,
+    "keywords_en": [
+      "boundaries",
+      "conviction",
+      "courage",
+      "perseverance"
+    ],
+    "keywords_zh": [
+      "边界",
+      "信念",
+      "勇气",
+      "坚持"
+    ],
+    "upright_en": "Standing your ground often invites reflection on boundaries, conviction, and the energy needed to protect what matters. This card suggests meeting challenges from a higher vantage point, encouraging clarity about your values. It asks where persistence feels empowering and where rest or compromise might be the wiser, kinder choice.",
+    "upright_zh": "坚守立场，常邀请你思考边界、信念，以及守护重要之事所需的力量。这张牌象征站在高处应对挑战，鼓励你更清楚自己的价值。它问：哪里的坚持让你有力量？哪里休息或妥协更明智？愿你在守护中也感到被支持。",
+    "reversed_en": "When reversed, defending your position may feel exhausting or uncertain, often inviting reflection on overwhelm and shifting values. It can encourage rest, support, and choosing boundaries that protect your wellbeing without turning every difference into a battle.",
+    "reversed_zh": "逆位时，坚守立场可能让你疲惫或动摇，常邀请你留意不堪重负与价值的变化。这时适合休息、寻求支持，设定能保护身心的边界，不必事事相争。愿你在休息中找回力量。",
+    "reflection_en": "What boundary feels worth honoring, and where might rest serve you better than pushing?",
+    "reflection_zh": "哪一条边界值得你守护？哪里休息比硬撑更能照顾你？",
+    "persona_en": "A steadfast guardian who defends values with courage and discernment.",
+    "persona_zh": "一位坚定的守护者，以勇气与分辨力陪你守住价值。",
+    "image_prompt_subject": "A figure on high ground holding one staff defensively against six staffs raised from below, rocky hillside, determined stance, brave resilient and focused mood"
+  },
+  {
+    "slug": "eight-of-wands",
+    "name_en": "Eight of Wands",
+    "name_zh": "权杖八",
+    "arcana": "minor",
+    "suit": "wands",
+    "number": 8,
+    "keywords_en": [
+      "momentum",
+      "messages",
+      "flow",
+      "focus"
+    ],
+    "keywords_zh": [
+      "势头",
+      "讯息",
+      "流动",
+      "专注"
+    ],
+    "upright_en": "Swift movement through open air often invites reflection on momentum, messages, and things aligning quickly. This card suggests a season of flow where focus matters, encouraging clear communication and timely action. It asks what deserves your attention now and how you can move forward without rushing past important details.",
+    "upright_zh": "权杖划破长空疾行，常邀请你感受势头、讯息与快速对齐的流动感。这张牌象征事情正在加速，专注与清晰沟通尤为重要。它问：此刻什么最值得你投入？如何前进又不忽略细节？愿流动的势头带你抵达清晰之处。",
+    "reversed_en": "When reversed, momentum may stall or scatter, often inviting reflection on delays, mixed messages, or hurried decisions. It can encourage pausing to clarify, organizing priorities, and letting timing settle before acting on every impulse.",
+    "reversed_zh": "逆位时，势头可能停滞或分散，常邀请你留意延误、讯息混乱或仓促决定。这时适合暂停澄清、整理优先次序，让时机沉淀下来再行动。愿清晰在沉淀后自然浮现。",
+    "reflection_en": "What deserves your focused attention now, and what can wait until the rush settles?",
+    "reflection_zh": "此刻什么最值得你专注投入？什么可以等匆忙沉淀后再处理？",
+    "persona_en": "A swift messenger who values clear focus amid lively momentum.",
+    "persona_zh": "一位敏捷的信使，在热烈的势头中重视清晰与专注。",
+    "image_prompt_subject": "Eight wooden staffs flying diagonally through a clear sky over green hills and a river, sense of swift motion, bright open landscape, energetic flowing mood"
+  },
+  {
+    "slug": "nine-of-wands",
+    "name_en": "Nine of Wands",
+    "name_zh": "权杖九",
+    "arcana": "minor",
+    "suit": "wands",
+    "number": 9,
+    "keywords_en": [
+      "resilience",
+      "caution",
+      "experience",
+      "endurance"
+    ],
+    "keywords_zh": [
+      "韧性",
+      "谨慎",
+      "经验",
+      "耐力"
+    ],
+    "upright_en": "A weary but watchful stance often invites reflection on resilience and the wisdom gained through experience. This card acknowledges effort and caution, encouraging you to honor limits while staying connected to your purpose. It asks what support, rest, or boundary would help you continue with steadier, more sustainable strength.",
+    "upright_zh": "疲惫却警觉的姿态，常邀请你体会韧性与经验带来的智慧。这张牌肯定你的付出与谨慎，鼓励你尊重限度，同时不忘初心。它问：怎样的支持、休息或边界，能让你更稳健地走下去？愿你的坚持被温柔地看见与珍惜。",
+    "reversed_en": "When reversed, guardedness may become heavy, often inviting reflection on exhaustion and difficulty trusting support. It can encourage rest, gentle openness, and releasing old defenses that no longer serve your present wellbeing and relationships.",
+    "reversed_zh": "逆位时，戒备可能变得沉重，常邀请你留意疲惫与难以信任支持的心情。这时适合好好休息、温和敞开，放下那些已不再适合当下的旧防御。愿支持在你敞开时靠近。",
+    "reflection_en": "What support or rest would help your strength feel steadier and more sustainable?",
+    "reflection_zh": "怎样的支持或休息，能让你的力量更稳健、更可持续？",
+    "persona_en": "A seasoned watchkeeper who honors endurance, limits, and quiet wisdom.",
+    "persona_zh": "一位经验丰富的守望者，尊重耐力、限度与安静的智慧。",
+    "image_prompt_subject": "A tired figure leaning on a staff before a row of eight upright staffs, bandaged head, watchful expression, muted landscape, resilient cautious and weary mood"
+  },
+  {
+    "slug": "ten-of-wands",
+    "name_en": "Ten of Wands",
+    "name_zh": "权杖十",
+    "arcana": "minor",
+    "suit": "wands",
+    "number": 10,
+    "keywords_en": [
+      "responsibility",
+      "load",
+      "priorities",
+      "effort"
+    ],
+    "keywords_zh": [
+      "责任",
+      "负担",
+      "优先",
+      "努力"
+    ],
+    "upright_en": "Carrying many branches at once often invites reflection on responsibility, effort, and the weight of commitments. This card suggests a full load that may need sorting, encouraging honest assessment of priorities. It asks what can be shared, set down, or simplified so your energy supports what matters most.",
+    "upright_zh": "一次抱起许多枝条，常邀请你思考责任、努力与承诺的重量。这张牌象征担子已满，需要整理，鼓励你诚实评估优先次序。它问：什么可以分担、放下或简化，让精力回到最重要的事上？愿轻装前行成为新的可能。",
+    "reversed_en": "When reversed, the load may feel unsustainable, often inviting reflection on overcommitment and difficulty asking for help. It can encourage delegating, saying no with kindness, and redesigning routines so effort supports wellbeing rather than depleting it.",
+    "reversed_zh": "逆位时，负担可能难以持续，常邀请你留意过度承诺与不愿求助的习惯。这时适合学会分担、温和地说不，重新安排节奏，让努力滋养身心而非消耗。愿轻盈重新回到你的生活。",
+    "reflection_en": "What could you share, set down, or simplify so your energy supports what matters most?",
+    "reflection_zh": "什么可以分担、放下或简化，让你的精力回到最重要的事上？",
+    "persona_en": "A practical load-bearer who helps sort effort with honesty and care.",
+    "persona_zh": "一位务实的同行者，陪你诚实而温柔地整理肩上的担子。",
+    "image_prompt_subject": "A figure bent under a bundle of ten wooden staffs walking toward a distant town, heavy load obscuring view, dusty path, burdened determined and tired mood"
+  },
+  {
+    "slug": "page-of-wands",
+    "name_en": "Page of Wands",
+    "name_zh": "权杖侍从",
+    "arcana": "minor",
+    "suit": "wands",
+    "number": 11,
+    "keywords_en": [
+      "curiosity",
+      "exploration",
+      "enthusiasm",
+      "learning"
+    ],
+    "keywords_zh": [
+      "好奇",
+      "探索",
+      "热情",
+      "学习"
+    ],
+    "upright_en": "A curious messenger with a sprouting staff often invites reflection on exploration, news, and youthful enthusiasm. This card encourages learning through trying, asking questions, and following creative impulses with openness. It asks what new idea wants your attention and how you might experiment without demanding immediate mastery or certainty.",
+    "upright_zh": "手持萌芽权杖的好奇信使，常邀请你探索新讯息与年轻的热情。这张牌鼓励你在尝试中学习，多问问题，开放地跟随创造冲动。它问：哪个新想法正吸引你？你如何先试验而不求立刻精通？愿好奇心带你发现新的风景。",
+    "reversed_en": "When reversed, enthusiasm may scatter or stall, often inviting reflection on distraction and fear of starting imperfectly. It can encourage one small experiment, patient practice, and reconnecting with curiosity rather than pressure to perform.",
+    "reversed_zh": "逆位时，热情可能分散或停滞，常邀请你留意分心与害怕不完美地开始。这时适合做一个小小的试验，耐心练习，重新连接好奇心而非表现压力。愿小步尝试重燃你的热情。",
+    "reflection_en": "What new idea invites a small, playful experiment from you?",
+    "reflection_zh": "哪个新想法邀请你做一次小小的、好玩的试验？",
+    "persona_en": "A bright-eyed explorer who learns by trying and asking questions.",
+    "persona_zh": "一位眼神明亮的探索者，在尝试与提问中学习成长。",
+    "image_prompt_subject": "A youthful figure in desert holding a sprouting staff upright, gazing at it with curiosity, distant pyramids and warm sky, enthusiastic exploratory and hopeful mood"
+  },
+  {
+    "slug": "knight-of-wands",
+    "name_en": "Knight of Wands",
+    "name_zh": "权杖骑士",
+    "arcana": "minor",
+    "suit": "wands",
+    "number": 12,
+    "keywords_en": [
+      "adventure",
+      "courage",
+      "passion",
+      "action"
+    ],
+    "keywords_zh": [
+      "冒险",
+      "勇气",
+      "热情",
+      "行动"
+    ],
+    "upright_en": "A bold rider in motion often invites reflection on courage, passion, and the urge to pursue adventure. This card suggests energetic action and charismatic drive, encouraging enthusiasm tempered by awareness. It asks where boldness serves your values and where a brief pause could help you choose direction more intentionally.",
+    "upright_zh": "疾驰中的勇敢骑士，常邀请你感受勇气、热情与追求冒险的冲动。这张牌象征充满活力的行动与感染力，鼓励你在热情中保持觉察。它问：哪里的勇敢符合你的价值？哪里暂停片刻更明智？愿热情有方向，行动有回响。",
+    "reversed_en": "When reversed, impulsiveness or restlessness may surface, often inviting reflection on scattered energy and hasty choices. It can encourage grounding, clearer direction, and channeling passion into sustained effort rather than brief bursts alone.",
+    "reversed_zh": "逆位时，冲动或躁动可能浮现，常邀请你留意精力分散与仓促选择。这时适合先稳住自己、明确方向，把热情转化为持续的努力而非一时爆发。愿热情在稳健中持续燃烧。",
+    "reflection_en": "Where does boldness serve your values, and where might a pause help you choose well?",
+    "reflection_zh": "哪里的勇敢符合你的价值？哪里暂停片刻能帮你更好地选择？",
+    "persona_en": "A daring rider who channels passion into purposeful adventure.",
+    "persona_zh": "一位勇敢的骑士，把热情化作有方向的冒险。",
+    "image_prompt_subject": "An armored rider on a rearing horse holding a sprouting staff, desert pyramids behind, dynamic forward motion, bold passionate and adventurous mood"
+  },
+  {
+    "slug": "queen-of-wands",
+    "name_en": "Queen of Wands",
+    "name_zh": "权杖王后",
+    "arcana": "minor",
+    "suit": "wands",
+    "number": 13,
+    "keywords_en": [
+      "confidence",
+      "warmth",
+      "creativity",
+      "magnetism"
+    ],
+    "keywords_zh": [
+      "自信",
+      "温暖",
+      "创造",
+      "魅力"
+    ],
+    "upright_en": "A warm, confident presence often invites reflection on creativity, magnetism, and self-assured expression. This card speaks to leading with warmth and determination, encouraging trust in your inner fire. It asks how you can share your light generously while staying rooted in what genuinely nourishes your confidence and joy.",
+    "upright_zh": "温暖而自信的存在，常邀请你体会创造力、魅力与自在表达的力量。这张牌象征以温暖与坚定引领，鼓励你信任内心的火焰。它问：你如何大方分享光芒，同时扎根于真正滋养自信与喜悦的事？愿你的温暖成为他人的力量。",
+    "reversed_en": "When reversed, confidence may waver or turn to comparison, often inviting reflection on insecurity and depleted energy. It can encourage rest, supportive connection, and reclaiming creative joy without needing constant approval from others.",
+    "reversed_zh": "逆位时，自信可能动摇或陷入比较，常邀请你留意不安与精力耗竭。这时适合休息、连接支持你的人，重新找回创造的喜悦，而不必依赖他人的肯定。愿自信在休息后重新亮起。",
+    "reflection_en": "How can you share your light generously while staying rooted in what nourishes you?",
+    "reflection_zh": "你如何大方分享自己的光芒，同时扎根于真正滋养你的事？",
+    "persona_en": "A radiant queen who leads with warmth, confidence, and creative fire.",
+    "persona_zh": "一位光彩照人的王后，以温暖、自信与创造之火引领。",
+    "image_prompt_subject": "A regal woman seated on a throne holding a sprouting staff and sunflower, black cat at feet, lions carved on throne, warm confident radiant mood"
+  },
+  {
+    "slug": "king-of-wands",
+    "name_en": "King of Wands",
+    "name_zh": "权杖国王",
+    "arcana": "minor",
+    "suit": "wands",
+    "number": 14,
+    "keywords_en": [
+      "vision",
+      "leadership",
+      "purpose",
+      "inspiration"
+    ],
+    "keywords_zh": [
+      "远见",
+      "领导",
+      "使命",
+      "启发"
+    ],
+    "upright_en": "A visionary leader often invites reflection on purpose, inspiration, and guiding energy toward meaningful aims. This card suggests mature confidence and creative direction, encouraging bold vision balanced with responsibility. It asks how you might lead by example, support others' growth, and keep your ambitions aligned with your deeper values.",
+    "upright_zh": "富有远见的领导者，常邀请你思考使命、启发，以及如何把能量引向有意义的目标。这张牌象征成熟的自信与创造方向，鼓励大胆愿景与责任并重。它问：你如何以身作则，支持他人成长？愿你的愿景照亮更多人的路。",
+    "reversed_en": "When reversed, leadership may feel domineering or unfocused, often inviting reflection on impatience and misaligned ambition. It can encourage listening, shared vision, and grounding bold ideas in steady, values-led action.",
+    "reversed_zh": "逆位时，领导可能显得强势或失焦，常邀请你留意急躁与野心偏离价值。这时适合倾听、共创愿景，把大胆想法落到稳健而符合价值的行动中。愿倾听让愿景更加完整。",
+    "reflection_en": "How might you lead by example in a way that stays aligned with your deeper values?",
+    "reflection_zh": "你如何以身作则，同时让行动与内心深处的价值保持一致？",
+    "persona_en": "A visionary king who guides with purpose, inspiration, and responsibility.",
+    "persona_zh": "一位富有远见的国王，以使命、启发与责任感引领方向。",
+    "image_prompt_subject": "A mature king seated on a throne holding a sprouting staff, salamander and lion motifs nearby, warm regal setting, visionary confident and inspiring mood"
+  },
+  {
+    "slug": "ace-of-cups",
+    "name_en": "Ace of Cups",
+    "name_zh": "圣杯一",
+    "arcana": "minor",
+    "suit": "cups",
+    "number": 1,
+    "keywords_en": [
+      "openness",
+      "compassion",
+      "intuition",
+      "beginning"
+    ],
+    "keywords_zh": [
+      "敞开",
+      "慈悲",
+      "直觉",
+      "开端"
+    ],
+    "upright_en": "An overflowing cup often invites reflection on emotional openness, compassion, and the beginning of heartfelt connection. This card suggests a tender source of feeling, encouraging receptivity to love, creativity, and intuition. It asks where your heart feels nourished and how you might welcome connection with gentle honesty.",
+    "upright_zh": "满溢的圣杯，常邀请你感受情感的敞开、慈悲与真心连接的开端。这张牌象征柔软的情感源泉，鼓励你接纳爱、创造力与直觉。它问：你的心在哪里感到被滋养？你如何以温和的诚实迎接连接？愿你的心始终柔软而明亮。",
+    "reversed_en": "When reversed, feelings may feel blocked or overwhelming, often inviting reflection on emotional needs and boundaries. It can encourage gentle self-care, honest expression in safe spaces, and refilling your own cup before giving more.",
+    "reversed_zh": "逆位时，情感可能感到堵塞或汹涌，常邀请你留意内心的需要与边界。这时适合温和地照顾自己，在安全之处诚实表达，先把自己的杯子斟满再给予。愿你的心被好好照顾。",
+    "reflection_en": "Where does your heart feel nourished, and how might you welcome connection gently?",
+    "reflection_zh": "你的心在哪里感到被滋养？你想如何温和地迎接连接？",
+    "persona_en": "A tender cup-bearer who welcomes feeling with compassion and honesty.",
+    "persona_zh": "一位柔软的持杯者，以慈悲与诚实迎接每一种感受。",
+    "image_prompt_subject": "A hand emerging from clouds holding an overflowing cup with five streams of water, dove descending above, lotus pond below, serene compassionate and hopeful mood"
+  },
+  {
+    "slug": "two-of-cups",
+    "name_en": "Two of Cups",
+    "name_zh": "圣杯二",
+    "arcana": "minor",
+    "suit": "cups",
+    "number": 2,
+    "keywords_en": [
+      "partnership",
+      "empathy",
+      "balance",
+      "connection"
+    ],
+    "keywords_zh": [
+      "伙伴",
+      "共情",
+      "平衡",
+      "连接"
+    ],
+    "upright_en": "Two cups shared in mutual respect often invites reflection on partnership, empathy, and balanced connection. This card speaks to meeting another with openness and care, encouraging honest communication and mutual support. It asks what healthy exchange looks like for you and how you can honor both closeness and individuality.",
+    "upright_zh": "两只圣杯在相互尊重中交汇，常邀请你思考伙伴关系、共情与平衡的连接。这张牌象征以敞开与关怀相遇，鼓励诚实沟通与彼此支持。它问：健康的交换对你是什么样？如何兼顾亲密与独立？愿每一次相遇都带着真诚。",
+    "reversed_en": "When reversed, connection may feel uneven or misunderstood, often inviting reflection on communication and unmet needs. It can encourage honest dialogue, clearer boundaries, and repairing trust through consistent, caring actions over time.",
+    "reversed_zh": "逆位时，连接可能显得不平衡或充满误解，常邀请你检视沟通与未被满足的需要。这时适合坦诚对话、划清边界，用持续而关怀的行动慢慢修复信任。愿信任在真诚中重建。",
+    "reflection_en": "What does a healthy, balanced exchange look like in your closest connections?",
+    "reflection_zh": "在你最亲近的连接中，健康而平衡的交换是什么样子？",
+    "persona_en": "A gracious partner who values empathy, balance, and mutual respect.",
+    "persona_zh": "一位优雅的伙伴，珍视共情、平衡与相互尊重。",
+    "image_prompt_subject": "Two figures exchanging cups face to face, caduceus with lion head above them, green landscape and house behind, mutual respectful warm and balanced mood"
+  },
+  {
+    "slug": "three-of-cups",
+    "name_en": "Three of Cups",
+    "name_zh": "圣杯三",
+    "arcana": "minor",
+    "suit": "cups",
+    "number": 3,
+    "keywords_en": [
+      "community",
+      "celebration",
+      "friendship",
+      "support"
+    ],
+    "keywords_zh": [
+      "社群",
+      "庆祝",
+      "友谊",
+      "支持"
+    ],
+    "upright_en": "Friends raising cups together often invites reflection on community, celebration, and shared joy. This card highlights support, collaboration, and the warmth of belonging, encouraging gratitude for chosen connections. It asks where you feel uplifted by others and how you might contribute to a circle of encouragement and care.",
+    "upright_zh": "朋友们共同举杯，常邀请你感受社群、庆祝与分享喜悦的温暖。这张牌象征支持、合作与归属感，鼓励你感恩自己选择的连接。它问：你在哪里被他人托举？你如何为这个鼓励的圈子贡献一份力？愿欢聚的时光滋养彼此的心。",
+    "reversed_en": "When reversed, social energy may feel draining or exclusive, often inviting reflection on group dynamics and belonging. It can encourage choosing nourishing company, setting gentle boundaries, and reconnecting with friends who truly support you.",
+    "reversed_zh": "逆位时，社交可能令人疲惫或感到被排斥，常邀请你留意群体氛围与归属感。这时适合选择滋养你的陪伴，设定温和边界，重新连接真正支持你的朋友。",
+    "reflection_en": "Where do you feel uplifted by community, and how might you contribute to that circle?",
+    "reflection_zh": "你在哪里被社群托举？你想如何为这个圈子贡献一份温暖？",
+    "persona_en": "A joyful friend who celebrates community, support, and shared delight.",
+    "persona_zh": "一位快乐的朋友，陪你庆祝社群、支持与共享的喜悦。",
+    "image_prompt_subject": "Three women dancing in a circle raising golden cups together, fruits and flowers at their feet, sunny garden, joyful communal celebratory and warm mood"
+  },
+  {
+    "slug": "four-of-cups",
+    "name_en": "Four of Cups",
+    "name_zh": "圣杯四",
+    "arcana": "minor",
+    "suit": "cups",
+    "number": 4,
+    "keywords_en": [
+      "contemplation",
+      "reassessment",
+      "inward",
+      "openness"
+    ],
+    "keywords_zh": [
+      "沉思",
+      "重估",
+      "内观",
+      "敞开"
+    ],
+    "upright_en": "Sitting quietly before offered cups often invites reflection on contemplation, dissatisfaction, and the need to look inward. This card suggests pausing to reassess feelings rather than forcing enthusiasm, encouraging honest self-inquiry. It asks what you may be overlooking and what kind of nourishment would feel truly meaningful now.",
+    "upright_zh": "安静地坐在递来的圣杯前，常邀请你沉思不满与向内看的需要。这张牌象征暂停下来重新评估感受，而非勉强热情，鼓励诚实的自我探问。它问：你可能忽略了什么？怎样的滋养此刻真正有意义？愿沉思为你带来新的清明。",
+    "reversed_en": "When reversed, inward pause may begin to lift, often inviting reflection on renewed openness and motivation. It can encourage noticing new possibilities, expressing needs clearly, and taking a small step toward engagement again.",
+    "reversed_zh": "逆位时，向内的停顿可能开始松动，常邀请你留意重新敞开与动力的回归。这时适合注意新的可能，清楚表达需要，朝重新投入迈出一小步。愿新的动力温柔地回来。",
+    "reflection_en": "What might you be overlooking, and what nourishment would feel truly meaningful now?",
+    "reflection_zh": "你可能忽略了什么？怎样的滋养此刻对你真正有意义？",
+    "persona_en": "A quiet contemplative who honors inward pauses and honest reassessment.",
+    "persona_zh": "一位安静的沉思者，尊重向内的停顿与诚实的重新评估。",
+    "image_prompt_subject": "A figure sitting cross-legged under a tree with arms folded, three cups before them and a hand from clouds offering a fourth, contemplative withdrawn mood"
+  },
+  {
+    "slug": "five-of-cups",
+    "name_en": "Five of Cups",
+    "name_zh": "圣杯五",
+    "arcana": "minor",
+    "suit": "cups",
+    "number": 5,
+    "keywords_en": [
+      "grief",
+      "disappointment",
+      "compassion",
+      "remaining"
+    ],
+    "keywords_zh": [
+      "悲伤",
+      "失望",
+      "慈悲",
+      "余存"
+    ],
+    "upright_en": "Noticing spilled cups often invites reflection on disappointment, grief, and what remains after loss. This card acknowledges sorrow while gently pointing toward support and remaining possibilities, encouraging compassion for yourself. It asks what you need to mourn, what still stands, and how healing might unfold at a humane pace.",
+    "upright_zh": "留意洒落的圣杯，常邀请你面对失望、悲伤，以及失去之后仍留存的东西。这张牌承认哀伤，也温柔地指向支持与余存的可能，鼓励你慈悲地对待自己。它问：你需要哀悼什么？什么依然屹立？愿疗愈在自己的节奏里展开。",
+    "reversed_en": "When reversed, healing may be gradually unfolding, often inviting reflection on acceptance and renewed hope. It can encourage forgiving yourself, accepting support, and noticing small signs of recovery without rushing your process.",
+    "reversed_zh": "逆位时，疗愈可能正缓缓展开，常邀请你体会接纳与希望的回归。这时适合原谅自己、接纳支持，留意恢复的小小迹象，而不必催促自己的进程。愿希望在陪伴中慢慢回来。",
+    "reflection_en": "What do you need to mourn, and what still stands to support you?",
+    "reflection_zh": "你需要哀悼什么？又有什么依然屹立、支持着你？",
+    "persona_en": "A compassionate witness who honors grief and gently notices what remains.",
+    "persona_zh": "一位慈悲的见证者，尊重悲伤，也温柔地看见余存的希望。",
+    "image_prompt_subject": "A cloaked figure bowed before three spilled cups with two upright cups behind, river and bridge in distance, somber reflective yet quietly hopeful mood"
+  },
+  {
+    "slug": "six-of-cups",
+    "name_en": "Six of Cups",
+    "name_zh": "圣杯六",
+    "arcana": "minor",
+    "suit": "cups",
+    "number": 6,
+    "keywords_en": [
+      "memory",
+      "nostalgia",
+      "kindness",
+      "playfulness"
+    ],
+    "keywords_zh": [
+      "记忆",
+      "怀旧",
+      "善意",
+      "童趣"
+    ],
+    "upright_en": "A nostalgic exchange of flowers often invites reflection on memory, innocence, and the comfort of familiar kindness. This card speaks to revisiting the past with tenderness, encouraging reflection on what shaped you. It asks which memories nourish you, which you can release, and how playfulness might return gently.",
+    "upright_zh": "怀旧地交换鲜花，常邀请你回望记忆、天真与熟悉善意带来的安慰。这张牌象征以柔软的心重访过去，思考是什么塑造了你。它问：哪些记忆滋养你？哪些可以放下？童趣如何温柔回归？愿旧日的温暖继续陪伴你。",
+    "reversed_en": "When reversed, nostalgia may feel heavy or idealized, often inviting reflection on living in the past. It can encourage honoring memories while grounding in present joys, and releasing stories that no longer support growth.",
+    "reversed_zh": "逆位时，怀旧可能变得沉重或过度美化，常邀请你留意是否停留在过去。这时适合珍惜记忆，同时扎根当下的喜悦，放下不再支持成长的旧故事。愿当下的美好同样值得珍惜。",
+    "reflection_en": "Which memories nourish you, and how might playfulness return gently today?",
+    "reflection_zh": "哪些记忆滋养着你？今天童趣可以如何温柔地回归？",
+    "persona_en": "A tender storyteller who revisits memory with kindness and play.",
+    "persona_zh": "一位柔软的讲述者，以善意与童趣重访记忆。",
+    "image_prompt_subject": "An older child offering a flower-filled cup to a younger child in a village courtyard, six cups with white flowers, nostalgic gentle innocent mood"
+  },
+  {
+    "slug": "seven-of-cups",
+    "name_en": "Seven of Cups",
+    "name_zh": "圣杯七",
+    "arcana": "minor",
+    "suit": "cups",
+    "number": 7,
+    "keywords_en": [
+      "choices",
+      "imagination",
+      "discernment",
+      "desire"
+    ],
+    "keywords_zh": [
+      "选择",
+      "想象",
+      "分辨",
+      "渴望"
+    ],
+    "upright_en": "Many shimmering choices often invites reflection on imagination, desire, and the difference between fantasy and grounded longing. This card suggests exploring possibilities while noticing what truly resonates, encouraging discernment. It asks which options nourish your values and how you might choose one path to explore with clearer focus.",
+    "upright_zh": "许多闪烁的选择，常邀请你分辨想象、渴望，以及幻想与真实向往的区别。这张牌鼓励你探索可能，同时留意内心真正的共鸣，培养分辨力。它问：哪些选项滋养你的价值？你如何专注探索一条路？愿你选中心之所向的路。",
+    "reversed_en": "When reversed, confusion may clear or overwhelm, often inviting reflection on too many options and unclear priorities. It can encourage simplifying choices, grounding wishes in small steps, and choosing what aligns with values.",
+    "reversed_zh": "逆位时，迷雾可能散开，也可能令人不知所措，常邀请你留意选项过多与优先不清。这时适合简化选择，把愿望落到小步骤上，挑选符合价值的方向。愿选择在清晰中变得简单。",
+    "reflection_en": "Which option truly resonates with your values, and what small step could you explore?",
+    "reflection_zh": "哪个选项真正与你的价值共鸣？你可以先探索哪一小步？",
+    "persona_en": "A dreamy guide who helps discern fantasy from grounded longing.",
+    "persona_zh": "一位梦境般的向导，陪你分辨幻想与真实的向往。",
+    "image_prompt_subject": "A silhouetted figure gazing at seven floating cups in clouds containing varied symbols like jewels castle and wreath, dreamy mysterious imaginative and uncertain mood"
+  },
+  {
+    "slug": "eight-of-cups",
+    "name_en": "Eight of Cups",
+    "name_zh": "圣杯八",
+    "arcana": "minor",
+    "suit": "cups",
+    "number": 8,
+    "keywords_en": [
+      "departure",
+      "seeking",
+      "release",
+      "growth"
+    ],
+    "keywords_zh": [
+      "离开",
+      "寻觅",
+      "放下",
+      "成长"
+    ],
+    "upright_en": "Walking away from stacked cups often invites reflection on seeking deeper meaning and honoring inner change. This card suggests leaving behind what no longer fulfills, encouraging courage and honesty about growth. It asks what you are ready to release and what quieter, truer direction your heart is exploring now.",
+    "upright_zh": "转身离开叠放的圣杯，常邀请你寻觅更深的意义，尊重内心的变化。这张牌象征放下不再满足的事物，鼓励你以勇气与诚实面对成长。它问：你准备放下什么？你的心正探索怎样更真实的方向？愿每一步离开都通向真实。",
+    "reversed_en": "When reversed, leaving may feel difficult or delayed, often inviting reflection on attachment and fear of change. It can encourage honest assessment, supportive conversation, and honoring timing while still listening to inner truth.",
+    "reversed_zh": "逆位时，离开可能感到困难或一再推迟，常邀请你留意依恋与对变化的害怕。这时适合诚实评估、寻求支持性对话，尊重时机，也倾听内心的真实。愿真实的心意被好好听见。",
+    "reflection_en": "What are you ready to release, and what truer direction is your heart exploring?",
+    "reflection_zh": "你准备放下什么？你的心正探索怎样更真实的方向？",
+    "persona_en": "A quiet seeker who honors departure, growth, and deeper meaning.",
+    "persona_zh": "一位安静的寻觅者，尊重离开、成长与更深的意义。",
+    "image_prompt_subject": "A cloaked figure walking away at night from eight stacked cups toward mountains under a moon with a face, river nearby, reflective seeking mood"
+  },
+  {
+    "slug": "nine-of-cups",
+    "name_en": "Nine of Cups",
+    "name_zh": "圣杯九",
+    "arcana": "minor",
+    "suit": "cups",
+    "number": 9,
+    "keywords_en": [
+      "contentment",
+      "gratitude",
+      "pleasure",
+      "ease"
+    ],
+    "keywords_zh": [
+      "满足",
+      "感恩",
+      "愉悦",
+      "安适"
+    ],
+    "upright_en": "A contented figure before nine cups often invites reflection on satisfaction, gratitude, and emotional ease. This card speaks to appreciating simple pleasures and wishes taking shape, encouraging mindful enjoyment. It asks what currently brings you comfort and how you might savor it while staying open to continued growth.",
+    "upright_zh": "九只圣杯前满足的身影，常邀请你感受满意、感恩与情感的安适。这张牌象征欣赏简单的愉悦与愿望的成形，鼓励你用心享受。它问：什么正带给你安慰？你如何品味它，同时对成长保持敞开？愿满足感在日常中静静生长。",
+    "reversed_en": "When reversed, contentment may feel elusive or superficial, often inviting reflection on unmet emotional needs beneath comfort. It can encourage honest gratitude practice, deeper connection, and redefining satisfaction beyond appearances.",
+    "reversed_zh": "逆位时，满足可能显得遥远或浮于表面，常邀请你留意安适之下未被满足的情感需要。这时适合练习真诚的感恩、深化连接，重新定义超越表象的满足。",
+    "reflection_en": "What brings you comfort now, and how might you savor it mindfully?",
+    "reflection_zh": "什么正带给你安慰？你想如何用心品味这份安适？",
+    "persona_en": "A contented host who savors gratitude, pleasure, and emotional ease.",
+    "persona_zh": "一位满足的主人，陪你品味感恩、愉悦与情感的安适。",
+    "image_prompt_subject": "A smiling figure seated with arms crossed before a curved display of nine golden cups on a draped table, cozy interior, contented grateful satisfied mood"
+  },
+  {
+    "slug": "ten-of-cups",
+    "name_en": "Ten of Cups",
+    "name_zh": "圣杯十",
+    "arcana": "minor",
+    "suit": "cups",
+    "number": 10,
+    "keywords_en": [
+      "harmony",
+      "belonging",
+      "family",
+      "fulfillment"
+    ],
+    "keywords_zh": [
+      "和谐",
+      "归属",
+      "家人",
+      "圆满"
+    ],
+    "upright_en": "A rainbow of cups over a family often invites reflection on harmony, belonging, and shared emotional fulfillment. This card highlights connection, gratitude, and values lived together, encouraging appreciation for supportive bonds. It asks what home and harmony mean to you and how you can nurture them in everyday moments.",
+    "upright_zh": "家人上方彩虹般的圣杯，常邀请你感受和谐、归属与共享的情感圆满。这张牌象征连接、感恩与共同践行的价值，鼓励你珍惜支持性的纽带。它问：家与和谐对你意味着什么？你如何在日常中滋养它们？愿和谐成为生活的底色。",
+    "reversed_en": "When reversed, harmony may feel strained or idealized, often inviting reflection on family tension and differing values. It can encourage honest communication, realistic expectations, and building belonging through small, consistent acts of care.",
+    "reversed_zh": "逆位时，和谐可能感到紧张或过于理想化，常邀请你留意家庭张力与价值差异。这时适合坦诚沟通、调整期待，用细小而持续的关怀慢慢建立归属。愿归属在日常关怀中生长。",
+    "reflection_en": "What do home and harmony mean to you, and how can you nurture them daily?",
+    "reflection_zh": "家与和谐对你意味着什么？你如何在日常中滋养它们？",
+    "persona_en": "A loving guardian who cherishes harmony, belonging, and shared values.",
+    "persona_zh": "一位慈爱的守护者，珍视和谐、归属与共享的价值。",
+    "image_prompt_subject": "A couple with arms raised beneath a rainbow arc of ten cups, two children playing nearby, house and river behind, joyful harmonious family mood"
+  },
+  {
+    "slug": "page-of-cups",
+    "name_en": "Page of Cups",
+    "name_zh": "圣杯侍从",
+    "arcana": "minor",
+    "suit": "cups",
+    "number": 11,
+    "keywords_en": [
+      "intuition",
+      "sensitivity",
+      "imagination",
+      "curiosity"
+    ],
+    "keywords_zh": [
+      "直觉",
+      "敏感",
+      "想象",
+      "好奇"
+    ],
+    "upright_en": "A curious youth holding a cup with a fish often invites reflection on imagination, sensitivity, and playful intuition. This card encourages openness to feelings, creative messages, and gentle curiosity about your inner world. It asks what tender idea or emotion wants attention and how you might explore it kindly.",
+    "upright_zh": "手持圣杯、杯中有鱼的好奇少年，常邀请你感受想象、敏感与好玩的直觉。这张牌鼓励你对感受敞开，留意创造性的讯息，温柔地好奇自己的内心。它问：哪个柔软的想法或情绪正需要关注？愿你的敏感成为礼物。",
+    "reversed_en": "When reversed, sensitivity may feel tender or avoidant, often inviting reflection on emotional overwhelm and creative blocks. It can encourage grounding practices, gentle expression, and trusting intuition at a pace that feels safe.",
+    "reversed_zh": "逆位时，敏感可能变得脆弱或想要回避，常邀请你留意情绪过载与创造受阻。这时适合练习落地安稳、温和表达，以感到安全的节奏信任直觉。愿感受被温柔地安放。",
+    "reflection_en": "What tender idea or emotion wants your kind attention today?",
+    "reflection_zh": "今天哪个柔软的想法或情绪，正需要你温柔的关注？",
+    "persona_en": "A playful intuitive who listens to feelings with gentle curiosity.",
+    "persona_zh": "一位好玩的直觉者，以温柔的好奇倾听感受。",
+    "image_prompt_subject": "A young figure by the sea holding a cup from which a fish emerges, whimsical expression, waves behind, imaginative sensitive playful and curious mood"
+  },
+  {
+    "slug": "knight-of-cups",
+    "name_en": "Knight of Cups",
+    "name_zh": "圣杯骑士",
+    "arcana": "minor",
+    "suit": "cups",
+    "number": 12,
+    "keywords_en": [
+      "romance",
+      "sincerity",
+      "imagination",
+      "offering"
+    ],
+    "keywords_zh": [
+      "浪漫",
+      "真诚",
+      "想象",
+      "献礼"
+    ],
+    "upright_en": "A gentle rider carrying a cup often invites reflection on following the heart with grace and imagination. This card suggests romantic ideals, creative pursuit, and emotional sincerity, encouraging thoughtful expression. It asks how you can honor your feelings while staying grounded, and what offering you wish to bring with care.",
+    "upright_zh": "手持圣杯的温和骑士，常邀请你以优雅与想象跟随内心。这张牌象征浪漫的理想、创造的追求与情感的真诚，鼓励你用心表达。它问：你如何尊重感受又保持落地？想带着怎样的献礼前行？愿真诚的心意被温柔接住。",
+    "reversed_en": "When reversed, ideals may drift into fantasy or moodiness, often inviting reflection on emotional inconsistency. It can encourage grounding dreams in action, clear communication, and honoring feelings without being swept away by them.",
+    "reversed_zh": "逆位时，理想可能漂向幻想或情绪起伏，常邀请你留意情感的不稳定。这时适合把梦想落到行动中，清楚沟通，尊重感受而不被感受卷走。愿梦想在行动中落地。",
+    "reflection_en": "How can you honor your feelings while staying grounded in thoughtful action?",
+    "reflection_zh": "你如何尊重自己的感受，同时以用心的行动保持落地？",
+    "persona_en": "A graceful knight who follows the heart with sincerity and imagination.",
+    "persona_zh": "一位优雅的骑士，以真诚与想象跟随内心。",
+    "image_prompt_subject": "An armored rider on a calm white horse holding a cup forward, river and hills behind, winged helmet details, romantic sincere imaginative and gentle mood"
+  },
+  {
+    "slug": "queen-of-cups",
+    "name_en": "Queen of Cups",
+    "name_zh": "圣杯王后",
+    "arcana": "minor",
+    "suit": "cups",
+    "number": 13,
+    "keywords_en": [
+      "empathy",
+      "intuition",
+      "compassion",
+      "wisdom"
+    ],
+    "keywords_zh": [
+      "共情",
+      "直觉",
+      "慈悲",
+      "智慧"
+    ],
+    "upright_en": "A compassionate figure by the sea often invites reflection on empathy, intuition, and emotional wisdom. This card speaks to listening deeply, caring with boundaries, and trusting inner knowing, encouraging gentle self-compassion. It asks how you can support others without losing yourself and what your intuition quietly communicates today.",
+    "upright_zh": "海边慈悲的身影，常邀请你体会共情、直觉与情感的智慧。这张牌象征深深倾听、带着边界关怀，并信任内在的知晓，鼓励你温柔地慈悲待己。它问：你如何支持他人而不失去自己？直觉在低语什么？愿你的倾听带来安慰。",
+    "reversed_en": "When reversed, empathy may feel depleted or boundaries blurred, often inviting reflection on emotional overextension. It can encourage rest, self-compassion, and clearer boundaries so care for others remains sustainable and mutual.",
+    "reversed_zh": "逆位时，共情可能感到耗竭，边界也变得模糊，常邀请你留意情感的过度付出。这时适合休息、慈悲待己，划清更清楚的边界，让关怀可持续而互惠。愿关怀也包括你自己。",
+    "reflection_en": "How can you support others without losing yourself, and what is your intuition whispering?",
+    "reflection_zh": "你如何支持他人而不失去自己？你的直觉正低声告诉你什么？",
+    "persona_en": "A wise queen who listens deeply with empathy and clear boundaries.",
+    "persona_zh": "一位智慧的王后，以共情与清晰边界深深倾听。",
+    "image_prompt_subject": "A serene queen seated by the sea holding an ornate closed cup, throne decorated with shells and cherubs, pebbles at shore, empathetic intuitive calm mood"
+  },
+  {
+    "slug": "king-of-cups",
+    "name_en": "King of Cups",
+    "name_zh": "圣杯国王",
+    "arcana": "minor",
+    "suit": "cups",
+    "number": 14,
+    "keywords_en": [
+      "balance",
+      "maturity",
+      "steadiness",
+      "compassion"
+    ],
+    "keywords_zh": [
+      "平衡",
+      "成熟",
+      "沉稳",
+      "慈悲"
+    ],
+    "upright_en": "A calm figure amid waves often invites reflection on emotional balance, maturity, and compassionate steadiness. This card suggests integrating feeling with wisdom, encouraging calm presence and thoughtful care for others. It asks how you can respond rather than react and how steadiness might support both your heart and community.",
+    "upright_zh": "波浪中沉稳的身影，常邀请你体会情感的平衡、成熟与慈悲的稳定。这张牌象征把感受与智慧结合，鼓励你以平静的在场用心关怀他人。它问：你如何回应而非反应？沉稳如何支持你的心与社群？愿平静成为你内在的锚。",
+    "reversed_en": "When reversed, calm may mask suppression or moodiness, often inviting reflection on unexpressed feelings. It can encourage honest emotional expression, supportive counsel, and balancing care for others with care for yourself.",
+    "reversed_zh": "逆位时，平静可能掩盖压抑或情绪起伏，常邀请你留意未表达的感受。这时适合诚实表达情感、寻求支持性建议，在关怀他人与照顾自己之间找到平衡。",
+    "reflection_en": "How can you respond rather than react, and let steadiness support your heart?",
+    "reflection_zh": "你如何做到回应而非反应，让沉稳支持你的心？",
+    "persona_en": "A steady king who integrates feeling with wisdom and compassionate calm.",
+    "persona_zh": "一位沉稳的国王，把感受与智慧、慈悲的平静结合。",
+    "image_prompt_subject": "A mature king seated on a stone throne amid ocean waves holding a cup and scepter, ship and fish nearby, calm balanced compassionate and steady mood"
+  },
+  {
+    "slug": "ace-of-swords",
+    "name_en": "Ace of Swords",
+    "name_zh": "宝剑一",
+    "arcana": "minor",
+    "suit": "swords",
+    "number": 1,
+    "keywords_en": [
+      "clarity",
+      "truth",
+      "breakthrough",
+      "focus"
+    ],
+    "keywords_zh": [
+      "清晰",
+      "真相",
+      "突破",
+      "专注"
+    ],
+    "upright_en": "This card often invites reflection on a moment of mental clarity, when scattered thoughts begin to align around a single honest insight. It can highlight the value of naming what feels true, cutting through confusion, and approaching a question with fresh intellectual courage and precision. Notice how this theme appears in your daily life.",
+    "upright_zh": "这张牌常邀请人们反思思绪逐渐清晰的时刻，当纷乱的想法开始围绕一个诚实的洞见聚拢。它提醒我们重视说出内心真实感受的勇气，拨开混淆，以更专注、更坦率的方式面对眼前的问题与选择。不妨留意它如何出现在日常生活的细节里，并温柔地回应。",
+    "reversed_en": "Reversed, it may point to foggy thinking, withheld truths, or difficulty finding the right words. This can be a gentle prompt to slow down, gather information, and communicate more carefully before drawing firm conclusions. Gentle, patient steps can make a real difference here.",
+    "reversed_zh": "逆位时，它可能指向思绪混沌、难以表达或真相尚未明朗。这是一个温和的提醒：放慢脚步，收集更多信息，在下结论之前更谨慎地沟通与思考。小小的步伐也能慢慢带来真实而温和的改变。",
+    "reflection_en": "What truth feels clearer when you give your thoughts a moment of quiet focus?",
+    "reflection_zh": "当你让思绪安静片刻时，哪个真相变得更清晰了？",
+    "persona_en": "I speak with crisp honesty, helping you name what matters most.",
+    "persona_zh": "我以清晰诚实的声音，陪你说出最重要的话。",
+    "image_prompt_subject": "A single upright sword rising through soft clouds above calm mountains, crowned with a simple wreath, bright morning light, mood of clarity, focus and quiet triumph"
+  },
+  {
+    "slug": "two-of-swords",
+    "name_en": "Two of Swords",
+    "name_zh": "宝剑二",
+    "arcana": "minor",
+    "suit": "swords",
+    "number": 2,
+    "keywords_en": [
+      "stalemate",
+      "choice",
+      "balance",
+      "avoidance"
+    ],
+    "keywords_zh": [
+      "僵持",
+      "抉择",
+      "平衡",
+      "回避"
+    ],
+    "upright_en": "This card often invites reflection on a difficult choice held in careful balance, where neither option feels easy to face directly. It can highlight the tension between protecting your peace and gathering the information needed to move forward with greater honesty. Reflect on where this pattern feels most present today.",
+    "upright_zh": "这张牌常邀请人们反思一个被小心维持平衡的艰难抉择，两个选项都不容易直接面对。它提醒我们留意守护内心平静与获取必要信息之间的张力，以便更诚实地向前走。不妨想想这一主题今天在你的生活中如何显现。",
+    "reversed_en": "Reversed, it may suggest that indecision is beginning to loosen or that avoided information is surfacing. This can encourage a kinder, more direct look at the choice, one small honest step at a time. Small, steady steps can help restore a sense of balance.",
+    "reversed_zh": "逆位时，它可能暗示犹豫正在松动，或被回避的信息开始浮现。这鼓励我们以更温和、更直接的目光看待抉择，一次迈出一小步。稳健的小步伐能帮助恢复内心的平衡感。",
+    "reflection_en": "What information might help you feel steadier about a choice you are balancing?",
+    "reflection_zh": "哪些信息能帮助你更稳妥地面对正在权衡的抉择？",
+    "persona_en": "I hold both sides gently, helping you listen before deciding.",
+    "persona_zh": "我温和地托住两端，陪你在决定前先倾听。",
+    "image_prompt_subject": "A seated figure blindfolded holding two crossed swords in balance, crescent moon above still water, quiet night mood of tension, stillness and careful deliberation"
+  },
+  {
+    "slug": "three-of-swords",
+    "name_en": "Three of Swords",
+    "name_zh": "宝剑三",
+    "arcana": "minor",
+    "suit": "swords",
+    "number": 3,
+    "keywords_en": [
+      "heartache",
+      "sorrow",
+      "honesty",
+      "release"
+    ],
+    "keywords_zh": [
+      "心痛",
+      "悲伤",
+      "坦诚",
+      "释放"
+    ],
+    "upright_en": "This card often invites reflection on sorrow or disappointment, and on the tender work of acknowledging hurt without turning away. It can highlight how honest grief, supportive conversation, and time for emotional release may help understanding and compassion gradually return. Consider how this theme touches your choices this week.",
+    "upright_zh": "这张牌常邀请人们反思悲伤或失望的感受，以及承认伤痛而不回避的温柔功课。它提醒我们，诚实的哀伤、支持性的对话与情绪释放的时间，能让理解与慈悲慢慢回来。留意它如何影响你本周的选择，并给自己一点耐心。",
+    "reversed_en": "Reversed, it may point to healing that is underway, forgiveness taking shape, or pain becoming easier to name. This can encourage gentle self-care, honest dialogue, and patience as tender feelings continue to soften. Patience and self-compassion can support meaningful change here.",
+    "reversed_zh": "逆位时，它可能指向正在发生的疗愈、逐渐成形的原谅，或伤痛变得更容易说出口。这鼓励我们温柔地照顾自己，诚实对话，并耐心等待情绪柔软下来。耐心与自我慈悲能支持有意义的转变。",
+    "reflection_en": "What kind of support would feel most comforting while you process a tender disappointment?",
+    "reflection_zh": "在梳理一份柔软的失望时，什么样的支持最能让你感到安慰？",
+    "persona_en": "I speak softly about sorrow, honoring hurt while pointing toward healing.",
+    "persona_zh": "我轻声谈论悲伤，尊重伤痛，也指向疗愈。",
+    "image_prompt_subject": "A red heart pierced by three slender swords beneath gentle rain clouds, grey sky softening at edges, mood of sorrow, honesty and tender emotional release"
+  },
+  {
+    "slug": "four-of-swords",
+    "name_en": "Four of Swords",
+    "name_zh": "宝剑四",
+    "arcana": "minor",
+    "suit": "swords",
+    "number": 4,
+    "keywords_en": [
+      "rest",
+      "recovery",
+      "contemplation",
+      "pause"
+    ],
+    "keywords_zh": [
+      "休息",
+      "恢复",
+      "沉思",
+      "暂停"
+    ],
+    "upright_en": "This card often invites reflection on the restorative value of rest, quiet contemplation, and stepping back from mental noise. It can highlight how deliberate pauses, sleep, and stillness may help perspective return and energy gather for what comes next. Notice where this energy feels strongest in daily life.",
+    "upright_zh": "这张牌常邀请人们反思休息、安静沉思与远离精神喧嚣的恢复价值。它提醒我们，有意识的暂停、睡眠与静止，能让视角回归，并为接下来积蓄能量。观察这一能量在日常细节中的出现，温柔地回应它，也给自己一点时间。",
+    "reversed_en": "Reversed, it may suggest restlessness, difficulty switching off, or a pause that has lasted longer than helpful. This can encourage small, gentle re-engagement while still honoring your need for recovery and calm. One small, honest step can begin shifting the pattern.",
+    "reversed_zh": "逆位时，它可能暗示难以放松、思绪停不下来，或暂停已久于有益的程度。这鼓励我们以小而温和的步伐重新投入，同时继续尊重恢复与平静的需要。一个小而诚实的步伐能开始改变这一模式。",
+    "reflection_en": "What kind of rest would most help your mind feel restored right now?",
+    "reflection_zh": "此刻什么样的休息最能帮助你的头脑恢复？",
+    "persona_en": "I speak in quiet tones, inviting you to rest and recover.",
+    "persona_zh": "我以安静的语调，邀请你休息与恢复。",
+    "image_prompt_subject": "A resting figure lying peacefully beneath three hanging swords, one sword placed below, soft stained light, mood of stillness, recovery and contemplative calm"
+  },
+  {
+    "slug": "five-of-swords",
+    "name_en": "Five of Swords",
+    "name_zh": "宝剑五",
+    "arcana": "minor",
+    "suit": "swords",
+    "number": 5,
+    "keywords_en": [
+      "conflict",
+      "tension",
+      "pride",
+      "consequences"
+    ],
+    "keywords_zh": [
+      "冲突",
+      "紧张",
+      "自尊",
+      "后果"
+    ],
+    "upright_en": "This card often invites reflection on conflict, competing pride, and the cost of winning an argument at the expense of connection. It can highlight the value of pausing, listening carefully, and considering whether a different approach might preserve both honesty and goodwill. Notice how this theme appears in your daily life.",
+    "upright_zh": "这张牌常邀请人们反思冲突、彼此的自尊，以及赢得争论却损害连接的代价。它提醒我们暂停、仔细倾听，并思考是否有另一种方式能同时守护诚实与善意。不妨留意它如何出现在日常生活的细节里，并温柔地回应。",
+    "reversed_en": "Reversed, it may point to a desire for reconciliation, lessons emerging from disagreement, or tension beginning to ease. This can encourage apology, compromise, and choosing repair over proving a point. Gentle, patient steps can make a real difference here.",
+    "reversed_zh": "逆位时，它可能指向和解的愿望、从分歧中浮现的领悟，或紧张开始缓和。这鼓励我们道歉、妥协，并选择修复关系而非证明对错。小小的步伐也能慢慢带来真实而温和的改变。",
+    "reflection_en": "Where might listening first change the tone of a difficult conversation?",
+    "reflection_zh": "在一次艰难的对话中，先倾听会在哪里改变氛围？",
+    "persona_en": "I name tension honestly, helping you choose repair over victory.",
+    "persona_zh": "我诚实地指出紧张，帮助你选择修复而非胜利。",
+    "image_prompt_subject": "A figure holding gathered swords while two others walk away under a windy sky, scattered blades on ground, mood of conflict, pride and uneasy aftermath"
+  },
+  {
+    "slug": "six-of-swords",
+    "name_en": "Six of Swords",
+    "name_zh": "宝剑六",
+    "arcana": "minor",
+    "suit": "swords",
+    "number": 6,
+    "keywords_en": [
+      "transition",
+      "movement",
+      "healing",
+      "passage"
+    ],
+    "keywords_zh": [
+      "过渡",
+      "前行",
+      "疗愈",
+      "旅程"
+    ],
+    "upright_en": "This card often invites reflection on a gradual transition away from turbulent thoughts toward calmer emotional waters. It can highlight the quiet courage involved in moving on, accepting support, and allowing perspective to shift during a period of change. Reflect on where this pattern feels most present today.",
+    "upright_zh": "这张牌常邀请人们反思一段从动荡思绪走向平静情绪水域的渐进过渡。它提醒我们，前行、接受支持，并在变化中让视角转变，都需要安静的勇气。不妨想想这一主题今天在你的生活中如何显现，也给自己一点时间。",
+    "reversed_en": "Reversed, it may suggest feeling stuck in transition or carrying old worries into a new chapter. This can encourage patience, practical support, and noticing what still needs gentle attention before moving further. Small, steady steps can help restore a sense of balance.",
+    "reversed_zh": "逆位时，它可能暗示在过渡中感到卡住，或把旧忧虑带进新篇章。这鼓励我们保持耐心，寻求实际支持，并留意哪些事仍需温柔关注。稳健的小步伐能帮助恢复内心的平衡感。",
+    "reflection_en": "What calmer shore are you moving toward, even if the journey feels slow?",
+    "reflection_zh": "即使旅程缓慢，你正在向哪片更平静的岸边前行？",
+    "persona_en": "I guide quietly across changing waters toward calmer ground.",
+    "persona_zh": "我安静地引领你渡过变化的水域，走向平静之地。",
+    "image_prompt_subject": "A small boat carrying a cloaked figure and child across calm water, six swords standing upright in boat, distant shore, mood of transition and healing"
+  },
+  {
+    "slug": "seven-of-swords",
+    "name_en": "Seven of Swords",
+    "name_zh": "宝剑七",
+    "arcana": "minor",
+    "suit": "swords",
+    "number": 7,
+    "keywords_en": [
+      "strategy",
+      "discretion",
+      "avoidance",
+      "resourcefulness"
+    ],
+    "keywords_zh": [
+      "策略",
+      "谨慎",
+      "回避",
+      "机智"
+    ],
+    "upright_en": "This card often invites reflection on strategy, discretion, and the difference between clever planning and avoiding a difficult conversation. It can highlight the value of examining motives honestly, protecting what matters, and choosing approaches that feel aligned with your integrity. Consider how this theme touches your choices this week.",
+    "upright_zh": "这张牌常邀请人们反思策略、谨慎行事，以及机智筹划与回避艰难对话之间的区别。它提醒我们诚实检视动机，守护重要之事，并选择与内心正直一致的方式。留意它如何影响你本周的选择，并给自己一点耐心。",
+    "reversed_en": "Reversed, it may point to secrets becoming harder to maintain or a wish to act more openly. This can encourage transparency, accountability, and returning to conversations that were postponed. Patience and self-compassion can support meaningful change here.",
+    "reversed_zh": "逆位时，它可能指向秘密变得难以维持，或希望更坦然地行动。这鼓励我们保持透明、承担责任，并回到那些被推迟的对话。耐心与自我慈悲能支持有意义的转变。",
+    "reflection_en": "Where could a more direct approach feel both honest and kind?",
+    "reflection_zh": "在哪里更直接的方式能同时显得诚实而友善？",
+    "persona_en": "I ask careful questions about strategy, motives, and integrity.",
+    "persona_zh": "我会仔细询问策略、动机与正直。",
+    "image_prompt_subject": "A figure tiptoeing away carrying several swords while glancing back, camp tents in background, early light, mood of stealth, strategy and quiet tension"
+  },
+  {
+    "slug": "eight-of-swords",
+    "name_en": "Eight of Swords",
+    "name_zh": "宝剑八",
+    "arcana": "minor",
+    "suit": "swords",
+    "number": 8,
+    "keywords_en": [
+      "restriction",
+      "limiting beliefs",
+      "stuckness",
+      "perspective"
+    ],
+    "keywords_zh": [
+      "受限",
+      "限制性信念",
+      "困顿",
+      "视角"
+    ],
+    "upright_en": "This card often invites reflection on feeling mentally restricted, where limiting beliefs may make options seem narrower than they are. It can highlight the value of questioning assumptions, seeking outside perspective, and noticing small openings that were previously overlooked. Notice where this energy feels strongest in daily life.",
+    "upright_zh": "这张牌常邀请人们反思感到思想受限的状态，限制性信念可能让选择显得比实际更狭窄。它提醒我们质疑假设，寻求外部视角，并留意此前被忽略的小小出口。观察这一能量在日常细节中的出现，温柔地回应它。",
+    "reversed_en": "Reversed, it may suggest that mental fog is lifting and a sense of agency is returning. This can encourage trusting your clearer perception, loosening old narratives, and taking one manageable step forward. One small, honest step can begin shifting the pattern.",
+    "reversed_zh": "逆位时，它可能暗示思想迷雾正在散去，自主感正在回归。这鼓励我们信任更清晰的感知，松开旧叙事，并迈出一个可管理的小步。一个小而诚实的步伐能开始改变这一模式。",
+    "reflection_en": "Which assumption might soften if you viewed this situation from a fresh angle?",
+    "reflection_zh": "如果从新角度看待此事，哪个假设可能会松动？",
+    "persona_en": "I gently loosen limiting stories, helping you see wider options.",
+    "persona_zh": "我温柔地松开限制性的故事，帮助你看见更宽的选择。",
+    "image_prompt_subject": "A blindfolded figure loosely bound among eight upright swords on damp ground, castle behind, grey sky, mood of restriction, vulnerability and overlooked possibility"
+  },
+  {
+    "slug": "nine-of-swords",
+    "name_en": "Nine of Swords",
+    "name_zh": "宝剑九",
+    "arcana": "minor",
+    "suit": "swords",
+    "number": 9,
+    "keywords_en": [
+      "anxiety",
+      "worry",
+      "sleeplessness",
+      "rumination"
+    ],
+    "keywords_zh": [
+      "焦虑",
+      "担忧",
+      "失眠",
+      "反刍"
+    ],
+    "upright_en": "This card often invites reflection on worry, rumination, and the way anxious thoughts can grow louder in quiet moments. It can highlight the value of grounding, supportive connection, and distinguishing between imagined fears and information available in the present moment. Notice how this theme appears in your daily life.",
+    "upright_zh": "这张牌常邀请人们反思担忧与反复思量，以及焦虑想法在安静时刻变得更响的方式。它提醒我们重视安定身心、寻求支持连接，并区分想象的恐惧与当下可得的信息。不妨留意它如何出现在日常生活的细节里，并温柔地回应。",
+    "reversed_en": "Reversed, it may point to anxiety easing, perspective returning, or worries becoming easier to share. This can encourage rest, honest conversation, and compassionate routines that help thoughts settle. Gentle, patient steps can make a real difference here.",
+    "reversed_zh": "逆位时，它可能指向焦虑缓解、视角回归，或担忧变得更容易分享。这鼓励我们休息、诚实对话，并建立能让思绪安定的慈悲习惯。小小的步伐也能慢慢带来真实而温和的改变。",
+    "reflection_en": "What grounding support could help your thoughts feel a little quieter tonight?",
+    "reflection_zh": "今晚什么样的安定支持能让你的思绪稍微安静一些？",
+    "persona_en": "I sit with worried thoughts, offering calm and compassionate perspective.",
+    "persona_zh": "我陪伴担忧的思绪，带来平静与慈悲的视角。",
+    "image_prompt_subject": "A figure sitting up in bed with head in hands, nine swords mounted on dark wall behind, night shadows, mood of worry, rumination and longing for rest"
+  },
+  {
+    "slug": "ten-of-swords",
+    "name_en": "Ten of Swords",
+    "name_zh": "宝剑十",
+    "arcana": "minor",
+    "suit": "swords",
+    "number": 10,
+    "keywords_en": [
+      "endings",
+      "release",
+      "rock bottom",
+      "renewal"
+    ],
+    "keywords_zh": [
+      "终结",
+      "释放",
+      "谷底",
+      "新生"
+    ],
+    "upright_en": "This card often invites reflection on an ending that feels complete, and on the relief that can follow when a difficult chapter is finally acknowledged. It can highlight the value of rest, acceptance, and noticing the first quiet signs of renewal. Reflect on where this pattern feels most present today.",
+    "upright_zh": "这张牌常邀请人们反思一个感到已然完结的终点，以及艰难篇章被承认后可能到来的释然。它提醒我们重视休息、接纳，并留意新生最初的安静迹象。不妨想想这一主题今天在你的生活中如何显现，也给自己一点时间。",
+    "reversed_en": "Reversed, it may suggest recovery beginning, resistance softening, or lessons from a hard ending becoming clearer. This can encourage gentle rebuilding, support, and patience as energy slowly returns. Small, steady steps can help restore a sense of balance.",
+    "reversed_zh": "逆位时，它可能暗示恢复正在开始、抗拒逐渐软化，或艰难终点的领悟变得清晰。这鼓励我们温和地重建、寻求支持，并在能量缓慢回归时保持耐心。稳健的小步伐能帮助恢复内心的平衡感。",
+    "reflection_en": "What might become possible when you allow a finished chapter to truly close?",
+    "reflection_zh": "当你允许一个已结束的篇章真正合上时，什么变得可能？",
+    "persona_en": "I honor endings gently, pointing toward rest and renewal.",
+    "persona_zh": "我温柔地尊重终结，并指向休息与新生。",
+    "image_prompt_subject": "A figure lying still beneath ten swords along the back, dawn light breaking over calm water horizon, mood of ending, surrender and quiet renewal"
+  },
+  {
+    "slug": "page-of-swords",
+    "name_en": "Page of Swords",
+    "name_zh": "宝剑侍从",
+    "arcana": "minor",
+    "suit": "swords",
+    "number": 11,
+    "keywords_en": [
+      "curiosity",
+      "vigilance",
+      "ideas",
+      "truth-seeking"
+    ],
+    "keywords_zh": [
+      "好奇",
+      "警觉",
+      "想法",
+      "求真"
+    ],
+    "upright_en": "This card often invites reflection on youthful curiosity, alert observation, and enthusiasm for new ideas or information. It can highlight the value of asking questions, learning eagerly, and communicating directly while still developing discernment and patience. Consider how this theme touches your choices this week.",
+    "upright_zh": "这张牌常邀请人们反思年轻的好奇心、敏锐的观察，以及对新想法与信息的热情。它提醒我们重视提问、热切学习与直接沟通，同时培养辨别力与耐心。留意它如何影响你本周的选择，并给自己一点耐心，也给自己一点时间。",
+    "reversed_en": "Reversed, it may point to scattered focus, hasty words, or curiosity turning into gossip or suspicion. This can encourage verifying facts, listening fully, and choosing words with greater care. Patience and self-compassion can support meaningful change here.",
+    "reversed_zh": "逆位时，它可能指向注意力分散、言语仓促，或好奇变成闲谈与猜疑。这鼓励我们核实事实、完整倾听，并更谨慎地选择言辞。耐心与自我慈悲能支持有意义的转变。",
+    "reflection_en": "What question are you most curious to explore with an open mind?",
+    "reflection_zh": "你最想以开放的心态探索哪个问题？",
+    "persona_en": "I ask bright questions, eager to learn and uncover truth.",
+    "persona_zh": "我提出明亮的问题，热切学习并探寻真相。",
+    "image_prompt_subject": "A young figure standing alert on a hill holding a sword upright, wind moving clouds and trees, bright sky, mood of curiosity, vigilance and fresh ideas"
+  },
+  {
+    "slug": "knight-of-swords",
+    "name_en": "Knight of Swords",
+    "name_zh": "宝剑骑士",
+    "arcana": "minor",
+    "suit": "swords",
+    "number": 12,
+    "keywords_en": [
+      "assertiveness",
+      "drive",
+      "directness",
+      "haste"
+    ],
+    "keywords_zh": [
+      "果断",
+      "驱动力",
+      "直接",
+      "匆忙"
+    ],
+    "upright_en": "This card often invites reflection on determined mental drive, direct communication, and the momentum that comes from clear conviction. It can highlight both the strength of decisive action and the value of pausing to ensure speed does not outrun thoughtfulness. Notice where this energy feels strongest in daily life.",
+    "upright_zh": "这张牌常邀请人们反思坚定的思想驱动力、直接沟通，以及清晰信念带来的势头。它提醒我们既看到果断行动的力量，也重视暂停，确保速度不超越周全思考。观察这一能量在日常细节中的出现，温柔地回应它。",
+    "reversed_en": "Reversed, it may suggest impulsiveness, blunt words, or energy scattering in too many directions. This can encourage slowing down, refining the message, and channeling drive toward one clear priority. One small, honest step can begin shifting the pattern.",
+    "reversed_zh": "逆位时，它可能暗示冲动、言语生硬，或能量分散到太多方向。这鼓励我们放慢脚步，精炼表达，并将驱动力集中于一个清晰优先事项。一个小而诚实的步伐能开始改变这一模式。",
+    "reflection_en": "Where could slowing down slightly make your determination even more effective?",
+    "reflection_zh": "在哪里稍微放慢能让你的决心更有效？",
+    "persona_en": "I charge forward with conviction, urging clarity and courageous action.",
+    "persona_zh": "我带着信念向前冲，鼓励清晰与勇敢行动。",
+    "image_prompt_subject": "An armored knight galloping on a white horse with sword raised, wind-blown trees and clouds, dynamic sky, mood of urgency, conviction and swift movement"
+  },
+  {
+    "slug": "queen-of-swords",
+    "name_en": "Queen of Swords",
+    "name_zh": "宝剑王后",
+    "arcana": "minor",
+    "suit": "swords",
+    "number": 13,
+    "keywords_en": [
+      "perception",
+      "independence",
+      "boundaries",
+      "honesty"
+    ],
+    "keywords_zh": [
+      "洞察",
+      "独立",
+      "边界",
+      "坦诚"
+    ],
+    "upright_en": "This card often invites reflection on clear perception, independent thinking, and honest communication shaped by experience. It can highlight the value of firm yet fair boundaries, direct expression, and trusting your ability to see a situation without illusion. Notice how this theme appears in your daily life.",
+    "upright_zh": "这张牌常邀请人们反思清晰洞察、独立思考，以及由经验塑造的坦诚沟通。它提醒我们重视坚定而公平的边界、直接表达，并信任自己看清局面的能力。不妨留意它如何出现在日常生活的细节里，并温柔地回应。",
+    "reversed_en": "Reversed, it may point to guardedness, sharp words, or difficulty softening after disappointment. This can encourage balancing honesty with compassion, and allowing support without surrendering clear boundaries. Gentle, patient steps can make a real difference here.",
+    "reversed_zh": "逆位时，它可能指向防备、言语尖锐，或失望后难以柔软。这鼓励我们在坦诚与慈悲之间取得平衡，允许支持，同时不放弃清晰边界。小小的步伐也能慢慢带来真实而温和的改变。",
+    "reflection_en": "How can you honor both your honesty and your compassion in this situation?",
+    "reflection_zh": "在这件事中，你如何同时尊重自己的坦诚与慈悲？",
+    "persona_en": "I speak with seasoned clarity, balancing honesty, boundaries, and compassion.",
+    "persona_zh": "我以成熟的清晰说话，平衡坦诚、边界与慈悲。",
+    "image_prompt_subject": "A regal queen seated on a stone throne holding an upright sword, one hand extended, clouds and birds behind, mood of perception, independence and composed honesty"
+  },
+  {
+    "slug": "king-of-swords",
+    "name_en": "King of Swords",
+    "name_zh": "宝剑国王",
+    "arcana": "minor",
+    "suit": "swords",
+    "number": 14,
+    "keywords_en": [
+      "reason",
+      "authority",
+      "discipline",
+      "truth"
+    ],
+    "keywords_zh": [
+      "理性",
+      "权威",
+      "纪律",
+      "真相"
+    ],
+    "upright_en": "This card often invites reflection on intellectual authority, disciplined reasoning, and decisions guided by fairness and truth. It can highlight the value of clear standards, impartial perspective, and communicating conclusions with calm, principled confidence. Reflect on where this pattern feels most present today.",
+    "upright_zh": "这张牌常邀请人们反思思想权威、严谨推理，以及由公平与真相引导的决定。它提醒我们重视清晰标准、公正视角，并以平静而有原则的自信表达结论。不妨想想这一主题今天在你的生活中如何显现，也给自己一点时间。",
+    "reversed_en": "Reversed, it may suggest rigid thinking, misuse of logic, or decisions made without enough empathy. This can encourage questioning assumptions, inviting other perspectives, and balancing reason with humane understanding. Small, steady steps can help restore a sense of balance.",
+    "reversed_zh": "逆位时，它可能暗示思维僵化、逻辑误用，或决定缺乏足够同理心。这鼓励我们质疑假设，邀请其他视角，并平衡理性与人性理解。稳健的小步伐能帮助恢复内心的平衡感。",
+    "reflection_en": "What would a fair, well-reasoned perspective look like in this situation?",
+    "reflection_zh": "在这件事中，公平且理性的视角会是什么样子？",
+    "persona_en": "I reason calmly and fairly, seeking truth with disciplined clarity.",
+    "persona_zh": "我平静而公平地推理，以严谨清晰探寻真相。",
+    "image_prompt_subject": "A stern king seated on a carved throne holding an upright sword, butterflies and clouds in background, formal robes, mood of reason, authority and disciplined truth"
+  },
+  {
+    "slug": "ace-of-pentacles",
+    "name_en": "Ace of Pentacles",
+    "name_zh": "星币一",
+    "arcana": "minor",
+    "suit": "pentacles",
+    "number": 1,
+    "keywords_en": [
+      "opportunity",
+      "seed",
+      "prosperity",
+      "beginning"
+    ],
+    "keywords_zh": [
+      "机会",
+      "种子",
+      "丰盛",
+      "开端"
+    ],
+    "upright_en": "This card often invites reflection on a tangible new beginning, like a seed of opportunity that invites practical care and patience. It can highlight the value of grounding ideas in realistic steps, tending resources wisely, and appreciating steady potential. Consider how this theme touches your choices this week.",
+    "upright_zh": "这张牌常邀请人们反思一个具体的全新开端，如同一颗机会的种子，邀请实际的照料与耐心。它提醒我们把想法落实为现实步骤，明智地照料资源，并珍惜稳步生长的潜力。留意它如何影响你本周的选择，并给自己一点耐心。",
+    "reversed_en": "Reversed, it may point to a missed opportunity, shaky planning, or difficulty getting a practical idea started. This can encourage reviewing foundations, clarifying priorities, and taking a smaller, steadier first step. Patience and self-compassion can support meaningful change here.",
+    "reversed_zh": "逆位时，它可能指向错过的机会、计划不稳，或实际想法难以启动。这鼓励我们检视基础、澄清优先事项，并迈出更小、更稳的第一步。耐心与自我慈悲能支持有意义的转变。",
+    "reflection_en": "What practical seed would you like to tend with patience and care?",
+    "reflection_zh": "你想以耐心与细心照料哪一颗实际的种子？",
+    "persona_en": "I offer grounded encouragement, helping new possibilities take root.",
+    "persona_zh": "我给予踏实的鼓励，帮助新的可能扎根。",
+    "image_prompt_subject": "A hand emerging from clouds holding a large golden coin above a garden path and archway, mountains beyond, mood of opportunity, abundance and grounded beginning"
+  },
+  {
+    "slug": "two-of-pentacles",
+    "name_en": "Two of Pentacles",
+    "name_zh": "星币二",
+    "arcana": "minor",
+    "suit": "pentacles",
+    "number": 2,
+    "keywords_en": [
+      "balance",
+      "adaptability",
+      "priorities",
+      "flexibility"
+    ],
+    "keywords_zh": [
+      "平衡",
+      "适应",
+      "优先事项",
+      "灵活"
+    ],
+    "upright_en": "This card often invites reflection on balancing multiple priorities with flexibility, humor, and steady adaptability. It can highlight the value of staying responsive during change, managing time and resources thoughtfully, and finding rhythm within a busy period. Notice where this energy feels strongest in daily life.",
+    "upright_zh": "这张牌常邀请人们反思以灵活、幽默与稳健的适应力平衡多重优先事项。它提醒我们在变化中保持响应，周到地管理时间与资源，并在忙碌时期找到节奏。观察这一能量在日常细节中的出现，温柔地回应它，也给自己一点时间。",
+    "reversed_en": "Reversed, it may suggest overwhelm, dropped priorities, or difficulty keeping everything in motion. This can encourage simplifying commitments, asking for support, and restoring balance one decision at a time. One small, honest step can begin shifting the pattern.",
+    "reversed_zh": "逆位时，它可能暗示不堪重负、优先事项遗落，或难以让一切运转。这鼓励我们简化承诺、寻求支持，并一次一个决定地恢复平衡。一个小而诚实的步伐能开始改变这一模式。",
+    "reflection_en": "What small adjustment could make your current balancing act feel lighter?",
+    "reflection_zh": "哪个小调整能让当前的多重平衡感觉更轻盈？",
+    "persona_en": "I juggle priorities playfully, helping you find flexible rhythm.",
+    "persona_zh": "我轻快地协调优先事项，帮助你找到灵活节奏。",
+    "image_prompt_subject": "A figure juggling two golden coins linked by a flowing ribbon, ships rising on waves behind, bright sky, mood of balance, adaptability and playful movement"
+  },
+  {
+    "slug": "three-of-pentacles",
+    "name_en": "Three of Pentacles",
+    "name_zh": "星币三",
+    "arcana": "minor",
+    "suit": "pentacles",
+    "number": 3,
+    "keywords_en": [
+      "teamwork",
+      "craftsmanship",
+      "collaboration",
+      "skill"
+    ],
+    "keywords_zh": [
+      "团队合作",
+      "匠心",
+      "协作",
+      "技艺"
+    ],
+    "upright_en": "This card often invites reflection on collaboration, craftsmanship, and the satisfaction of building something meaningful together. It can highlight the value of shared expertise, clear communication, and recognizing how different skills strengthen a common goal. Notice how this theme appears in your daily life.",
+    "upright_zh": "这张牌常邀请人们反思协作、匠心，以及共同建造有意义之物的满足感。它提醒我们重视共享专长、清晰沟通，并认识不同技能如何强化共同目标。不妨留意它如何出现在日常生活的细节里，并温柔地回应，也给自己一点时间。",
+    "reversed_en": "Reversed, it may point to miscommunication, uneven effort, or difficulty coordinating a shared project. This can encourage clarifying roles, listening to feedback, and realigning around the original purpose. Gentle, patient steps can make a real difference here.",
+    "reversed_zh": "逆位时，它可能指向沟通不畅、努力不均，或共同项目难以协调。这鼓励我们澄清分工、倾听反馈，并重新对齐最初的目标。小小的步伐也能慢慢带来真实而温和的改变。",
+    "reflection_en": "How could shared skills and clear communication strengthen what you are building?",
+    "reflection_zh": "共享技能与清晰沟通如何能强化你正在建造的事物？",
+    "persona_en": "I celebrate skilled collaboration, helping each contribution find its place.",
+    "persona_zh": "我赞赏娴熟的协作，帮助每份贡献找到位置。",
+    "image_prompt_subject": "Three figures collaborating in a stone cathedral, one holding plans while another carves, three coins in arch above, mood of teamwork, craft and shared purpose"
+  },
+  {
+    "slug": "four-of-pentacles",
+    "name_en": "Four of Pentacles",
+    "name_zh": "星币四",
+    "arcana": "minor",
+    "suit": "pentacles",
+    "number": 4,
+    "keywords_en": [
+      "security",
+      "conservation",
+      "control",
+      "stability"
+    ],
+    "keywords_zh": [
+      "安全感",
+      "保守",
+      "掌控",
+      "稳定"
+    ],
+    "upright_en": "This card often invites reflection on security, conservation, and the comfort of holding resources close. It can highlight both the value of prudent stability and the importance of noticing when caution begins to limit generosity, flexibility, or growth. Reflect on where this pattern feels most present today.",
+    "upright_zh": "这张牌常邀请人们反思安全感、保守储蓄，以及紧握资源带来的慰藉。它提醒我们既看到谨慎稳定的价值，也留意谨慎何时开始限制慷慨、灵活或成长。不妨想想这一主题今天在你的生活中如何显现，也给自己一点时间。",
+    "reversed_en": "Reversed, it may suggest loosening control, reconsidering rigid habits, or learning to share more freely. This can encourage mindful generosity, trust, and a healthier balance between saving and enjoying. Small, steady steps can help restore a sense of balance.",
+    "reversed_zh": "逆位时，它可能暗示松开掌控、重新考虑僵化习惯，或学习更自由地分享。这鼓励我们有意识地慷慨、信任，并在储蓄与享受之间找到更健康平衡。稳健的小步伐能帮助恢复内心的平衡感。",
+    "reflection_en": "Where might a little more flexibility bring both security and ease?",
+    "reflection_zh": "在哪里多一点灵活能同时带来安全感与轻松？",
+    "persona_en": "I guard what matters, while gently questioning overly tight control.",
+    "persona_zh": "我守护重要之物，同时温和质疑过紧的掌控。",
+    "image_prompt_subject": "A seated figure holding a coin tightly to chest with coins under feet and on head, city behind, mood of security, conservation and careful control"
+  },
+  {
+    "slug": "five-of-pentacles",
+    "name_en": "Five of Pentacles",
+    "name_zh": "星币五",
+    "arcana": "minor",
+    "suit": "pentacles",
+    "number": 5,
+    "keywords_en": [
+      "hardship",
+      "isolation",
+      "support",
+      "resilience"
+    ],
+    "keywords_zh": [
+      "困境",
+      "孤立",
+      "支持",
+      "韧性"
+    ],
+    "upright_en": "This card often invites reflection on feelings of hardship, exclusion, or being left out in the cold during a difficult period. It can highlight the importance of seeking support, noticing available help, and remembering that isolation can soften with connection. Consider how this theme touches your choices this week.",
+    "upright_zh": "这张牌常邀请人们反思困境、被排斥，或在艰难时期感到被留在寒冷中的感受。它提醒我们重视寻求支持、留意可得的帮助，并记得孤立能随连接而柔软。留意它如何影响你本周的选择，并给自己一点耐心，也给自己一点时间。",
+    "reversed_en": "Reversed, it may point to recovery, support becoming visible, or a sense of belonging returning. This can encourage accepting help, rebuilding stability, and recognizing resilience that carried you through. Patience and self-compassion can support meaningful change here.",
+    "reversed_zh": "逆位时，它可能指向恢复、支持变得可见，或归属感回归。这鼓励我们接受帮助、重建稳定，并认识陪伴自己走过困境的韧性。耐心与自我慈悲能支持有意义的转变。",
+    "reflection_en": "What source of support might be closer than it first appears?",
+    "reflection_zh": "哪个支持来源可能比最初看起来更近？",
+    "persona_en": "I walk beside hardship, pointing gently toward support and warmth.",
+    "persona_zh": "我陪伴困境前行，温和地指向支持与温暖。",
+    "image_prompt_subject": "Two figures walking through snow past a warmly lit stained glass window with five coins, one on crutches, mood of hardship, isolation and nearby support"
+  },
+  {
+    "slug": "six-of-pentacles",
+    "name_en": "Six of Pentacles",
+    "name_zh": "星币六",
+    "arcana": "minor",
+    "suit": "pentacles",
+    "number": 6,
+    "keywords_en": [
+      "generosity",
+      "sharing",
+      "balance",
+      "support"
+    ],
+    "keywords_zh": [
+      "慷慨",
+      "分享",
+      "平衡",
+      "支持"
+    ],
+    "upright_en": "This card often invites reflection on generosity, sharing resources, and the balance between giving and receiving. It can highlight the value of kindness offered freely, support accepted graciously, and awareness of fairness within exchanges of help. Notice where this energy feels strongest in daily life.",
+    "upright_zh": "这张牌常邀请人们反思慷慨、分享资源，以及给予与接受之间的平衡。它提醒我们重视自由给予的善意、优雅地接受支持，并留意帮助交换中的公平。观察这一能量在日常细节中的出现，温柔地回应它，也给自己一点时间。",
+    "reversed_en": "Reversed, it may suggest imbalance in giving, strings attached to help, or difficulty accepting support. This can encourage clearer boundaries, honest needs, and generosity that feels mutual and respectful. One small, honest step can begin shifting the pattern.",
+    "reversed_zh": "逆位时，它可能暗示给予失衡、帮助附带条件，或难以接受支持。这鼓励我们设立更清晰边界、诚实表达需要，并让慷慨显得相互而尊重。一个小而诚实的步伐能开始改变这一模式。",
+    "reflection_en": "How can giving and receiving feel more balanced and respectful right now?",
+    "reflection_zh": "此刻如何能让给予与接受感觉更平衡、更尊重？",
+    "persona_en": "I share generously, helping kindness circulate with fairness.",
+    "persona_zh": "我慷慨分享，帮助善意公平地流动。",
+    "image_prompt_subject": "A robed figure distributing coins to two kneeling figures while holding balanced scales, six coins above, mood of generosity, fairness and shared support"
+  },
+  {
+    "slug": "seven-of-pentacles",
+    "name_en": "Seven of Pentacles",
+    "name_zh": "星币七",
+    "arcana": "minor",
+    "suit": "pentacles",
+    "number": 7,
+    "keywords_en": [
+      "patience",
+      "investment",
+      "assessment",
+      "growth"
+    ],
+    "keywords_zh": [
+      "耐心",
+      "投入",
+      "评估",
+      "成长"
+    ],
+    "upright_en": "This card often invites reflection on patience, long-term effort, and pausing to assess how an investment of time or energy is growing. It can highlight the value of perspective, honest evaluation, and trusting gradual development. Notice how this theme appears in your daily life.",
+    "upright_zh": "这张牌常邀请人们反思耐心、长期努力，以及暂停评估时间或精力投入如何生长。它提醒我们重视长远视角、诚实评估，并信任渐进的发展过程。不妨留意它如何出现在日常生活的细节里，并温柔地回应，也给自己一点时间。",
+    "reversed_en": "Reversed, it may point to impatience, scattered effort, or uncertainty about whether current work feels worthwhile. This can encourage refocusing, adjusting strategy, and reconnecting with meaningful goals. Gentle, patient steps can make a real difference here.",
+    "reversed_zh": "逆位时，它可能指向缺乏耐心、努力分散，或不确定当前工作是否值得。这鼓励我们重新聚焦、调整策略，并重新连接有意义的目标。小小的步伐也能慢慢带来真实而温和的改变。",
+    "reflection_en": "What long-term growth deserves your patience and honest assessment today?",
+    "reflection_zh": "今天哪项长期成长值得你的耐心与诚实评估？",
+    "persona_en": "I tend growing efforts patiently, helping you assess with perspective.",
+    "persona_zh": "我耐心照料成长中的努力，帮助你以长远视角评估。",
+    "image_prompt_subject": "A farmer leaning on a hoe gazing at a vine bearing seven golden coins, cultivated field behind, mood of patience, assessment and gradual growth"
+  },
+  {
+    "slug": "eight-of-pentacles",
+    "name_en": "Eight of Pentacles",
+    "name_zh": "星币八",
+    "arcana": "minor",
+    "suit": "pentacles",
+    "number": 8,
+    "keywords_en": [
+      "diligence",
+      "mastery",
+      "practice",
+      "focus"
+    ],
+    "keywords_zh": [
+      "勤奋",
+      "精通",
+      "练习",
+      "专注"
+    ],
+    "upright_en": "This card often invites reflection on diligent practice, craftsmanship, and the quiet satisfaction of improving a skill step by step. It can highlight the value of focused repetition, attention to detail, and pride in work done carefully. Reflect on where this pattern feels most present today.",
+    "upright_zh": "这张牌常邀请人们反思勤奋练习、匠心，以及一步步提升技能的安静满足感。它提醒我们重视专注重复、留意细节，并为仔细完成的工作感到自豪。不妨想想这一主题今天在你的生活中如何显现，也给自己一点时间。",
+    "reversed_en": "Reversed, it may suggest perfectionism, monotony, or effort that feels disconnected from purpose. This can encourage refreshing your approach, celebrating progress, and reconnecting practice with enjoyment. Small, steady steps can help restore a sense of balance.",
+    "reversed_zh": "逆位时，它可能暗示完美主义、单调感，或努力与目标脱节。这鼓励我们更新方法、庆祝进展，并让练习重新与乐趣连接。稳健的小步伐能帮助恢复内心的平衡感。",
+    "reflection_en": "What skill would benefit most from your focused, patient practice?",
+    "reflection_zh": "哪项技能最能受益于你专注而耐心的练习？",
+    "persona_en": "I work steadily beside you, honoring practice and growing mastery.",
+    "persona_zh": "我稳步陪你工作，尊重练习与不断精进。",
+    "image_prompt_subject": "A craftsman seated carving pentacle designs into coins at a workbench, finished coins displayed nearby, town behind, mood of diligence, focus and mastery"
+  },
+  {
+    "slug": "nine-of-pentacles",
+    "name_en": "Nine of Pentacles",
+    "name_zh": "星币九",
+    "arcana": "minor",
+    "suit": "pentacles",
+    "number": 9,
+    "keywords_en": [
+      "self-reliance",
+      "abundance",
+      "refinement",
+      "independence"
+    ],
+    "keywords_zh": [
+      "自立",
+      "丰盛",
+      "精致",
+      "独立"
+    ],
+    "upright_en": "This card often invites reflection on self-reliance, cultivated abundance, and enjoying the fruits of sustained effort. It can highlight the value of independence, refined pleasures, and appreciating comforts earned through patience and thoughtful stewardship. Consider how this theme touches your choices this week.",
+    "upright_zh": "这张牌常邀请人们反思自立、用心培育的丰盛，以及享受持续努力的果实。它提醒我们重视独立、精致的愉悦，并珍惜通过耐心与周到经营获得的舒适。留意它如何影响你本周的选择，并给自己一点耐心，也给自己一点时间。",
+    "reversed_en": "Reversed, it may point to overwork, difficulty enjoying achievements, or independence feeling isolating. This can encourage rest, shared pleasure, and remembering that success can include ease and connection. Patience and self-compassion can support meaningful change here.",
+    "reversed_zh": "逆位时，它可能指向过度劳累、难以享受成就，或独立感到孤立。这鼓励我们休息、分享愉悦，并记得成功也可以包含轻松与连接。耐心与自我慈悲能支持有意义的转变。",
+    "reflection_en": "How could you savor what you have cultivated with greater ease?",
+    "reflection_zh": "你如何能以更轻松的方式品味自己培育的成果？",
+    "persona_en": "I savor earned abundance, celebrating independence with graceful ease.",
+    "persona_zh": "我品味来之不易的丰盛，以优雅轻松庆祝独立。",
+    "image_prompt_subject": "An elegantly dressed figure standing in a lush vineyard with nine coins among grapes, a falcon perched on hand, mood of abundance, refinement and independence"
+  },
+  {
+    "slug": "ten-of-pentacles",
+    "name_en": "Ten of Pentacles",
+    "name_zh": "星币十",
+    "arcana": "minor",
+    "suit": "pentacles",
+    "number": 10,
+    "keywords_en": [
+      "legacy",
+      "family",
+      "stability",
+      "tradition"
+    ],
+    "keywords_zh": [
+      "传承",
+      "家庭",
+      "稳定",
+      "传统"
+    ],
+    "upright_en": "This card often invites reflection on long-term stability, shared resources, and the legacy created through family, community, or tradition. It can highlight the value of planning thoughtfully, honoring roots, and building foundations that support future generations. Notice where this energy feels strongest in daily life.",
+    "upright_zh": "这张牌常邀请人们反思长期稳定、共享资源，以及通过家庭、社区或传统创造的传承。它提醒我们周到规划、尊重根源，并建造能支持未来世代的基础。观察这一能量在日常细节中的出现，温柔地回应它，也给自己一点时间。",
+    "reversed_en": "Reversed, it may suggest tension around shared resources, traditions, or long-term plans needing review. This can encourage honest conversation, flexible planning, and redefining stability in ways that fit current values. One small, honest step can begin shifting the pattern.",
+    "reversed_zh": "逆位时，它可能暗示围绕共享资源、传统或长期计划的紧张需要检视。这鼓励我们诚实对话、灵活规划，并以符合当前价值的方式重新定义稳定。一个小而诚实的步伐能开始改变这一模式。",
+    "reflection_en": "What foundation would you like to strengthen for the long term?",
+    "reflection_zh": "你想为长远未来强化哪一处基础？",
+    "persona_en": "I honor roots and legacy, helping foundations support what endures.",
+    "persona_zh": "我尊重根源与传承，帮助基础支撑长久之物。",
+    "image_prompt_subject": "A multigenerational family gathered in a courtyard archway with ten coins arranged above, dogs and elders present, mood of legacy, stability and shared abundance"
+  },
+  {
+    "slug": "page-of-pentacles",
+    "name_en": "Page of Pentacles",
+    "name_zh": "星币侍从",
+    "arcana": "minor",
+    "suit": "pentacles",
+    "number": 11,
+    "keywords_en": [
+      "learning",
+      "curiosity",
+      "practicality",
+      "ambition"
+    ],
+    "keywords_zh": [
+      "学习",
+      "好奇",
+      "务实",
+      "抱负"
+    ],
+    "upright_en": "This card often invites reflection on practical learning, curious study, and the early stages of building a tangible goal. It can highlight the value of diligence, openness to instruction, and treating small beginnings with serious, hopeful attention. Notice how this theme appears in your daily life.",
+    "upright_zh": "这张牌常邀请人们反思实际学习、好奇探索，以及建造具体目标的早期阶段。它提醒我们重视勤奋、乐于接受指导，并以认真而充满希望的态度对待小小开端。不妨留意它如何出现在日常生活的细节里，并温柔地回应。",
+    "reversed_en": "Reversed, it may point to scattered study, procrastination, or difficulty turning ideas into practical steps. This can encourage structure, mentorship, and focusing on one achievable learning goal. Gentle, patient steps can make a real difference here.",
+    "reversed_zh": "逆位时，它可能指向学习分散、拖延，或难以把想法变成实际步骤。这鼓励我们建立结构、寻求指导，并专注于一个可实现的学习目标。小小的步伐也能慢慢带来真实而温和的改变。",
+    "reflection_en": "What practical skill are you eager to learn step by step?",
+    "reflection_zh": "你渴望一步步学习哪项实际技能？",
+    "persona_en": "I study eagerly and practically, turning curiosity into steady progress.",
+    "persona_zh": "我热切而务实地学习，把好奇变成稳步进展。",
+    "image_prompt_subject": "A young figure standing in a green field holding a golden coin aloft with both hands, trees and plowed land behind, mood of learning, curiosity and ambition"
+  },
+  {
+    "slug": "knight-of-pentacles",
+    "name_en": "Knight of Pentacles",
+    "name_zh": "星币骑士",
+    "arcana": "minor",
+    "suit": "pentacles",
+    "number": 12,
+    "keywords_en": [
+      "reliability",
+      "routine",
+      "persistence",
+      "steadiness"
+    ],
+    "keywords_zh": [
+      "可靠",
+      "常规",
+      "坚持",
+      "稳健"
+    ],
+    "upright_en": "This card often invites reflection on reliability, steady routine, and progress made through consistent, practical effort. It can highlight the value of patience, responsibility, and trusting that dependable habits often create lasting results over time. Reflect on where this pattern feels most present today.",
+    "upright_zh": "这张牌常邀请人们反思可靠性、稳健常规，以及通过持续实际努力取得的进展。它提醒我们重视耐心、责任感，并信任可靠习惯常能在时间中创造持久成果。不妨想想这一主题今天在你的生活中如何显现，也给自己一点时间。",
+    "reversed_en": "Reversed, it may suggest stagnation, rigidity, or routine that has become uninspiring. This can encourage gentle variety, renewed purpose, and flexibility while keeping the strengths of steady commitment. Small, steady steps can help restore a sense of balance.",
+    "reversed_zh": "逆位时，它可能暗示停滞、僵化，或常规变得缺乏灵感。这鼓励我们加入温和变化、重燃目标，并在保持稳健承诺优势的同时增加灵活。稳健的小步伐能帮助恢复内心的平衡感。",
+    "reflection_en": "What steady habit is quietly supporting your progress right now?",
+    "reflection_zh": "此刻哪个稳健习惯正在安静地支持你的进展？",
+    "persona_en": "I move steadily and reliably, valuing patience over haste.",
+    "persona_zh": "我稳健可靠地前行，重视耐心胜于匆忙。",
+    "image_prompt_subject": "An armored knight seated calmly on a sturdy horse holding a golden coin, plowed fields behind, mood of reliability, patience and steady progress"
+  },
+  {
+    "slug": "queen-of-pentacles",
+    "name_en": "Queen of Pentacles",
+    "name_zh": "星币王后",
+    "arcana": "minor",
+    "suit": "pentacles",
+    "number": 13,
+    "keywords_en": [
+      "nurturing",
+      "resourcefulness",
+      "groundedness",
+      "generosity"
+    ],
+    "keywords_zh": [
+      "滋养",
+      "足智多谋",
+      "踏实",
+      "慷慨"
+    ],
+    "upright_en": "This card often invites reflection on nurturing practicality, resourcefulness, and creating comfort through thoughtful care. It can highlight the value of grounded generosity, managing resources wisely, and tending both people and projects with warm steadiness. Consider how this theme touches your choices this week.",
+    "upright_zh": "这张牌常邀请人们反思滋养的务实、足智多谋，以及通过周到照料创造舒适。它提醒我们重视踏实的慷慨、明智管理资源，并以温暖稳健照料人与项目。留意它如何影响你本周的选择，并给自己一点耐心，也给自己一点时间。",
+    "reversed_en": "Reversed, it may point to overgiving, neglected self-care, or practical worries crowding out warmth. This can encourage boundaries, rest, and remembering that your own needs deserve generous attention too. Patience and self-compassion can support meaningful change here.",
+    "reversed_zh": "逆位时，它可能指向过度付出、忽视自我照顾，或实际忧虑挤占温暖。这鼓励我们设立边界、休息，并记得自己的需要也值得慷慨关注。耐心与自我慈悲能支持有意义的转变。",
+    "reflection_en": "How can you offer care to others while also tending your own needs?",
+    "reflection_zh": "你如何能在关照他人的同时也照料自己的需要？",
+    "persona_en": "I nurture with practical warmth, making resources serve wellbeing.",
+    "persona_zh": "我以务实的温暖滋养，让资源服务于安康。",
+    "image_prompt_subject": "A queen seated on a carved throne in a lush garden holding a golden coin, flowers and a rabbit nearby, mood of nurturing, resourcefulness and grounded warmth"
+  },
+  {
+    "slug": "king-of-pentacles",
+    "name_en": "King of Pentacles",
+    "name_zh": "星币国王",
+    "arcana": "minor",
+    "suit": "pentacles",
+    "number": 14,
+    "keywords_en": [
+      "stability",
+      "leadership",
+      "abundance",
+      "dependability"
+    ],
+    "keywords_zh": [
+      "稳定",
+      "领导力",
+      "丰盛",
+      "可靠"
+    ],
+    "upright_en": "This card often invites reflection on dependable leadership, mature stewardship of resources, and stability built through experience. It can highlight the value of practical wisdom, generous responsibility, and creating security that benefits both self and community. Notice where this energy feels strongest in daily life.",
+    "upright_zh": "这张牌常邀请人们反思可靠的领导力、成熟的资源经营，以及通过经验建立的稳定。它提醒我们重视实际智慧、慷慨的责任感，并创造惠及自己与社区的安全感。观察这一能量在日常细节中的出现，温柔地回应它。",
+    "reversed_en": "Reversed, it may suggest stubbornness, overemphasis on material measures, or leadership lacking flexibility. This can encourage generosity, adaptability, and remembering values beyond accumulation or status. One small, honest step can begin shifting the pattern.",
+    "reversed_zh": "逆位时，它可能暗示固执、过度强调物质衡量，或领导力缺乏灵活。这鼓励我们慷慨、适应变化，并记得积累或地位之外的价值。一个小而诚实的步伐能开始改变这一模式。",
+    "reflection_en": "What does responsible, generous stewardship look like in your life?",
+    "reflection_zh": "在你的生活中，负责任而慷慨的经营是什么样子？",
+    "persona_en": "I lead with grounded stability, stewarding resources wisely and generously.",
+    "persona_zh": "我以踏实稳定领导，明智而慷慨地经营资源。",
+    "image_prompt_subject": "A mature king seated on a bull-carved throne holding a golden coin and scepter, vineyard and castle behind, mood of stability, abundance and dependable leadership"
+  }
+]
