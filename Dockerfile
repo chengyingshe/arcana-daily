@@ -13,6 +13,7 @@ COPY data/cards.json data/cards.json
 COPY assets assets
 COPY mcp mcp
 COPY skill skill
+COPY static static
 COPY --from=web /src/dist frontend/dist
 ENV PYTHONUNBUFFERED=1 DATA_DIR=/data
 EXPOSE 8011

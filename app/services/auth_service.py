@@ -1,0 +1,182 @@
+from __future__ import annotations
+
+import uuid
+from datetime import datetime, timedelta, timezone
+
+from jose import jwt
+from passlib.context import CryptContext
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.config import settings
+from app.models import CreditTransaction, User
+
+pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+
+
+def hash_password(password: str) -> str:
+    return pwd_context.hash(password)
+
+
+def verify_password(plain: str, hashed: str) -> bool:
+    return pwd_context.verify(plain, hashed)
+
+
+def create_access_token(user_id: uuid.UUID) -> str:
+    expires = datetime.now(timezone.utc) + timedelta(
+        minutes=settings.JWT_ACCESS_TOKEN_EXPIRE_MINUTES
+    )
+    payload = {
+        "sub": str(user_id),
+        "exp": expires,
+        "type": "access",
+    }
+    return jwt.encode(payload, settings.JWT_SECRET_KEY, algorithm=settings.JWT_ALGORITHM)
+
+
+def create_refresh_token(user_id: uuid.UUID) -> str:
+    expires = datetime.now(timezone.utc) + timedelta(
+        days=settings.JWT_REFRESH_TOKEN_EXPIRE_DAYS
+    )
+    payload = {
+        "sub": str(user_id),
+        "exp": expires,
+        "type": "refresh",
+    }
+    return jwt.encode(payload, settings.JWT_SECRET_KEY, algorithm=settings.JWT_ALGORITHM)
+
+
+def validate_refresh_token(token: str) -> uuid.UUID | None:
+    try:
+        payload = jwt.decode(
+            token, settings.JWT_SECRET_KEY, algorithms=[settings.JWT_ALGORITHM]
+        )
+        if payload.get("type") != "refresh":
+            return None
+        return uuid.UUID(payload["sub"])
+    except Exception:
+        return None
+
+
+def grant_signup_credits(db: AsyncSession, user: User) -> None:
+    """Give a newly created user their signup credits + ledger entry."""
+    amount = settings.SIGNUP_CREDITS
+    user.credits = amount
+    db.add(
+        CreditTransaction(
+            user_id=user.id,
+            amount=amount,
+            balance_after=amount,
+            kind="signup",
+        )
+    )
+
+
+async def upsert_user_by_email(
+    db: AsyncSession,
+    *,
+    email: str,
+) -> User:
+    result = await db.execute(select(User).where(User.email == email))
+    user = result.scalar_one_or_none()
+    if user is None:
+        user = User(
+            email=email,
+            name=email.split("@")[0],
+        )
+        db.add(user)
+        await db.flush()
+        grant_signup_credits(db, user)
+        await db.flush()
+    return user
+
+
+async def authenticate_admin(
+    db: AsyncSession, *, username: str, password: str
+) -> User | None:
+    # Keep all invalid credentials indistinguishable to callers.
+    if username not in {settings.ADMIN_USERNAME, settings.ADMIN_EMAIL}:
+        return None
+    result = await db.execute(
+        select(User).where(User.email == settings.ADMIN_EMAIL, User.role == "admin")
+    )
+    user = result.scalar_one_or_none()
+    if user is None or user.password_hash is None or not verify_password(password, user.password_hash):
+        return None
+    return user
+
+
+async def seed_admin(db: AsyncSession) -> None:
+    result = await db.execute(select(User).where(User.email == settings.ADMIN_EMAIL))
+    user = result.scalar_one_or_none()
+    if user is None:
+        user = User(
+            email=settings.ADMIN_EMAIL,
+            name=settings.ADMIN_USERNAME,
+            password_hash=hash_password(settings.ADMIN_PASSWORD),
+            role="admin",
+            is_active=True,
+            must_change_password=True,
+            credits=0,
+        )
+        db.add(user)
+    else:
+        user.role = "admin"
+        user.is_active = True
+        if user.password_hash is None:
+            user.password_hash = hash_password(settings.ADMIN_PASSWORD)
+            user.must_change_password = True
+    await db.flush()
+
+
+async def authenticate_user(
+    db: AsyncSession, *, email: str, password: str
+) -> User | None:
+    result = await db.execute(select(User).where(User.email == email))
+    user = result.scalar_one_or_none()
+    if user is None or user.password_hash is None:
+        return None
+    if not verify_password(password, user.password_hash):
+        return None
+    return user
+
+
+async def update_user_profile(
+    db: AsyncSession, *, user_id: uuid.UUID, name: str, avatar_url: str | None
+) -> User:
+    result = await db.execute(select(User).where(User.id == user_id))
+    user = result.scalar_one_or_none()
+    if user is None:
+        raise ValueError("User not found")
+    user.name = name
+    user.avatar_url = avatar_url
+    await db.flush()
+    return user
+
+
+async def change_password(
+    db: AsyncSession, *, user_id: uuid.UUID, old_password: str, new_password: str
+) -> User:
+    result = await db.execute(select(User).where(User.id == user_id))
+    user = result.scalar_one_or_none()
+    if user is None:
+        raise ValueError("User not found")
+    if user.password_hash is None or not verify_password(old_password, user.password_hash):
+        raise ValueError("Old password is incorrect")
+    user.password_hash = hash_password(new_password)
+    user.must_change_password = False
+    await db.flush()
+    return user
+
+
+async def reset_password(
+    db: AsyncSession, *, email: str, new_password: str
+) -> User:
+    result = await db.execute(select(User).where(User.email == email))
+    user = result.scalar_one_or_none()
+    if user is None:
+        raise ValueError("User not found")
+    user.password_hash = hash_password(new_password)
+    user.must_change_password = False
+    await db.flush()
+    return user

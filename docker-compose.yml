@@ -1,20 +1,57 @@
 name: tarot-prod
 services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: tarot
+      POSTGRES_USER: tarot
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes: [/data/disk/projects/tarot-prod/postgres:/var/lib/postgresql/data]
+    healthcheck: {test: [CMD-SHELL, "pg_isready -U tarot -d tarot"], interval: 5s, timeout: 5s, retries: 20}
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    volumes: [/data/disk/projects/tarot-prod/redis:/data]
+    healthcheck: {test: [CMD, redis-cli, ping], interval: 5s, timeout: 3s, retries: 20}
   tarot:
     build: .
     restart: unless-stopped
     env_file: /home/ubuntu/.tarot-prod.env
-    volumes:
-      - /data/disk/projects/tarot-prod:/data
+    environment:
+      DATABASE_URL: postgresql+asyncpg://tarot:${POSTGRES_PASSWORD}@postgres:5432/tarot
+      REDIS_URL: redis://redis:6379/0
+      DATA_DIR: /data
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+    volumes: [/data/disk/projects/tarot-prod/app:/data]
     labels:
-      - "traefik.enable=true"
-      - "traefik.docker.network=traefik-net"
-      - "traefik.http.routers.tarot.rule=Host(`tarot.maxime-she.site`)"
-      - "traefik.http.routers.tarot.entrypoints=websecure"
-      - "traefik.http.routers.tarot.tls=true"
-      - "traefik.http.routers.tarot.tls.certresolver=cloudflare"
-      - "traefik.http.services.tarot.loadbalancer.server.port=8011"
+      - traefik.enable=true
+      - traefik.docker.network=traefik-net
+      - traefik.http.routers.tarot.rule=Host(`tarot.maxime-she.site`)
+      - traefik.http.routers.tarot.entrypoints=websecure
+      - traefik.http.routers.tarot.tls=true
+      - traefik.http.routers.tarot.tls.certresolver=cloudflare
+      - traefik.http.routers.tarot.priority=10
+      - traefik.http.services.tarot.loadbalancer.server.port=8011
+    networks: [default,traefik-net]
+  tarot-mcp:
+    build: ./tarot-mcp
+    restart: unless-stopped
+    environment:
+      TAROT_API_BASE: http://tarot:8011
+      PORT: 8012
+    depends_on: [tarot]
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=traefik-net
+      - traefik.http.routers.tarot-mcp.rule=Host(`tarot.maxime-she.site`) && PathPrefix(`/mcp`)
+      - traefik.http.routers.tarot-mcp.entrypoints=websecure
+      - traefik.http.routers.tarot-mcp.tls=true
+      - traefik.http.routers.tarot-mcp.tls.certresolver=cloudflare
+      - traefik.http.routers.tarot-mcp.priority=100
+      - traefik.http.services.tarot-mcp.loadbalancer.server.port=8012
     networks: [default,traefik-net]
 networks:
-  traefik-net:
-    external: true
+  traefik-net: {external: true}
