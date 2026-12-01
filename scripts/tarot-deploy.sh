@@ -11,7 +11,7 @@ echo "deploying $TAG"
 git checkout -f "$TAG"
 docker compose -f /home/ubuntu/tarot/docker-compose.yml --env-file /home/ubuntu/.tarot-prod.env up -d --build tarot tarot-mcp
 for i in $(seq 1 90); do
-  if curl -fsS http://127.0.0.1:8011/health >/dev/null 2>&1; then
+  if docker exec tarot-prod-tarot-1 python3 -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8011/health', timeout=3)" >/dev/null 2>&1; then
     echo "backend healthy"
     break
   fi
