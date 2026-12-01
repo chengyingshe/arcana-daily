@@ -5,6 +5,7 @@ from pathlib import Path
 from typing import Annotated, AsyncIterator
 import httpx
 from PIL import Image
+from redis.asyncio import Redis
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request
 from fastapi.responses import FileResponse, StreamingResponse
 from pydantic import BaseModel, Field
@@ -133,6 +134,31 @@ async def auth_context(request:Request,db:AsyncSession):
  if not user.is_active:raise HTTPException(403,"account disabled")
  return user,source
 
+async def _fixed_window_limit(key:str,limit:int,window_seconds:int,message:str):
+ try:
+  redis=Redis.from_url(settings.REDIS_URL,decode_responses=True)
+  try:
+   count=await redis.incr(key)
+   if count==1:await redis.expire(key,window_seconds)
+  finally:await redis.aclose()
+ except Exception:
+  log.exception("rate limit backend unavailable")
+  raise HTTPException(503,"rate_limit_unavailable")
+ if count>limit:raise HTTPException(429,message)
+
+async def reading_rate_limit(request:Request):
+ forwarded=request.headers.get("x-forwarded-for","").split(",")[-1].strip()
+ ip=forwarded or (request.client.host if request.client else "unknown")
+ bucket=int(datetime.now(timezone.utc).timestamp())//settings.READING_RATE_WINDOW_SECONDS
+ await _fixed_window_limit(f"tarot:reading:{ip}:{bucket}",settings.READING_RATE_LIMIT,settings.READING_RATE_WINDOW_SECONDS,"reading_rate_limit_exceeded_try_again_later")
+
+async def day_card_daily_limit(user:User):
+ # API keys use the same user id, so MCP cannot bypass the web allowance.
+ # Use the server day so clients cannot evade the guardrail with local_date.
+ server_day=datetime.now(timezone.utc).date().isoformat()
+ key=f"tarot:day-card:{user.id}:{server_day}"
+ await _fixed_window_limit(key,settings.DAY_CARD_DAILY_LIMIT,172800,"day_card_daily_limit_reached_try_again_tomorrow")
+
 async def charge(db,user,device,cost,kind):
  if user:
   if not settings.CREDITS_ENABLED:return ("free",user.id,0)
@@ -172,9 +198,10 @@ async def daily(x:DailyIn,request:Request,db:Annotated[AsyncSession,Depends(get_
  return {"card":pub(BY_SLUG[row.card_slug],True),"local_date":str(x.local_date)}
 @router.post("/reading/stream")
 async def reading(x:ReadingIn,request:Request,db:Annotated[AsyncSession,Depends(get_db)]):
+ await reading_rate_limit(request)
  user,source=await auth_context(request,db)
  if x.type not in ("daily","spread"):raise HTTPException(400,"type must be daily or spread")
- receipt=await charge(db,user,x.device_id,settings.CREDITS_PER_SPREAD,"spread") if x.type=="spread" else None
+ receipt=await charge(db,user,x.device_id,settings.CREDITS_PER_SPREAD,"spread") if x.type=="spread" else (await charge(db,None,x.device_id,0,"daily") if not user else None)
  if receipt:await db.commit()
  seed=str(user.id) if user else x.device_id; ps=picks(seed,str(x.local_date)+(x.question or ""),3 if x.type=="spread" else 1)
  cards_payload=[dict(p["card"],reversed=p["reversed"]) for p in ps]
@@ -239,10 +266,12 @@ async def day_card(x:DayIn,request:Request,bg:BackgroundTasks,db:Annotated[Async
  summary=x.summary.strip()
  if not summary or len(x.summary)>2000:raise HTTPException(400,"summary is required and must be at most 2000 characters")
  user,source=await auth_context(request,db);summary_hash=hashlib.sha256(summary.encode()).hexdigest()
+ if user:await day_card_daily_limit(user)
+ receipt=await charge(db,user,x.device_id,settings.CREDITS_PER_DAY_CARD,"day_card")
  cached=(await db.execute(select(DayCardRow).where(DayCardRow.summary_hash==summary_hash,DayCardRow.lang==x.lang,DayCardRow.status=="done").order_by(DayCardRow.finished_at.desc()).limit(1))).scalar_one_or_none()
  if cached:
-  return {"job_id":str(cached.id),"credits":user.credits if user else None,"guest_tries_remaining":None,"credits_enabled":settings.CREDITS_ENABLED,"cached":True}
- receipt=await charge(db,user,x.device_id,settings.CREDITS_PER_DAY_CARD,"day_card")
+  await db.commit()
+  return {"job_id":str(cached.id),"credits":user.credits if user else None,"guest_tries_remaining":None if user else settings.GUEST_FREE_TRIES-receipt[2],"credits_enabled":settings.CREDITS_ENABLED,"cached":True}
  row=DayCardRow(user_id=user.id if user else None,device_id=None if user else x.device_id,local_date=x.local_date,summary_hash=summary_hash,lang=x.lang,status="pending",source=source,charged=not user or settings.CREDITS_ENABLED);db.add(row);await db.flush();await db.commit();bg.add_task(run_job,row.id,summary,x.lang)
  return {"job_id":str(row.id),"credits":user.credits if user else None,"guest_tries_remaining":None if user else settings.GUEST_FREE_TRIES-receipt[2],"credits_enabled":settings.CREDITS_ENABLED,"cached":False}
 @router.get("/day-card/{jid}")

@@ -36,7 +36,7 @@ python server.py --stdio
 
 ## 工具
 
-- `tarot_day_card(day_summary, local_date?, lang?)` — 把一天的总结变成专属塔罗牌（图 + 解读 + 反思问题），约 30–60 秒，每天免费 3 次。
+- `tarot_day_card(day_summary, local_date?, lang?)` — 把一天的总结变成专属塔罗牌（图 + 解读 + 反思问题），约 30–60 秒；登录用户免费，每人每天最多 5 次。
 - `tarot_daily_card(question?, lang?)` — 经典每日一牌（同一天同一张）。
 - `tarot_draw_spread(question, lang?)` — 三牌深度解读（过去 / 现在 / 下一步）。
 - `tarot_card_meaning(card, lang?)` — 查任意牌的正逆位牌义。

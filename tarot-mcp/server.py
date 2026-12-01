@@ -10,8 +10,8 @@ tarot card image plus a reflective reading.
 Auth: users create an API key on the website (Profile -> MCP) and configure
 it as an Authorization: Bearer header (remote MCP) or TAROT_API_KEY env
 (stdio). Authenticated generations are saved to the user's collection on the
-website ("My Tarot"). A spread costs 1 credit and a day card costs 2.
-Without a key only tarot_daily_card and tarot_card_meaning work (guest mode).
+website ("My Tarot"). Registered users currently use spreads and day cards free.
+Without a key, guest tools share a three-use device allowance.
 
 Transports:
   python server.py            -> streamable HTTP on $PORT (default 8012), path /mcp
@@ -136,7 +136,7 @@ async def tarot_day_card(day_summary: str, ctx: Context, local_date: str = "",
     include secrets, amounts, or other people's private details. Returns the
     generated card image, its name, a reflective reading tied to the day, and
     a reflection question. Generation takes ~30-60 seconds. Requires the
-    user's API key. This costs 2 credits. The result is saved
+    user's API key. Registered users currently use this free, up to 5 times per day. The result is saved
     to the user's collection on the website (My Tarot).
     """
     key = _api_key(ctx)
@@ -154,8 +154,8 @@ async def tarot_day_card(day_summary: str, ctx: Context, local_date: str = "",
             if r.status_code == 402:
                 return [NO_CREDITS_MSG.get(lang, NO_CREDITS_MSG["en"])]
             if r.status_code == 429:
-                return ["今日之牌的免费额度已用完（每天 3 次），明天再来。" if lang == "zh"
-                        else "Daily free day-card limit reached (3/day). Try again tomorrow."]
+                return ["今日之牌今天已生成 5 次，明天再来。" if lang == "zh"
+                        else "Daily day-card limit reached (5/day). Try again tomorrow."]
             r.raise_for_status()
             job_id = r.json()["job_id"]
             result = None
@@ -221,7 +221,7 @@ async def tarot_draw_spread(question: str, ctx: Context, lang: str = "zh",
 
     Returns the three card images and a reflective reading. For entertainment
     and self-reflection; it does not predict outcomes. Requires the user's
-    API key. This costs 1 credit. It is saved to the user's
+    API key. Registered users currently use this free. It is saved to the user's
     website collection.
     """
     key = _api_key(ctx)

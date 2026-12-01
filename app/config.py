@@ -66,6 +66,9 @@ class Settings(BaseSettings):
     CREDITS_PER_SPREAD: int = 1
     CREDITS_PER_DAY_CARD: int = 2
     GUEST_FREE_TRIES: int = 3
+    DAY_CARD_DAILY_LIMIT: int = 5
+    READING_RATE_LIMIT: int = 20
+    READING_RATE_WINDOW_SECONDS: int = 600
 
     # Seeded administrator (production values belong only in the server env)
     ADMIN_USERNAME: str = "admin"
