@@ -16,7 +16,7 @@ from app.tarot_api import CARDS, BY_SLUG, DATA, router as tarot_router
 
 ROOT=Path(__file__).parents[1]; DIST=ROOT/"frontend/dist"
 SITE_URL="https://tarot.maxime-she.site"
-SEO_STYLE="""body{margin:0;background:#050817;color:#eee;font-family:system-ui,-apple-system,sans-serif;line-height:1.7}main{max-width:900px;margin:48px auto;padding:24px}a{color:#e6c36a}h1,h2{font-family:Georgia,serif;color:#f7e7b1}.card-detail{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:36px;align-items:start}.card-detail img{width:100%;border:1px solid #9f7b35;border-radius:12px}.keywords{color:#e6c36a}.card-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;padding:0;list-style:none}.card-list a{display:block;padding:14px;border:1px solid #3b3158;border-radius:8px;text-decoration:none;background:#0b1027}@media(max-width:650px){.card-detail{grid-template-columns:1fr}.card-detail img{max-width:280px}}"""
+SEO_STYLE="""*{box-sizing:border-box}html{scroll-padding-top:80px}body{margin:0;background:#050817;color:#eee;font-family:system-ui,-apple-system,sans-serif;line-height:1.7;overflow-x:hidden}main{max-width:1000px;margin:48px auto;padding:24px}a{color:#e6c36a;min-height:40px}h1,h2{font-family:Georgia,serif;color:#f7e7b1;scroll-margin-top:80px}.card-detail{display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr);gap:36px;align-items:start}.card-detail img{width:100%;border:1px solid #9f7b35;border-radius:12px}.keywords{color:#e6c36a;overflow-wrap:anywhere}.card-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:18px;padding:0;list-style:none}.card-list a{display:block;border:1px solid #3b3158;border-radius:8px;text-decoration:none;background:#0b1027;overflow:hidden}.card-list img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;background:#151e42}.card-list span{display:grid;place-items:center;min-height:48px;padding:6px;text-align:center}@media(max-width:650px){main{width:100%;margin:20px auto;padding:16px}h1{font-size:34px;line-height:1.15}.card-detail{grid-template-columns:1fr}.card-detail img{max-width:280px;margin:auto}.card-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.card-list span{font-size:13px}.keywords{white-space:normal}}"""
 
 def _head(title:str,description:str,canonical:str,image:str|None=None)->str:
  title=html.escape(title);description=html.escape(description,quote=True);canonical=html.escape(canonical,quote=True)
@@ -59,7 +59,7 @@ async def old_skill():return FileResponse(ROOT/"skill/tarot-day-card.md",filenam
 async def skill_bundle():return FileResponse(ROOT/"static/tarot-mcp-skill.tar.gz",media_type="application/gzip",filename="tarot-mcp-skill.tar.gz")
 @app.get("/cards",response_class=HTMLResponse)
 async def seo_cards():
- items="".join(f'<li><a href="/cards/{html.escape(c["slug"])}">{html.escape(c["name_zh"])} {html.escape(c["name_en"])}</a></li>' for c in CARDS)
+ items="".join(f'<li><a href="/cards/{html.escape(c["slug"])}"><img loading="lazy" src="/assets/cards/{html.escape(c["slug"])}.webp" alt="{html.escape(c["name_zh"])} {html.escape(c["name_en"])}"><span>{html.escape(c["name_zh"])}<br>{html.escape(c["name_en"])}</span></a></li>' for c in CARDS)
  description="探索完整的 78 张塔罗牌牌义，包含中英文牌名、关键词、正位与逆位解读及反思问题。"
  return _page(_head("78 张塔罗牌牌义 | Arcana Daily",description,f"{SITE_URL}/cards"),f'<nav><a href="/">← 返回首页</a></nav><h1>78 张塔罗牌牌义</h1><p>{description}</p><ul class="card-list">{items}</ul>')
 
