@@ -11,7 +11,7 @@ from app.config import settings
 from app.database import Base, async_session_factory, engine
 from app.models import Card
 from app.routers import admin, analytics, auth, credits, oauth, redeem
-from app.services.auth_service import seed_admin
+from app.services.auth_service import backfill_signup_credits, seed_admin
 from app.tarot_api import CARDS, BY_SLUG, DATA, router as tarot_router
 
 ROOT=Path(__file__).parents[1]; DIST=ROOT/"frontend/dist"
@@ -21,6 +21,7 @@ async def lifespan(app):
  async with async_session_factory() as db:
   async with db.begin():
    await seed_admin(db)
+   await backfill_signup_credits(db)
    if not (await db.execute(select(Card.slug).limit(1))).scalar_one_or_none():db.add_all([Card(slug=c["slug"],data=c) for c in CARDS])
  yield
 app=FastAPI(title=settings.APP_NAME,version="2.0.0",lifespan=lifespan)

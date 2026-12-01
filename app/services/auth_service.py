@@ -74,6 +74,29 @@ def grant_signup_credits(db: AsyncSession, user: User) -> None:
     )
 
 
+async def backfill_signup_credits(db: AsyncSession) -> int:
+    """Grant signup credits once to pre-existing non-admin users missing that ledger row."""
+    if not settings.CREDITS_ENABLED:
+        return 0
+    signup_user_ids = select(CreditTransaction.user_id).where(
+        CreditTransaction.kind == "signup"
+    )
+    result = await db.execute(
+        select(User).where(User.role != "admin", User.id.not_in(signup_user_ids))
+    )
+    users = list(result.scalars().all())
+    for user in users:
+        user.credits += settings.SIGNUP_CREDITS
+        db.add(CreditTransaction(
+            user_id=user.id,
+            amount=settings.SIGNUP_CREDITS,
+            balance_after=user.credits,
+            kind="signup",
+        ))
+    await db.flush()
+    return len(users)
+
+
 async def upsert_user_by_email(
     db: AsyncSession,
     *,

@@ -9,9 +9,8 @@ tarot card image plus a reflective reading.
 
 Auth: users create an API key on the website (Profile -> MCP) and configure
 it as an Authorization: Bearer header (remote MCP) or TAROT_API_KEY env
-(stdio). Authenticated generations are currently free while the credits system is
-disabled and are saved to the user's collection on the website ("My Tarot").
-If credits are re-enabled, a spread costs 1 credit and a day card costs 2.
+(stdio). Authenticated generations are saved to the user's collection on the
+website ("My Tarot"). A spread costs 1 credit and a day card costs 2.
 Without a key only tarot_daily_card and tarot_card_meaning work (guest mode).
 
 Transports:
@@ -80,8 +79,8 @@ NO_KEY_MSG = {
     "en": "This needs an account key: create an MCP API key at https://tarot.maxime-she.site/profile and configure it in your MCP client (Authorization: Bearer <key>). Results are saved to My Tarot on the website.",
 }
 NO_CREDITS_MSG = {
-    "zh": "积分不足。注册用户在积分系统关闭期间免费使用；若积分系统重新开启，今日之牌需 2 积分、三牌解读需 1 积分。请到网站个人页查看账户状态。",
-    "en": "Insufficient credits. Registered users generate for free while credits are disabled; if credits are re-enabled, a day card costs 2 credits and a spread costs 1. Check your account status on the profile page.",
+    "zh": "积分不足。今日之牌需 2 积分、三牌解读需 1 积分。请到网站个人页兑换积分或登记购买意向。",
+    "en": "Insufficient credits. A day card costs 2 credits and a spread costs 1. Redeem credits or register purchase interest on the profile page.",
 }
 
 
@@ -137,8 +136,7 @@ async def tarot_day_card(day_summary: str, ctx: Context, local_date: str = "",
     include secrets, amounts, or other people's private details. Returns the
     generated card image, its name, a reflective reading tied to the day, and
     a reflection question. Generation takes ~30-60 seconds. Requires the
-    user's API key. Registered users currently generate for free; if the
-    credits system is re-enabled, this costs 2 credits. The result is saved
+    user's API key. This costs 2 credits. The result is saved
     to the user's collection on the website (My Tarot).
     """
     key = _api_key(ctx)
@@ -223,8 +221,7 @@ async def tarot_draw_spread(question: str, ctx: Context, lang: str = "zh",
 
     Returns the three card images and a reflective reading. For entertainment
     and self-reflection; it does not predict outcomes. Requires the user's
-    API key. Registered users currently generate for free; if the credits
-    system is re-enabled, this costs 1 credit. It is saved to the user's
+    API key. This costs 1 credit. It is saved to the user's
     website collection.
     """
     key = _api_key(ctx)
