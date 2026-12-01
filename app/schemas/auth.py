@@ -53,6 +53,7 @@ class UserOut(BaseModel):
     avatar_url: str | None = None
     is_active: bool = True
     credits: int = 0
+    credits_enabled: bool = True
     role: str = "user"
     has_password: bool = False
     must_change_password: bool = False

@@ -8,6 +8,7 @@ from pydantic import BaseModel
 
 class CreditsOut(BaseModel):
     credits: int
+    enabled: bool = True
 
 
 class CreditTransactionOut(BaseModel):

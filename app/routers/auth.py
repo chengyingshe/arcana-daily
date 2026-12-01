@@ -5,6 +5,7 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.config import settings
 from app.database import get_db
 from app.dependencies import get_current_user
 from app.models import User
@@ -44,6 +45,7 @@ def user_to_out(user: User) -> UserOut:
         avatar_url=user.avatar_url,
         is_active=user.is_active,
         credits=user.credits,
+        credits_enabled=settings.CREDITS_ENABLED,
         role=user.role,
         has_password=bool(user.password_hash),
         must_change_password=user.must_change_password,

@@ -60,6 +60,8 @@ def validate_refresh_token(token: str) -> uuid.UUID | None:
 
 def grant_signup_credits(db: AsyncSession, user: User) -> None:
     """Give a newly created user their signup credits + ledger entry."""
+    if not settings.CREDITS_ENABLED:
+        return
     amount = settings.SIGNUP_CREDITS
     user.credits = amount
     db.add(

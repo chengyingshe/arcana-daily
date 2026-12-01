@@ -61,6 +61,7 @@ class Settings(BaseSettings):
     ]
 
     # Credits
+    CREDITS_ENABLED: bool = True
     SIGNUP_CREDITS: int = 10
     CREDITS_PER_SPREAD: int = 1
     CREDITS_PER_DAY_CARD: int = 2

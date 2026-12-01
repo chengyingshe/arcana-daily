@@ -51,15 +51,16 @@ async def auth_context(request:Request,db:AsyncSession):
 
 async def charge(db,user,device,cost,kind):
  if user:
+  if not settings.CREDITS_ENABLED:return ("free",user.id,0)
   row=(await db.execute(select(User).where(User.id==user.id).with_for_update())).scalar_one()
   if row.credits<cost:raise HTTPException(402,"insufficient_credits")
   row.credits-=cost;db.add(CreditTransaction(user_id=row.id,amount=-cost,balance_after=row.credits,kind=kind));return ("user",row.id,cost)
  row=(await db.execute(select(GuestTry).where(GuestTry.device_id==device).with_for_update())).scalar_one_or_none()
  if not row:row=GuestTry(device_id=device,tries=0);db.add(row);await db.flush()
  if row.tries>=settings.GUEST_FREE_TRIES:raise HTTPException(429,"guest_free_tries_exhausted")
- row.tries+=1;return ("guest",device,1)
+ row.tries+=1;return ("guest",device,row.tries)
 async def refund(db,receipt):
- if not receipt:return
+ if not receipt or receipt[0]=="free" or (receipt[0]=="user" and not settings.CREDITS_ENABLED):return
  if receipt[0]=="user":
   u=(await db.execute(select(User).where(User.id==receipt[1]).with_for_update())).scalar_one();u.credits+=receipt[2];db.add(CreditTransaction(user_id=u.id,amount=receipt[2],balance_after=u.credits,kind="refund"))
  else:
@@ -114,14 +115,16 @@ async def run_job(jid,summary,lang):
    im=Image.new("RGB",(768,1152),(7,12,32));d=ImageDraw.Draw(im);d.rectangle((35,35,733,1117),outline=(217,181,93),width=5);d.ellipse((180,230,588,638),outline=(217,181,93),width=4);d.text((90,950),c["name_en"],fill=(244,220,156));im.save(out)
    row.card_name_en=c["name_en"];row.card_name_zh=c["name_zh"];row.epithet_en="A mirror for the day";row.epithet_zh="今日之镜";row.archetype_slug=c["slug"];row.image_path=f"/assets/daycards/{jid}.png";row.reading=c["upright_zh" if lang.startswith("zh") else "upright_en"];row.reflection=c["reflection_zh" if lang.startswith("zh") else "reflection_en"];row.status="done";row.finished_at=datetime.now(timezone.utc)
   except Exception as e:
-   row.status="failed";row.error=str(e)[:400];row.finished_at=datetime.now(timezone.utc);await refund(db,("user",row.user_id,2) if row.user_id else ("guest",row.device_id,1))
+   row.status="failed";row.error=str(e)[:400];row.finished_at=datetime.now(timezone.utc)
+   if row.user_id and row.charged:await refund(db,("user",row.user_id,settings.CREDITS_PER_DAY_CARD))
+   elif not row.user_id:await refund(db,("guest",row.device_id,1))
   await db.commit()
 @router.post("/day-card")
 async def day_card(x:DayIn,request:Request,bg:BackgroundTasks,db:Annotated[AsyncSession,Depends(get_db)]):
  if not x.summary.strip() or len(x.summary)>2000:raise HTTPException(400,"summary is required and must be at most 2000 characters")
  user,source=await auth_context(request,db);receipt=await charge(db,user,x.device_id,settings.CREDITS_PER_DAY_CARD,"day_card")
- row=DayCardRow(user_id=user.id if user else None,device_id=None if user else x.device_id,local_date=x.local_date,summary_hash=hashlib.sha256(x.summary.strip().encode()).hexdigest(),lang=x.lang,status="pending",source=source,charged=True);db.add(row);await db.flush();bg.add_task(run_job,row.id,x.summary.strip(),x.lang)
- return {"job_id":str(row.id),"credits":user.credits if user else None,"guest_tries_remaining":None if user else settings.GUEST_FREE_TRIES-receipt[2]}
+ row=DayCardRow(user_id=user.id if user else None,device_id=None if user else x.device_id,local_date=x.local_date,summary_hash=hashlib.sha256(x.summary.strip().encode()).hexdigest(),lang=x.lang,status="pending",source=source,charged=not user or settings.CREDITS_ENABLED);db.add(row);await db.flush();bg.add_task(run_job,row.id,x.summary.strip(),x.lang)
+ return {"job_id":str(row.id),"credits":user.credits if user else None,"guest_tries_remaining":None if user else settings.GUEST_FREE_TRIES-receipt[2],"credits_enabled":settings.CREDITS_ENABLED}
 @router.get("/day-card/{jid}")
 async def day_job(jid:uuid.UUID,db:Annotated[AsyncSession,Depends(get_db)]):
  r=await db.get(DayCardRow,jid)
@@ -166,7 +169,7 @@ async def revoke_key(kid:uuid.UUID,user:Annotated[User,Depends(get_current_user)
 async def whoami(request:Request,db:Annotated[AsyncSession,Depends(get_db)]):
  user,source=await auth_context(request,db)
  if not user or source!="mcp":raise HTTPException(401,"valid API key required")
- return {"email":user.email,"credits":user.credits}
+ return {"email":user.email,"credits":user.credits,"credits_enabled":settings.CREDITS_ENABLED}
 
 @router.get("/admin/content")
 async def admin_content(admin:Annotated[User,Depends(get_current_user)],db:Annotated[AsyncSession,Depends(get_db)]):

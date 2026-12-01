@@ -18,6 +18,8 @@ class RedeemRequest(BaseModel):
 class RedeemResult(BaseModel):
     credits: int
     new_balance: int
+    enabled: bool = True
+    message: str | None = None
 
 
 class CreateRedeemCodesRequest(BaseModel):

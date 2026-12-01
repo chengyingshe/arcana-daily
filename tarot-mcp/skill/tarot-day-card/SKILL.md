@@ -1,6 +1,6 @@
 # Tarot Day Card — 把一天变成一张塔罗牌
 
-当用户想抽今日牌、生成今日之牌、做塔罗反思，或说「看看我今天的牌」时，用本 skill 通过 arcana-tarot MCP 完成。接入需要账号 API key：用户先在 https://tarot.maxime-she.site 注册，到「个人页 → MCP 接入」创建 key，再配置 `claude mcp add --transport http arcana-tarot https://tarot.maxime-she.site/mcp --header "Authorization: Bearer <key>"`（其他客户端见 tarot-mcp README）。所有生成结果都会保存到用户账号，在网站「我的塔罗」可见。没有 key 时只有每日牌与查牌义可用，今日之牌和三牌会提示先绑定账号。
+当用户想抽今日牌、生成今日之牌、做塔罗反思，或说「看看我今天的牌」时，用本 skill 通过 arcana-tarot MCP 完成。接入需要账号 API key：用户先在 https://tarot.maxime-she.site 注册，到「个人页 → MCP 接入」创建 key，再配置 `claude mcp add --transport http arcana-tarot https://tarot.maxime-she.site/mcp --header "Authorization: Bearer <key>"`（其他客户端见 tarot-mcp README）。所有生成结果都会保存到用户账号，在网站「我的塔罗」可见。注册用户当前免费使用；若积分系统重新开启，三牌解读每次 1 积分、今日之牌每次 2 积分。没有 key 时只有每日牌与查牌义可用，今日之牌和三牌会提示先绑定账号。
 
 ## 今日之牌流程（主推）
 
