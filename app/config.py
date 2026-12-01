@@ -72,8 +72,8 @@ class Settings(BaseSettings):
 
     # Seeded administrator (production values belong only in the server env)
     ADMIN_USERNAME: str = "admin"
-    ADMIN_PASSWORD: str = "change-me"
-    ADMIN_EMAIL: str = "admin@example.invalid"
+    ADMIN_PASSWORD: str = "123456789"
+    ADMIN_EMAIL: str = "maximeshe@163.com"
 
 
 settings = Settings()

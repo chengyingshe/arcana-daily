@@ -13,15 +13,20 @@ from app.config import settings
 from app.database import get_db
 from app.models import User
 
-bearer_scheme = HTTPBearer()
+bearer_scheme = HTTPBearer(auto_error=False)
 optional_bearer_scheme = HTTPBearer(auto_error=False)
 
 
 async def get_current_user(
-    creds: Annotated[HTTPAuthorizationCredentials, Depends(bearer_scheme)],
+    creds: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer_scheme)],
     db: Annotated[AsyncSession, Depends(get_db)],
 ) -> User:
     """Decode JWT and return the user. Raises 401 on any failure."""
+    if creds is None:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Not authenticated",
+        )
     token = creds.credentials
     try:
         payload = jwt.decode(

@@ -131,9 +131,27 @@ async def authenticate_admin(
     return user
 
 
+DEFAULT_ADMIN_PASSWORD = "123456789"
+
+
+def _password_matches(password: str, password_hash: str | None) -> bool:
+    if not password_hash:
+        return False
+    try:
+        return verify_password(password, password_hash)
+    except Exception:
+        return False
+
+
 async def seed_admin(db: AsyncSession) -> None:
+    """Create or reconcile the environment-owned administrator account.
+
+    The default credential remains environment-managed until the administrator
+    chooses a password. After that, restarts never overwrite their password.
+    """
     result = await db.execute(select(User).where(User.email == settings.ADMIN_EMAIL))
     user = result.scalar_one_or_none()
+    using_default = settings.ADMIN_PASSWORD == DEFAULT_ADMIN_PASSWORD
     if user is None:
         user = User(
             email=settings.ADMIN_EMAIL,
@@ -141,7 +159,7 @@ async def seed_admin(db: AsyncSession) -> None:
             password_hash=hash_password(settings.ADMIN_PASSWORD),
             role="admin",
             is_active=True,
-            must_change_password=True,
+            must_change_password=using_default,
             credits=0,
         )
         db.add(user)
@@ -150,7 +168,20 @@ async def seed_admin(db: AsyncSession) -> None:
         user.is_active = True
         if user.password_hash is None:
             user.password_hash = hash_password(settings.ADMIN_PASSWORD)
+            user.must_change_password = using_default
+        elif user.must_change_password and using_default:
+            if not _password_matches(DEFAULT_ADMIN_PASSWORD, user.password_hash):
+                user.password_hash = hash_password(DEFAULT_ADMIN_PASSWORD)
             user.must_change_password = True
+        elif user.must_change_password:
+            user.password_hash = hash_password(settings.ADMIN_PASSWORD)
+            user.must_change_password = False
+        elif using_default and _password_matches(DEFAULT_ADMIN_PASSWORD, user.password_hash):
+            # Repair legacy rows that predate the flag but still use the
+            # well-known default credential.
+            user.must_change_password = True
+        # A user-selected password (must_change_password=False and not the
+        # default) is intentionally never replaced from the environment.
     await db.flush()
 
 

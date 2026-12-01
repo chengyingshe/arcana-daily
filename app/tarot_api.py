@@ -182,6 +182,11 @@ class DayIn(BaseModel):summary:str;local_date:date;lang:str="en";device_id:str
 
 @router.get("/health")
 async def health():return {"status":"ok"}
+@router.get("/guest-status")
+async def guest_status(device_id:str,db:Annotated[AsyncSession,Depends(get_db)]):
+ row=(await db.execute(select(GuestTry).where(GuestTry.device_id==device_id))).scalar_one_or_none()
+ used=min(row.tries if row else 0,settings.GUEST_FREE_TRIES)
+ return {"remaining":max(0,settings.GUEST_FREE_TRIES-used),"limit":settings.GUEST_FREE_TRIES,"used":used}
 @router.get("/cards")
 async def cards():return [pub(c) for c in CARDS]
 @router.get("/cards/{slug}")
