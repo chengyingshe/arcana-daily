@@ -4,7 +4,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, PlainTextResponse, Response
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy import select
 from app.config import settings
@@ -15,6 +15,16 @@ from app.services.auth_service import backfill_signup_credits, seed_admin
 from app.tarot_api import CARDS, BY_SLUG, DATA, router as tarot_router
 
 ROOT=Path(__file__).parents[1]; DIST=ROOT/"frontend/dist"
+SITE_URL="https://tarot.maxime-she.site"
+SEO_STYLE="""body{margin:0;background:#050817;color:#eee;font-family:system-ui,-apple-system,sans-serif;line-height:1.7}main{max-width:900px;margin:48px auto;padding:24px}a{color:#e6c36a}h1,h2{font-family:Georgia,serif;color:#f7e7b1}.card-detail{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:36px;align-items:start}.card-detail img{width:100%;border:1px solid #9f7b35;border-radius:12px}.keywords{color:#e6c36a}.card-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;padding:0;list-style:none}.card-list a{display:block;padding:14px;border:1px solid #3b3158;border-radius:8px;text-decoration:none;background:#0b1027}@media(max-width:650px){.card-detail{grid-template-columns:1fr}.card-detail img{max-width:280px}}"""
+
+def _head(title:str,description:str,canonical:str,image:str|None=None)->str:
+ title=html.escape(title);description=html.escape(description,quote=True);canonical=html.escape(canonical,quote=True)
+ og_image=f'<meta property="og:image" content="{html.escape(image,quote=True)}">' if image else ""
+ return f'''<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="description" content="{description}"><meta property="og:title" content="{title}"><meta property="og:description" content="{description}">{og_image}<link rel="canonical" href="{canonical}"><style>{SEO_STYLE}</style>'''
+
+def _page(head:str,body:str)->str:
+ return f'<!doctype html><html lang="zh-CN"><head>{head}</head><body><main>{body}</main></body></html>'
 @asynccontextmanager
 async def lifespan(app):
  async with engine.begin() as conn:await conn.run_sync(Base.metadata.create_all)
@@ -47,12 +57,33 @@ app.mount("/assets/daycards",StaticFiles(directory=DATA/"daycards"),name="daycar
 async def old_skill():return FileResponse(ROOT/"skill/tarot-day-card.md",filename="tarot-day-card.md")
 @app.get("/downloads/tarot-mcp-skill.tar.gz")
 async def skill_bundle():return FileResponse(ROOT/"static/tarot-mcp-skill.tar.gz",media_type="application/gzip",filename="tarot-mcp-skill.tar.gz")
+@app.get("/cards",response_class=HTMLResponse)
+async def seo_cards():
+ items="".join(f'<li><a href="/cards/{html.escape(c["slug"])}">{html.escape(c["name_zh"])} {html.escape(c["name_en"])}</a></li>' for c in CARDS)
+ description="探索完整的 78 张塔罗牌牌义，包含中英文牌名、关键词、正位与逆位解读及反思问题。"
+ return _page(_head("78 张塔罗牌牌义 | Arcana Daily",description,f"{SITE_URL}/cards"),f'<nav><a href="/">← 返回首页</a></nav><h1>78 张塔罗牌牌义</h1><p>{description}</p><ul class="card-list">{items}</ul>')
+
 @app.get("/cards/{slug}",response_class=HTMLResponse)
-async def seo(slug:str,lang:str="en"):
+async def seo(slug:str):
  c=BY_SLUG.get(slug)
  if not c:raise HTTPException(404,"card not found")
- zh=lang.startswith("zh");name=html.escape(c["name_zh" if zh else "name_en"]);up=html.escape(c["upright_zh" if zh else "upright_en"]);rev=html.escape(c["reversed_zh" if zh else "reversed_en"])
- return f'<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><link rel="stylesheet" href="/assets/index.css"><title>{name} — Arcana Daily</title><body style="background:#050817;color:#eee;font-family:system-ui"><main style="max-width:700px;margin:60px auto;padding:20px"><a href="/cards">← Arcana Daily</a><h1>{name}</h1><img style="width:280px" src="/assets/cards/{slug}.webp"><h2>Upright / 正位</h2><p>{up}</p><h2>Reversed / 逆位</h2><p>{rev}</p></main>'
+ name_zh=html.escape(c["name_zh"]);name_en=html.escape(c["name_en"])
+ kw_zh="、".join(html.escape(x) for x in c["keywords_zh"]);kw_en=", ".join(html.escape(x) for x in c["keywords_en"])
+ image=f"{SITE_URL}/assets/cards/{slug}.webp";canonical=f"{SITE_URL}/cards/{slug}"
+ description=f'{c["name_zh"]}（{c["name_en"]}）塔罗牌义：关键词{c["keywords_zh"][0]}、{c["keywords_zh"][1]}，了解正位、逆位含义与反思问题。'
+ body=f'''<nav><a href="/cards">← 全部 78 张牌</a> · <a href="/">首页</a></nav><h1>{name_zh} {name_en}</h1><div class="card-detail"><img src="/assets/cards/{slug}.webp" alt="{name_zh} {name_en} 塔罗牌牌面"><article><h2>关键词 / Keywords</h2><p class="keywords">{kw_zh}<br>{kw_en}</p><h2>正位牌义 / Upright Meaning</h2><p lang="zh-CN">{html.escape(c["upright_zh"])}</p><p lang="en">{html.escape(c["upright_en"])}</p><h2>逆位牌义 / Reversed Meaning</h2><p lang="zh-CN">{html.escape(c["reversed_zh"])}</p><p lang="en">{html.escape(c["reversed_en"])}</p><h2>反思问题 / Reflection Question</h2><p lang="zh-CN">{html.escape(c["reflection_zh"])}</p><p lang="en">{html.escape(c["reflection_en"])}</p></article></div><p><a href="/cards">浏览全部牌义</a> · <a href="/">返回 Arcana Daily 首页</a></p>'''
+ return _page(_head(f"{c['name_zh']} {c['name_en']} 塔罗牌义 | Arcana Daily",description,canonical,image),body)
+
+@app.get("/sitemap.xml")
+async def sitemap():
+ paths=["/","/cards"]+[f'/cards/{c["slug"]}' for c in CARDS]+["/connect","/privacy","/terms"]
+ urls="".join(f"<url><loc>{SITE_URL}{path}</loc><lastmod>2026-12-01</lastmod></url>" for path in paths)
+ xml=f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>'
+ return Response(xml,media_type="application/xml")
+
+@app.get("/robots.txt",response_class=PlainTextResponse)
+async def robots():return f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n"
+
 @app.get("/{path:path}")
 async def spa(path:str):
  p=DIST/path
