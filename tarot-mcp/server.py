@@ -10,7 +10,8 @@ tarot card image plus a reflective reading.
 Auth: users create an API key on the website (Profile -> MCP) and configure
 it as an Authorization: Bearer header (remote MCP) or TAROT_API_KEY env
 (stdio). Authenticated generations are saved to the user's collection on the
-website ("My Tarot"). Registered users currently use spreads and day cards free.
+website ("My Tarot"). Free members have 1 day card and 3 spreads per day;
+Pro members have unlimited generations of both.
 Without a key, guest tools share a three-use device allowance.
 
 Transports:
@@ -45,10 +46,89 @@ def _lang(value: str, default: str = "zh") -> str:
 
 mcp = FastMCP("arcana-tarot", host="0.0.0.0", port=PORT)
 
-DISCLAIMER = {
-    "zh": "（娱乐与自我反思用途，非预测。）",
-    "en": "(For entertainment and self-reflection, not prediction.)",
+# MCP presentation strings are independent of the web application's translations.
+LABELS = {
+    "zh": {
+        "day": "今日之牌", "daily": "今日牌", "spread": "三牌", "collection": "我的收藏",
+        "keywords": "关键词", "upright": "正位", "reversed": "逆位",
+        "reflection": "反思问题", "archetype": "原型牌", "image": "牌面图",
+        "colon": "：", "separator": "、", "name": "《{name}》",
+        "empty_collection": "还没有生成记录，先抽一张今日牌或生成今日之牌吧。",
+        "disclaimer": "（娱乐与自我反思用途，非预测。）",
+    },
+    "en": {
+        "day": "Day card", "daily": "Daily card", "spread": "Three-card spread", "collection": "My collection",
+        "keywords": "Keywords", "upright": "Upright", "reversed": "Reversed",
+        "reflection": "Reflection question", "archetype": "Archetype", "image": "Card image",
+        "colon": ": ", "separator": ", ", "name": "{name}",
+        "empty_collection": "No generations yet. Draw a daily card or create a day card first.",
+        "disclaimer": "(For entertainment and self-reflection, not prediction.)",
+    },
+    "ja": {
+        "day": "今日のオリジナルカード", "daily": "今日のカード", "spread": "3枚のスプレッド", "collection": "マイコレクション",
+        "keywords": "キーワード", "upright": "正位置", "reversed": "逆位置",
+        "reflection": "振り返りの問い", "archetype": "原型カード", "image": "カード画像",
+        "colon": "：", "separator": "、", "name": "「{name}」",
+        "empty_collection": "まだ記録がありません。今日のカードを引くか、オリジナルカードを作成してください。",
+        "disclaimer": "（娯楽と自己省察のためのものであり、予測ではありません。）",
+    },
+    "ko": {
+        "day": "오늘의 맞춤 카드", "daily": "오늘의 카드", "spread": "세 장 스프레드", "collection": "내 컬렉션",
+        "keywords": "키워드", "upright": "정방향", "reversed": "역방향",
+        "reflection": "성찰 질문", "archetype": "원형 카드", "image": "카드 이미지",
+        "colon": ": ", "separator": ", ", "name": "{name}",
+        "empty_collection": "아직 기록이 없습니다. 오늘의 카드를 뽑거나 맞춤 카드를 만들어 보세요.",
+        "disclaimer": "(오락과 자기 성찰을 위한 것이며 예측이 아닙니다.)",
+    },
+    "es": {
+        "day": "Carta personalizada del día", "daily": "Carta del día", "spread": "Tirada de tres cartas", "collection": "Mi colección",
+        "keywords": "Palabras clave", "upright": "Al derecho", "reversed": "Invertida",
+        "reflection": "Pregunta para reflexionar", "archetype": "Arquetipo", "image": "Imagen de la carta",
+        "colon": ": ", "separator": ", ", "name": "{name}",
+        "empty_collection": "Aún no hay registros. Saca una carta del día o crea una carta personalizada primero.",
+        "disclaimer": "(Para entretenimiento y autorreflexión, no para predicciones.)",
+    },
+    "fr": {
+        "day": "Carte personnalisée du jour", "daily": "Carte du jour", "spread": "Tirage à trois cartes", "collection": "Ma collection",
+        "keywords": "Mots-clés", "upright": "À l’endroit", "reversed": "À l’envers",
+        "reflection": "Question de réflexion", "archetype": "Archétype", "image": "Image de la carte",
+        "colon": " : ", "separator": ", ", "name": "« {name} »",
+        "empty_collection": "Aucune création pour le moment. Tirez une carte du jour ou créez une carte personnalisée.",
+        "disclaimer": "(Pour le divertissement et la réflexion personnelle, pas pour la prédiction.)",
+    },
+    "de": {
+        "day": "Persönliche Tageskarte", "daily": "Tageskarte", "spread": "Drei-Karten-Legung", "collection": "Meine Sammlung",
+        "keywords": "Schlüsselwörter", "upright": "Aufrecht", "reversed": "Umgekehrt",
+        "reflection": "Reflexionsfrage", "archetype": "Archetyp", "image": "Kartenbild",
+        "colon": ": ", "separator": ", ", "name": "„{name}“",
+        "empty_collection": "Noch keine Einträge. Ziehe zuerst eine Tageskarte oder erstelle eine persönliche Tageskarte.",
+        "disclaimer": "(Zur Unterhaltung und Selbstreflexion, nicht zur Vorhersage.)",
+    },
 }
+DISCLAIMER = {lang: labels["disclaimer"] for lang, labels in LABELS.items()}
+LIMIT_MESSAGES = {
+    "zh": "今日免费额度已用完，请于重置后再试或升级 Pro。",
+    "en": "Today's free allowance is exhausted. Try after reset or upgrade to Pro.",
+    "ja": "本日の無料枠を使い切りました。リセット後に再試行するかProにアップグレードしてください。",
+    "ko": "오늘의 무료 횟수를 모두 사용했습니다. 초기화 후 다시 시도하거나 Pro로 업그레이드하세요.",
+    "es": "Has agotado el cupo gratuito de hoy. Espera al reinicio o mejora a Pro.",
+    "fr": "Le quota gratuit du jour est épuisé. Attendez la réinitialisation ou passez à Pro.",
+    "de": "Das heutige kostenlose Kontingent ist aufgebraucht. Warte bis zur Zurücksetzung oder wechsle zu Pro.",
+}
+
+
+def _value(data: dict, field: str, lang: str):
+    """Prefer localized API content, preserving the existing English/Chinese fallback."""
+    return data.get(f"{field}_{lang}") or data.get(f"{field}_en") or data.get(f"{field}_zh")
+
+
+def _label(lang: str, key: str, value: str) -> str:
+    labels = LABELS[lang]
+    return labels[key] + labels["colon"] + value
+
+
+def _name(value: str, lang: str) -> str:
+    return LABELS[lang]["name"].format(name=value)
 
 
 def _device_id(explicit: str, seed: str) -> str:
@@ -111,7 +191,13 @@ async def _collect_reading(client: httpx.AsyncClient, payload: dict,
     cards, parts = [], []
     async with client.stream("POST", f"{API_BASE}/api/reading/stream",
                              json=payload, headers=headers, timeout=180) as resp:
-        if resp.status_code in (401, 402):
+        if resp.status_code in (401, 402, 429):
+            body = await resp.aread()
+            try:
+                if json.loads(body).get("code") == "free_limit_reached":
+                    return [], "", 429
+            except (ValueError, AttributeError):
+                pass
             return [], "", resp.status_code
         resp.raise_for_status()
         async for line in resp.aiter_lines():
@@ -143,7 +229,7 @@ async def tarot_day_card(day_summary: str, ctx: Context, local_date: str = "",
     include secrets, amounts, or other people's private details. Returns the
     generated card image, its name, a reflective reading tied to the day, and
     a reflection question. Generation takes ~30-60 seconds. Requires the
-    user's API key. Registered users currently use this free, up to 5 times per day. The result is saved
+    user's API key. Free members have 1 per day (Asia/Shanghai); Pro is unlimited. The result is saved
     to the user's collection on the website (My Tarot).
     """
     key = _api_key(ctx)
@@ -159,10 +245,11 @@ async def tarot_day_card(day_summary: str, ctx: Context, local_date: str = "",
                                         "device_id": dev},
                                   headers=_headers(key), timeout=60)
             if r.status_code == 402:
+                if r.json().get("code") == "free_limit_reached":
+                    return [LIMIT_MESSAGES[_lang(lang)]]
                 return [NO_CREDITS_MSG.get(lang, NO_CREDITS_MSG["en"])]
             if r.status_code == 429:
-                return ["今日之牌今天已生成 5 次，明天再来。" if lang == "zh"
-                        else "Daily day-card limit reached (5/day). Try again tomorrow."]
+                return [LIMIT_MESSAGES[_lang(lang)]]
             r.raise_for_status()
             payload = r.json()
             if payload.get("crisis"):
@@ -179,11 +266,15 @@ async def tarot_day_card(day_summary: str, ctx: Context, local_date: str = "",
             if not result or result.get("status") != "done":
                 return ["今日之牌生成失败，请稍后再试一次。" if lang == "zh"
                         else "Day-card generation failed. Please try again shortly."]
-            name = result.get("card_name_zh") if lang == "zh" else result.get("card_name_en")
-            epithet = result.get("epithet_zh") if lang == "zh" else result.get("epithet_en")
-            text = (f"今日之牌：《{name}》{epithet}\n原型牌：{result.get('archetype_slug')}\n\n"
-                    f"{result.get('reading')}\n\n反思问题：{result.get('reflection_question')}\n"
-                    f"牌面图：{_abs(result.get('image_url',''))}\n{DISCLAIMER.get(lang, '')}")
+            lang = _lang(lang)
+            name = _name(_value(result, "card_name", lang), lang)
+            epithet = _value(result, "epithet", lang) or ""
+            text = (_label(lang, "day", f"{name} {epithet}".rstrip()) + "\n"
+                    + _label(lang, "archetype", str(result.get("archetype_slug"))) + "\n\n"
+                    + str(result.get("reading")) + "\n\n"
+                    + _label(lang, "reflection", str(result.get("reflection_question"))) + "\n"
+                    + _label(lang, "image", _abs(result.get("image_url", ""))) + "\n"
+                    + DISCLAIMER[lang])
             out: list = [text]
             img = await _fetch_image_jpeg(client, result.get("image_url", ""))
             if img:
@@ -214,9 +305,11 @@ async def tarot_daily_card(ctx: Context, question: str = "", lang: str = "zh",
             if not cards:
                 return ["No card returned by the tarot service."]
             c = cards[0]
-            name = c.get("name_zh") if lang == "zh" else c.get("name_en")
-            kw = c.get("keywords_zh") if lang == "zh" else c.get("keywords_en")
-            text = f"今日牌：《{name}》\n关键词：{'、'.join(kw or [])}\n\n{reading}\n{DISCLAIMER.get(lang, '')}"
+            lang = _lang(lang)
+            name = _name(_value(c, "name", lang), lang)
+            kw = LABELS[lang]["separator"].join(_value(c, "keywords", lang) or [])
+            text = (_label(lang, "daily", name) + "\n" + _label(lang, "keywords", kw)
+                    + f"\n\n{reading}\n{DISCLAIMER[lang]}")
             out: list = [text]
             img = await _fetch_image_jpeg(client, c.get("image_url", ""))
             if img:
@@ -233,7 +326,7 @@ async def tarot_draw_spread(question: str, ctx: Context, lang: str = "zh",
 
     Returns the three card images and a reflective reading. For entertainment
     and self-reflection; it does not predict outcomes. Requires the user's
-    API key. Registered users currently use this free. It is saved to the user's
+    API key. Free members have 3 spreads per day (Asia/Shanghai); Pro is unlimited. It is saved to the user's
     website collection.
     """
     key = _api_key(ctx)
@@ -248,16 +341,18 @@ async def tarot_draw_spread(question: str, ctx: Context, lang: str = "zh",
                 "question": question, "lang": lang}, _headers(key))
             if status == 402:
                 return [NO_CREDITS_MSG.get(lang, NO_CREDITS_MSG["en"])]
+            if status == 429:
+                return [LIMIT_MESSAGES[_lang(lang)]]
             if status == 401:
                 return [NO_KEY_MSG.get(lang, NO_KEY_MSG["en"])]
             if reading and not cards:
                 return [reading]
             if not cards:
                 return ["No cards returned by the tarot service."]
-            names = "、".join(
-                (c.get("name_zh") if lang == "zh" else c.get("name_en")) or c.get("slug", "")
-                for c in cards)
-            out: list = [f"三牌：{names}\n\n{reading}\n{DISCLAIMER.get(lang, '')}"]
+            lang = _lang(lang)
+            names = LABELS[lang]["separator"].join(
+                _value(c, "name", lang) or c.get("slug", "") for c in cards)
+            out: list = [_label(lang, "spread", names) + f"\n\n{reading}\n{DISCLAIMER[lang]}"]
             for c in cards:
                 img = await _fetch_image_jpeg(client, c.get("image_url", ""))
                 if img:
@@ -289,18 +384,12 @@ async def tarot_card_meaning(card: str, lang: str = "zh") -> list:
             dr = await client.get(f"{API_BASE}/api/cards/{match['slug']}", timeout=30)
             dr.raise_for_status()
             d = dr.json()
-            sfx = lang
-            value = lambda field: d.get(f"{field}_{sfx}") or d.get(f"{field}_en") or d.get(f"{field}_zh")
-            labels = {
-                "zh": ("关键词", "正位", "逆位", "反思问题"), "en": ("Keywords", "Upright", "Reversed", "Reflection question"),
-                "ja": ("キーワード", "正位置", "逆位置", "振り返りの問い"), "ko": ("키워드", "정방향", "역방향", "성찰 질문"),
-                "es": ("Palabras clave", "Al derecho", "Invertida", "Pregunta para reflexionar"),
-                "fr": ("Mots-clés", "À l’endroit", "À l’envers", "Question de réflexion"),
-                "de": ("Schlüsselwörter", "Aufrecht", "Umgekehrt", "Reflexionsfrage"),
-            }[sfx]
-            text = (f"《{value('name')}》\n{labels[0]}：{'、'.join(value('keywords') or [])}\n\n"
-                    f"{labels[1]}：{value('upright')}\n\n{labels[2]}：{value('reversed')}\n\n"
-                    f"{labels[3]}：{value('reflection')}")
+            value = lambda field: _value(d, field, lang)
+            keywords = LABELS[lang]["separator"].join(value("keywords") or [])
+            text = (_name(value("name"), lang) + "\n" + _label(lang, "keywords", keywords)
+                    + "\n\n" + _label(lang, "upright", str(value("upright")))
+                    + "\n\n" + _label(lang, "reversed", str(value("reversed")))
+                    + "\n\n" + _label(lang, "reflection", str(value("reflection"))))
             out: list = [text]
             img = await _fetch_image_jpeg(client, d.get("image_url", ""))
             if img:
@@ -326,12 +415,12 @@ async def tarot_my_collection(ctx: Context, limit: int = 5, lang: str = "zh") ->
                 return [NO_KEY_MSG.get(lang, NO_KEY_MSG["en"])]
             r.raise_for_status()
             items = r.json().get("items", [])
+            lang = _lang(lang)
             if not items:
-                return ["还没有生成记录，先抽一张今日牌或生成今日之牌吧。" if lang == "zh"
-                        else "No generations yet. Draw a daily card or create a day card first."]
-            lines = []
+                return [LABELS[lang]["empty_collection"]]
+            lines = [LABELS[lang]["collection"]]
             for it in items:
-                name = it.get("title_zh") if lang == "zh" else it.get("title_en")
+                name = _value(it, "title", lang)
                 lines.append(f"- [{it.get('created_at', '')[:10]}] {name or it.get('kind')} "
                               f"({it.get('source')}) {it.get('summary', '')[:80]}")
             out: list = ["\n".join(lines)]

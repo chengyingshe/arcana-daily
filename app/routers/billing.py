@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import logging
+import os
 import uuid
 from datetime import datetime, timezone
 from typing import Annotated, Any
@@ -9,7 +10,7 @@ from dodopayments import AsyncDodoPayments
 from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import BaseModel, Field
 from redis.asyncio import Redis
-from sqlalchemy import or_, select
+from sqlalchemy import select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 from standardwebhooks import Webhook
 from standardwebhooks.webhooks import EmptyWebhookSecretError, WebhookVerificationError
@@ -18,7 +19,7 @@ from app.config import settings
 from app.database import get_db
 from app.dependencies import get_current_user, get_current_user_optional
 from app.models import BillingIntent, Subscription, User, WebhookEvent
-from app.services.billing_service import get_subscription, subscription_is_pro, sync_user_plan
+from app.services.billing_service import get_subscription, subscription_is_pro, sync_user_plan, usage_limits, user_is_pro
 
 log = logging.getLogger(__name__)
 router = APIRouter(prefix="/billing", tags=["billing"])
@@ -96,6 +97,10 @@ def _event_fields(payload: dict[str, Any]) -> dict[str, Any]:
 
 
 async def _find_user(db: AsyncSession, fields: dict[str, Any]) -> User | None:
+    if fields.get("subscription_id"):
+        sub = (await db.execute(select(Subscription).where(Subscription.dodo_subscription_id == str(fields["subscription_id"])))).scalar_one_or_none()
+        if sub:
+            return await db.get(User, sub.user_id)
     raw_user_id = fields.get("user_id")
     if raw_user_id:
         try:
@@ -126,7 +131,14 @@ async def billing_status(
     user: Annotated[User, Depends(get_current_user)],
     db: Annotated[AsyncSession, Depends(get_db)],
 ):
-    return _status_payload(await get_subscription(db, user.id))
+    payload = _status_payload(await get_subscription(db, user.id))
+    payload["plan"] = "pro" if await user_is_pro(db, user) else "free"
+    return {**payload, **await usage_limits(db, user)}
+
+
+@router.get("/limits")
+async def billing_limits(user: Annotated[User, Depends(get_current_user)], db: Annotated[AsyncSession, Depends(get_db)]):
+    return await usage_limits(db, user)
 
 
 @router.post("/checkout")
@@ -136,7 +148,7 @@ async def checkout(
 ):
     if not settings.BILLING_ENABLED or not settings.DODO_API_KEY or not settings.DODO_PRODUCT_ID:
         raise HTTPException(503, {"detail": "billing_unavailable"})
-    if subscription_is_pro(await get_subscription(db, user.id)) or user.plan == "pro":
+    if await user_is_pro(db, user):
         raise HTTPException(409, "already_pro")
     try:
         client = _client()
@@ -175,7 +187,7 @@ async def cancel(
         log.warning("Dodo cancellation failed status=%s", getattr(exc, "status_code", "unknown"))
         raise HTTPException(502, "billing_provider_error") from None
     subscription.cancel_at_period_end = True
-    subscription.status = "cancelled"
+    subscription.status = "canceled"
     await sync_user_plan(db, user, subscription)
     return _status_payload(subscription)
 
@@ -214,26 +226,33 @@ async def intent(
 async def webhook(request: Request, db: Annotated[AsyncSession, Depends(get_db)]):
     raw = await request.body()
     try:
-        payload = Webhook(settings.DODO_WEBHOOK_KEY).verify(raw, dict(request.headers))
+        payload = Webhook(settings.DODO_WEBHOOK_KEY or os.getenv("DODO_WEBHOOK_SECRET", "")).verify(raw, dict(request.headers))
     except (WebhookVerificationError, EmptyWebhookSecretError, ValueError, TypeError):
         raise HTTPException(400, "invalid_webhook_signature") from None
     webhook_id = request.headers.get("webhook-id")
     if not webhook_id or not isinstance(payload, dict):
         raise HTTPException(400, "invalid_webhook_payload")
+    # Serialize duplicate deliveries before checking their receipt, atomically
+    # with subscription changes and receipt insertion in the same transaction.
+    await db.execute(text("SELECT pg_advisory_xact_lock(hashtext(:key))"), {"key": f"webhook:{webhook_id}"})
     if await db.get(WebhookEvent, webhook_id):
         return {"ok": True, "duplicate": True}
 
     event_type = str(payload.get("type") or payload.get("event_type") or "unknown")
     fields = _event_fields(payload)
     user = await _find_user(db, fields)
+    if user:
+        await db.execute(select(User.id).where(User.id == user.id).with_for_update())
     subscription = await get_subscription(db, user.id) if user else None
     subscription_events = {
         "subscription.active": "active",
         "subscription.renewed": "active",
-        "subscription.cancelled": "cancelled",
+        "subscription.cancelled": "canceled",
+        "subscription.canceled": "canceled",
+        "subscription.past_due": "past_due",
         "subscription.expired": "expired",
-        "subscription.on_hold": "on_hold",
-        "subscription.failed": "failed",
+        "subscription.on_hold": "past_due",
+        "subscription.failed": "past_due",
     }
     if event_type in subscription_events and user:
         if not subscription:
@@ -249,7 +268,7 @@ async def webhook(request: Request, db: Annotated[AsyncSession, Depends(get_db)]
             subscription.current_period_end = fields["period_end"]
         if event_type in {"subscription.active", "subscription.renewed"}:
             subscription.cancel_at_period_end = False
-        elif event_type == "subscription.cancelled":
+        elif event_type in {"subscription.cancelled", "subscription.canceled"}:
             subscription.cancel_at_period_end = True
         await sync_user_plan(db, user, subscription)
     elif event_type == "payment.succeeded" and subscription and fields.get("period_end"):

@@ -9,6 +9,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models import Achievement, DiscoveredCard, HiddenCard, User, UserCard
 from app.services.v28_service import add_stardust
+from app.services.public_profile import public_nickname
 
 RARITY_POINTS = {"common": 1, "uncommon": 3, "rare": 8, "epic": 20, "legendary": 50, "hidden": 120}
 MILESTONES = {
@@ -115,7 +116,7 @@ async def leaderboard(db: AsyncSession, board_type: str, current_user: User | No
             first = min((x.first_obtained_at for x in mine), default=datetime.max.replace(tzinfo=timezone.utc))
             tie = -first.timestamp() if mine else float("-inf")
         if score > 0:
-            public_name = (user.name or "").strip() if user.leaderboard_public else ""
+            public_name = public_nickname(user, user_seq[user.id])
             entries.append({"user_id": str(user.id), "name": public_name or f"星尘旅人 #{user_seq[user.id]}", "score": score, "tie": tie})
     entries.sort(key=lambda x: (-x["score"], -x["tie"], x["user_id"]))
     for rank, item in enumerate(entries, 1): item["rank"] = rank

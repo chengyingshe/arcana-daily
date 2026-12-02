@@ -21,7 +21,7 @@ from app.models import (ApiKey, Card, CreditTransaction, DailyDiscoveryCounter, 
     Reading as ReadingRow, StardustLedger, User, UserCard, UserPity)
 from app.services.draw_engine import (DrawContext, HMACRandom, PityState, draw as engine_draw,
     fallback_themes, genesis_probability, next_pity, roll_genesis, weighted_roll)
-from app.services.billing_service import user_is_pro
+from app.services.billing_service import user_is_pro, reserve_generation, finish_generation
 from app.services.ledger_service import append_entry
 from app.services.v28_service import (award_daily_first, buy_boost, is_pro, locked_pity,
     next_sequence, record_card, shanghai_today)
@@ -186,7 +186,7 @@ async def perform_draw(db,user,device,kind,local_date,text_input,n=1,write_ledge
     pity_row.since_genesis=0;out[0]["discovery_queued"]=True
    else:out[0]["discovery_cap_reached"]=True
   out[0]["genesis_probability"]=genesis_probability(pity_row.since_genesis,is_pro=pro,multiplier=5 if boost=="gate" else 1)
-  out[0]["fate"]={"since_rare":pity_row.since_rare,"remaining":max(0,(12 if pro else 20)-pity_row.since_rare),"stardust":pity_row.stardust_balance}
+  out[0]["fate"]={"since_rare":pity_row.since_rare,"since_epic":pity_row.since_epic,"rare_limit":12 if pro else 20,"epic_limit":40 if pro else 60,"remaining":max(0,(12 if pro else 20)-pity_row.since_rare),"stardust":pity_row.stardust_balance}
  return out,seq
 def static_read(ps,lang):
  lang=normalize_lang(lang); chunks=[]
@@ -297,6 +297,7 @@ async def auth_context(request:Request,db:AsyncSession):
   except Exception:user=None
   if not user:raise HTTPException(401,"invalid token")
  if not user.is_active:raise HTTPException(403,"account disabled")
+ user.plan="pro" if await user_is_pro(db,user) else "free"
  return user,source
 
 async def _fixed_window_limit(key:str,limit:int,window_seconds:int,message:str):
@@ -323,20 +324,13 @@ def _shanghai_day_bounds():
 
 async def generation_daily_limit(db:AsyncSession,user:User,feature:str):
  # API keys share the same persisted user rows, so MCP cannot bypass web allowances.
+ if user.role=="admin":return None
  if not settings.BILLING_ENABLED:
   if feature=="day_card":
    start,end=_shanghai_day_bounds();used=(await db.execute(select(func.count(DayCardRow.id)).where(DayCardRow.user_id==user.id,DayCardRow.status=="done",DayCardRow.finished_at>=start,DayCardRow.finished_at<end))).scalar_one()
    if used>=settings.DAY_CARD_DAILY_LIMIT:raise HTTPException(429,"day_card_daily_limit_reached_try_again_tomorrow")
   return
- pro=await user_is_pro(db,user);limit=(20 if pro else 1) if feature=="day_card" else (50 if pro else 3)
- start,end=_shanghai_day_bounds()
- if feature=="day_card":
-  used=(await db.execute(select(func.count(DayCardRow.id)).where(DayCardRow.user_id==user.id,DayCardRow.status=="done",DayCardRow.finished_at>=start,DayCardRow.finished_at<end))).scalar_one()
- else:
-  used=(await db.execute(select(func.count(ReadingRow.id)).where(ReadingRow.user_id==user.id,ReadingRow.type=="spread",ReadingRow.created_at>=start,ReadingRow.created_at<end))).scalar_one()
- if used>=limit:
-  if pro:raise HTTPException(429,f"{feature}_anti_abuse_limit_reached")
-  raise HTTPException(402,{"code":"pro_required","feature":feature,"limit":limit,"used":used})
+ return await reserve_generation(db,user,feature,bounds=_shanghai_day_bounds())
 
 async def charge(db,user,device,cost,kind):
  if user:
@@ -344,6 +338,7 @@ async def charge(db,user,device,cost,kind):
   row=(await db.execute(select(User).where(User.id==user.id).with_for_update())).scalar_one()
   if row.credits<cost:raise HTTPException(402,"insufficient_credits")
   row.credits-=cost;db.add(CreditTransaction(user_id=row.id,amount=-cost,balance_after=row.credits,kind=kind));return ("user",row.id,cost)
+ await db.execute(text("SELECT pg_advisory_xact_lock(hashtext(:key))"),{"key":f"guest:{device}"})
  row=(await db.execute(select(GuestTry).where(GuestTry.device_id==device).with_for_update())).scalar_one_or_none()
  if not row:row=GuestTry(device_id=device,tries=0);db.add(row);await db.flush()
  if row.tries>=settings.GUEST_FREE_TRIES:raise HTTPException(429,"guest_free_tries_exhausted")
@@ -353,7 +348,8 @@ async def refund(db,receipt):
  if receipt[0]=="user":
   u=(await db.execute(select(User).where(User.id==receipt[1]).with_for_update())).scalar_one();u.credits+=receipt[2];db.add(CreditTransaction(user_id=u.id,amount=receipt[2],balance_after=u.credits,kind="refund"))
  else:
-  g=await db.get(GuestTry,receipt[1]);g.tries=max(0,g.tries-1)
+  await db.execute(text("SELECT pg_advisory_xact_lock(hashtext(:key))"),{"key":f"guest:{receipt[1]}"})
+  g=(await db.execute(select(GuestTry).where(GuestTry.device_id==receipt[1]).with_for_update())).scalar_one();g.tries=max(0,g.tries-1)
 
 class DailyIn(BaseModel):device_id:str=Field(min_length=4,max_length=128);local_date:date;tz:str="UTC";lang:str="en"
 class ReadingIn(BaseModel):type:str;device_id:str;local_date:date;question:str|None=None;lang:str="en";history:list[dict]=[]
@@ -408,9 +404,9 @@ async def reading(x:ReadingIn,request:Request,bg:BackgroundTasks,db:Annotated[As
  if crisis:return crisis_stream(crisis,x.lang)
  await reading_rate_limit(request)
  user,source=await auth_context(request,db)
- if user and x.type=="spread":await generation_daily_limit(db,user,"spread")
+ reservation=await generation_daily_limit(db,user,"spread") if user and x.type=="spread" else None
  receipt=await charge(db,user,x.device_id,settings.CREDITS_PER_SPREAD,"spread") if x.type=="spread" else (await charge(db,None,x.device_id,0,"daily") if not user else None)
- if receipt:await db.commit()
+ # Keep allowance, charge and draw atomic until the stream starts.
  if x.type=="daily":
   seed=str(user.id) if user else x.device_id
   await db.execute(text("SELECT pg_advisory_xact_lock(hashtext(:key))"),{"key":f"daily:{seed}:{x.local_date}"})
@@ -439,10 +435,21 @@ async def reading(x:ReadingIn,request:Request,bg:BackgroundTasks,db:Annotated[As
          "Respond directly to the concrete situation while preserving the user's agency.")
  default_question="今天有什么值得留意？" if zh else "What deserves attention today?"
  prompt=f"Question: {x.question or default_question}\nSpread persona: {'past influence / present / next step' if x.type=='spread' else 'daily mirror'}\nCards and meanings:\n"+"\n".join(card_context)+f"\nPrior conversation summaries: {history or 'none'}"
+ await db.commit()
+ finalized=False
+ async def release_unfinished():
+  nonlocal finalized
+  if finalized:return
+  async with async_session_factory() as s:
+   await finish_generation(s,reservation,False);await refund(s,receipt);await s.commit()
+  finalized=True
+ bg.add_task(release_unfinished)
  async def gen():
-  yield "data: "+json.dumps({"cards":cards_payload,"fate":ps[0].get("fate"),"discovery_queued":discovery_queued},ensure_ascii=False)+"\n\n"
+  nonlocal finalized
+  succeeded=False
   content=""
   try:
+   yield "data: "+json.dumps({"cards":cards_payload,"fate":ps[0].get("fate"),"discovery_queued":discovery_queued},ensure_ascii=False)+"\n\n"
    try:
     async for chunk in _stream_chat([{"role":"system","content":system},{"role":"user","content":prompt}]):
      content+=chunk;yield "data: "+json.dumps({"content":chunk},ensure_ascii=False)+"\n\n"
@@ -452,16 +459,18 @@ async def reading(x:ReadingIn,request:Request,bg:BackgroundTasks,db:Annotated[As
     for chunk in re.findall(r".{1,80}(?:\s+|$)|\n+",content,flags=re.S):
      yield "data: "+json.dumps({"content":chunk},ensure_ascii=False)+"\n\n"
    async with async_session_factory() as s:
-    s.add(ReadingRow(user_id=user.id if user else None,device_id=None if user else x.device_id,type=x.type,cards=cards_payload,question=(x.question or "")[:500],content=content,source=source));await s.commit()
+    s.add(ReadingRow(user_id=user.id if user else None,device_id=None if user else x.device_id,type=x.type,cards=cards_payload,question=(x.question or "")[:500],content=content,source=source));await finish_generation(s,reservation,True);await s.commit()
+   succeeded=True;finalized=True
    yield "data: [DONE]\n\n"
   except Exception:
    log.exception("reading generation or persistence failed")
-   if receipt:
-    async with async_session_factory() as s:await refund(s,receipt);await s.commit()
    yield "data: "+json.dumps({"error":"generation failed"})+"\n\n"
- return StreamingResponse(gen(),media_type="text/event-stream",headers={"Cache-Control":"no-cache","X-Accel-Buffering":"no","X-Credits-Remaining":str(user.credits if user else max(0,settings.GUEST_FREE_TRIES-(receipt and receipt[2] or 0)))})
+  finally:
+   if not succeeded:
+    await asyncio.shield(release_unfinished())
+ return StreamingResponse(gen(),background=bg,media_type="text/event-stream",headers={"Cache-Control":"no-cache","X-Accel-Buffering":"no","X-Credits-Remaining":str(user.credits if user else max(0,settings.GUEST_FREE_TRIES-(receipt and receipt[2] or 0)))})
 
-async def run_job(jid,summary,lang):
+async def run_job(jid,summary,lang,reservation=None):
  async with async_session_factory() as db:
   row=await db.get(DayCardRow,jid)
   try:
@@ -472,6 +481,7 @@ async def run_job(jid,summary,lang):
    row.epithet_en=concept["epithet_en"][:200];row.epithet_zh=concept["epithet_zh"][:200]
    row.archetype_slug=concept["archetype_slug"];row.image_path=image_path
    row.reading=reading["reading"];row.reflection=reading["reflection_question"]
+   await finish_generation(db,reservation,True)
    row.status="done";row.error=None;row.finished_at=datetime.now(timezone.utc)
    key=str(row.user_id) if row.user_id else hashlib.sha256(row.device_id.encode()).hexdigest();sequence=await next_sequence(db,key,row.local_date,"day-card")
    ledger=await append_entry(db,user_id=row.user_id,device_id=None if row.user_id else row.device_id,entry_date=row.local_date,kind="day-card",card_slug=f"day-card:{row.id}",reversed=False,sequence=sequence,payload={"card_slug":f"day-card:{row.id}","question_hash":row.summary_hash,"image_path":image_path})
@@ -481,9 +491,12 @@ async def run_job(jid,summary,lang):
     await award_daily_first(db,owner,row.local_date)
   except Exception as e:
    log.exception("day-card job %s failed",jid)
+   await db.rollback()
+   row=await db.get(DayCardRow,jid)
    row.status="failed";row.error=str(e)[:400];row.finished_at=datetime.now(timezone.utc)
    if row.user_id and row.charged:await refund(db,("user",row.user_id,settings.CREDITS_PER_DAY_CARD))
    elif not row.user_id:await refund(db,("guest",row.device_id,1))
+  await finish_generation(db,reservation,row.status=="done")
   await db.commit()
 @router.post("/day-card")
 async def day_card(x:DayIn,request:Request,bg:BackgroundTasks,db:Annotated[AsyncSession,Depends(get_db)]):
@@ -495,13 +508,9 @@ async def day_card(x:DayIn,request:Request,bg:BackgroundTasks,db:Annotated[Async
  # result because historical rows retain only a one-way summary hash and cannot
  # be screened reliably in place.
  user,source=await auth_context(request,db);summary_hash=hashlib.sha256(("v2.9.3:"+summary).encode()).hexdigest()
- if user:await generation_daily_limit(db,user,"day_card")
+ reservation=await generation_daily_limit(db,user,"day_card") if user else None
  receipt=await charge(db,user,x.device_id,settings.CREDITS_PER_DAY_CARD,"day_card")
- cached=(await db.execute(select(DayCardRow).where(DayCardRow.summary_hash==summary_hash,DayCardRow.lang==x.lang,DayCardRow.status=="done").order_by(DayCardRow.finished_at.desc()).limit(1))).scalar_one_or_none()
- if cached:
-  await db.commit()
-  return {"job_id":str(cached.id),"credits":user.credits if user else None,"guest_tries_remaining":None if user else settings.GUEST_FREE_TRIES-receipt[2],"credits_enabled":settings.CREDITS_ENABLED,"cached":True}
- row=DayCardRow(user_id=user.id if user else None,device_id=None if user else x.device_id,local_date=x.local_date,summary_hash=summary_hash,lang=x.lang,status="pending",source=source,charged=not user or settings.CREDITS_ENABLED);db.add(row);await db.flush();await db.commit();bg.add_task(run_job,row.id,summary,x.lang)
+ row=DayCardRow(user_id=user.id if user else None,device_id=None if user else x.device_id,local_date=x.local_date,summary_hash=summary_hash,lang=x.lang,status="pending",source=source,charged=not user or settings.CREDITS_ENABLED);db.add(row);await db.flush();await db.commit();bg.add_task(run_job,row.id,summary,x.lang,reservation)
  return {"job_id":str(row.id),"credits":user.credits if user else None,"guest_tries_remaining":None if user else settings.GUEST_FREE_TRIES-receipt[2],"credits_enabled":settings.CREDITS_ENABLED,"cached":False}
 @router.get("/day-card/{jid}")
 async def day_job(jid:uuid.UUID,db:Annotated[AsyncSession,Depends(get_db)]):

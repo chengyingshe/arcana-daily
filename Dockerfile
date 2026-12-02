@@ -9,6 +9,7 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir --timeout 120 --retries 8 -i https://mirrors.aliyun.com/pypi/simple -r requirements.txt
 COPY app app
+COPY scripts/recover-interrupted-generations.py scripts/recover-interrupted-generations.py
 COPY data/cards.json data/cards.json
 COPY data/hidden_cards.json data/hidden_cards.json
 COPY assets assets

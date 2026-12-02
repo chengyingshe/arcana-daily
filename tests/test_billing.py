@@ -40,7 +40,7 @@ class FakeDB:
             return self.user if self.user and self.user.id == key else None
         return None
 
-    async def execute(self, statement):
+    async def execute(self, statement, parameters=None):
         text = str(statement)
         if "FROM subscriptions" in text:
             return FakeResult(self.subscription)
@@ -154,7 +154,15 @@ class CountDB:
     def __init__(self, used):
         self.used = used
 
-    async def execute(self, statement):
+    def add(self, row):
+        row.id = uuid.uuid4()
+
+    async def flush(self):
+        pass
+
+    async def execute(self, statement, parameters=None):
+        if "generation_reservations" in str(statement):
+            return SimpleNamespace(scalar_one=lambda: 0)
         if "FROM subscriptions" in str(statement):
             return SimpleNamespace(scalar_one_or_none=lambda: None)
         return SimpleNamespace(scalar_one=lambda: self.used)
@@ -167,15 +175,18 @@ async def test_free_second_day_card_requires_pro(monkeypatch):
     with pytest.raises(HTTPException) as error:
         await tarot_api.generation_daily_limit(CountDB(1), user, "day_card")
     assert error.value.status_code == 402
-    assert error.value.detail == {"code": "pro_required", "feature": "day_card", "limit": 1, "used": 1}
+    assert error.value.detail["code"] == "free_limit_reached"
+    assert error.value.detail["remaining"] == 0
+    assert error.value.detail["upgrade"] is True
+    assert error.value.detail["reset_at"]
 
 
 @pytest.mark.asyncio
-async def test_pro_generation_allowed_within_anti_abuse_cap(monkeypatch):
+async def test_pro_generation_unlimited(monkeypatch):
     monkeypatch.setattr(settings, "BILLING_ENABLED", True)
     user = User(id=uuid.uuid4(), email="pro@example.com", name="Pro", plan="pro")
-    await tarot_api.generation_daily_limit(CountDB(19), user, "day_card")
-    await tarot_api.generation_daily_limit(CountDB(49), user, "spread")
+    await tarot_api.generation_daily_limit(CountDB(200), user, "day_card")
+    await tarot_api.generation_daily_limit(CountDB(500), user, "spread")
 
 
 @pytest.mark.asyncio
@@ -195,10 +206,87 @@ async def test_guest_flow_unchanged(monkeypatch):
     row = SimpleNamespace(tries=3)
 
     class GuestDB:
-        async def execute(self, statement):
+        async def execute(self, statement, parameters=None):
             return SimpleNamespace(scalar_one_or_none=lambda: row)
 
     with pytest.raises(HTTPException) as error:
         await tarot_api.charge(GuestDB(), None, "device-1234", 1, "day_card")
     assert error.value.status_code == 429
     assert error.value.detail == "guest_free_tries_exhausted"
+
+
+@pytest.mark.asyncio
+async def test_expired_cancel_does_not_reuse_cached_pro_plan():
+    from app.services.billing_service import user_is_pro
+    user = User(id=uuid.uuid4(), email="member@example.com", name="Member", plan="pro")
+    sub = Subscription(user_id=user.id, plan="pro", status="canceled", current_period_end=datetime.now(timezone.utc)-timedelta(seconds=1))
+    assert not await user_is_pro(FakeDB(user=user, subscription=sub), user)
+
+
+@pytest.mark.asyncio
+async def test_cancel_keeps_access_until_end(monkeypatch):
+    monkeypatch.setattr(settings, "BILLING_ENABLED", True)
+    monkeypatch.setattr(settings, "DODO_API_KEY", "test-key")
+    user = User(id=uuid.uuid4(), email="member@example.com", name="Member", plan="pro")
+    sub = Subscription(user_id=user.id, plan="pro", status="active", dodo_subscription_id="sub_test", current_period_end=datetime.now(timezone.utc)+timedelta(days=1))
+    class Subscriptions:
+        async def update(self, subscription_id, **kwargs):
+            assert subscription_id == "sub_test"
+            assert kwargs["cancel_at_next_billing_date"] is True
+    monkeypatch.setattr(billing, "_client", lambda: SimpleNamespace(subscriptions=Subscriptions()))
+    result = await billing.cancel(user, FakeDB(user=user, subscription=sub))
+    assert result["plan"] == "pro"
+    assert result["status"] == "canceled"
+    assert result["cancel_at_period_end"] is True
+
+
+@pytest.mark.asyncio
+async def test_stale_webhook_rejected_without_mutation(monkeypatch):
+    secret = "whsec_" + "dGVzdC1zZWNyZXQ"
+    monkeypatch.setattr(settings, "DODO_WEBHOOK_KEY", secret)
+    body = b'{"type":"subscription.active"}'
+    stamp = datetime.now(timezone.utc)-timedelta(minutes=6)
+    signature = Webhook(secret).sign("old", stamp, body)
+    db = FakeDB()
+    with pytest.raises(HTTPException) as err:
+        await billing.webhook(FakeRequest(body, {"webhook-id":"old", "webhook-timestamp":str(int(stamp.timestamp())), "webhook-signature":signature}), db)
+    assert err.value.status_code == 400
+    assert not db.added
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("event,status", [("subscription.cancelled","canceled"),("subscription.expired","expired"),("subscription.on_hold","past_due"),("subscription.renewed","active")])
+async def test_subscription_lifecycle_webhooks(monkeypatch,event,status):
+    secret = "whsec_" + "dGVzdC1zZWNyZXQ"
+    monkeypatch.setattr(settings, "DODO_WEBHOOK_KEY", secret)
+    user = User(id=uuid.uuid4(), email="member@example.com", name="Member", plan="pro")
+    sub = Subscription(user_id=user.id, plan="pro", status="active", dodo_subscription_id="sub_test", current_period_end=datetime.now(timezone.utc)+timedelta(days=1))
+    db = FakeDB(user=user, subscription=sub)
+    await billing.webhook(signed_request({"type":event,"data":{"subscription_id":"sub_test"}},secret),db)
+    assert sub.status == status
+    assert user.plan == ("pro" if status in {"active","canceled"} else "free")
+
+
+@pytest.mark.asyncio
+async def test_maintenance_recovery_only_releases_pending_free_jobs():
+    from app.services.billing_service import recover_interrupted_generations
+    statements = []
+    class DB:
+        async def execute(self, statement):
+            statements.append(str(statement))
+            return SimpleNamespace(rowcount=2)
+    assert await recover_interrupted_generations(DB()) == {"reservations_released":2,"jobs_failed":2}
+    assert "generation_reservations.status" in statements[0]
+    assert "day_cards.charged IS false" in statements[1]
+    assert "day_cards.user_id IS NOT NULL" in statements[1]
+    assert all("ledger" not in statement and "credits" not in statement for statement in statements)
+
+
+@pytest.mark.asyncio
+async def test_webhook_secret_environment_alias(monkeypatch):
+    secret = "whsec_" + "dGVzdC1zZWNyZXQ"
+    monkeypatch.setattr(settings, "DODO_WEBHOOK_KEY", "")
+    monkeypatch.setenv("DODO_WEBHOOK_SECRET", secret)
+    db = FakeDB()
+    assert await billing.webhook(signed_request({"type":"test.event","data":{}},secret), db) == {"ok":True}
+    assert len(db.added) == 1

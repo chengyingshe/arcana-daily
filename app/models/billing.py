@@ -39,6 +39,22 @@ class WebhookEvent(Base):
     processed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
 
+class GenerationReservation(Base):
+    """Durable in-flight allowance; successful usage lives in generation rows.
+
+    Pending reservations deliberately do not expire automatically: a late worker
+    must never finish after its allowance has been reassigned. Failed jobs release
+    the reservation; interrupted workers require reconciliation before release.
+    """
+    __tablename__ = "generation_reservations"
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    user_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    feature: Mapped[str] = mapped_column(String(20), nullable=False)
+    status: Mapped[str] = mapped_column(String(20), default="pending", nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
 class BillingIntent(Base):
     __tablename__ = "billing_intents"
 

@@ -1,6 +1,6 @@
 # Tarot Day Card — 把一天变成一张塔罗牌
 
-当用户想抽今日牌、生成今日之牌、做塔罗反思，或说「看看我今天的牌」时，用本 skill 通过 arcana-tarot MCP 完成。接入需要账号 API key：用户先在 https://tarot.maxime-she.site 注册，到「个人页 → MCP 接入」创建 key，再配置 `claude mcp add --transport http arcana-tarot https://tarot.maxime-she.site/mcp --header "Authorization: Bearer <key>"`（其他客户端见 tarot-mcp README）。所有生成结果都会保存到用户账号，在网站「我的塔罗」可见。注册用户当前免费使用，今日之牌每人每天最多 5 次。没有 key 时游客工具合计 3 次免费，之后会提示登录。
+当用户想抽今日牌、生成今日之牌、做塔罗反思，或说「看看我今天的牌」时，用本 skill 通过 arcana-tarot MCP 完成。接入需要账号 API key：用户先在 https://tarot.maxime-she.site 注册，到「个人页 → MCP 接入」创建 key，再配置 `claude mcp add --transport http arcana-tarot https://tarot.maxime-she.site/mcp --header "Authorization: Bearer <key>"`（其他客户端见 tarot-mcp README）。所有生成结果都会保存到用户账号，在网站「我的塔罗」可见。免费注册用户每日一牌不限次，今日之牌 1 次/天、三牌 3 次/天（Asia/Shanghai）；Pro 的今日之牌与三牌不限次。没有 key 时游客工具合计 3 次免费，之后会提示登录。
 
 ## 今日之牌流程（主推）
 
@@ -25,6 +25,6 @@
 ## 边界
 
 - 定位是娱乐与自我反思。健康、投资、法律、生死类问题不做断言，引导用户找专业人士。
-- 用户流露自伤或强烈痛苦时，先停下占卜流程，给出支持与求助资源（中国：12356 心理援助热线；国际：findahelpline.org），再问是否继续。
-- 今日之牌登录用户每人每天最多 5 次；游客所有生成工具合计 3 次。额度用完时如实告知，不绕过。
+- 用户流露自伤或强烈痛苦时，停下占卜流程，只给出支持与求助资源（中国：12356 心理援助热线；国际：findahelpline.org），不抽牌、不配图、不以改写问题绕过危机保护。
+- 免费注册用户今日之牌 1 次/天、三牌 3 次/天，每日一牌不限次；Pro 今日之牌与三牌不限次。游客所有生成工具合计 3 次。额度用完时如实告知，不绕过。
 - MCP 只接收你传的总结文本，后端不存原文；但总结仍会离开本机发往 tarot.maxime-she.site，敏感内容先确认再发。
