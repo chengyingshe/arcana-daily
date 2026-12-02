@@ -44,8 +44,11 @@ async def merkle_scheduler():
 
 @asynccontextmanager
 async def lifespan(app):
+ billing.log_billing_configuration()
  async with engine.begin() as conn:
   await conn.run_sync(Base.metadata.create_all)
+  for column in ("utm_source", "utm_medium", "utm_campaign"):
+   await conn.execute(text(f"ALTER TABLE page_visits ADD COLUMN IF NOT EXISTS {column} VARCHAR(120) NOT NULL DEFAULT ''"))
   # Existing installations predate localized day-card names; keep this startup migration idempotent.
   await conn.execute(text("ALTER TABLE day_cards ADD COLUMN IF NOT EXISTS name_local VARCHAR(120)"))
   await conn.execute(text("ALTER TABLE day_cards ADD COLUMN IF NOT EXISTS lang VARCHAR(8) DEFAULT 'en'"))
@@ -71,9 +74,24 @@ async def lifespan(app):
  task=asyncio.create_task(merkle_scheduler())
  try:yield
  finally:task.cancel()
-app=FastAPI(title=settings.APP_NAME,version="2.10.0",lifespan=lifespan)
+app=FastAPI(title=settings.APP_NAME,version="2.10.1",lifespan=lifespan)
 app.add_middleware(CORSMiddleware,allow_origins=settings.CORS_ORIGINS,allow_credentials=True,allow_methods=["*"],allow_headers=["*"])
 app.include_router(auth.router,prefix="/api/v1");app.include_router(oauth.router,prefix="/api/v1");app.include_router(admin.router,prefix="/api/v1");app.include_router(analytics.router,prefix="/api/v1");app.include_router(redeem.router,prefix="/api/v1");app.include_router(billing.router,prefix="/api/v1");app.include_router(credits.router);app.include_router(ledger.router);app.include_router(tarot_router)
+@app.middleware("http")
+async def response_cache_policy(request:Request, call_next):
+ response=await call_next(request)
+ # Cloudflare does not key HTML on Accept-Language: Vary alone is insufficient.
+ if response.headers.get("content-type", "").startswith("text/html"):
+  response.headers["Cache-Control"]="private, no-cache"
+  vary=response.headers.get("Vary", "")
+  if "accept-language" not in {v.strip().lower() for v in vary.split(",")}:
+   response.headers["Vary"]=", ".join(filter(None,[vary,"Accept-Language"]))
+ elif request.url.path=="/openapi.json":
+  response.headers["Cache-Control"]="no-cache"
+ elif request.url.path.startswith("/assets/") and response.status_code==200:
+  response.headers["Cache-Control"]="public, max-age=31536000, immutable"
+ return response
+
 @app.exception_handler(HTTPException)
 async def http_error(req:Request,exc:HTTPException):
  return JSONResponse(exc.detail if isinstance(exc.detail,dict) else {"error":exc.detail},status_code=exc.status_code)
@@ -129,7 +147,7 @@ async def seo(slug:str,request:Request,lang:str|None=None):
  description=f'{name} — {t["meaning"]}: {t["keywords"]} {", ".join(keywords[:2])}; {t["upright"]}, {t["reversed"]}.'
  structured={"@context":"https://schema.org","@type":"CreativeWork","name":name,"description":description,"image":image,"inLanguage":lang,"url":canonical}
  head=_head(f'{name} — {t["meaning"]} | Arcana Daily',description,f"/cards/{slug}",lang,image,structured)
- body=f'''<nav><a href="/cards?lang={lang}">← {t["all"]}</a> · <a href="/?lang={lang}">{t["home"]}</a></nav><h1>{html.escape(name)}</h1><p>{rarity_badge(c.get("rarity"),lang)}</p><p id="ownership">{LABELS[lang][10]}</p><a class="cta" href="/?lang={lang}#daily">{LABELS[lang][9]}</a><div class="card-detail"><img width="720" height="1080" fetchpriority="high" src="/assets/cards/{slug}.webp" alt="{html.escape(name)}"><article><h2>{t["keywords"]}</h2><p class="keywords">{html.escape(", ".join(keywords))}</p><h2>{t["upright"]}</h2><p>{html.escape(upright)}</p><h2>{t["reversed"]}</h2><p>{html.escape(reversed)}</p><h2>{t["reflection"]}</h2><p>{html.escape(reflection)}</p></article></div>'''
+ body=f'''<nav><a href="/cards?lang={lang}">← {t["all"]}</a> · <a href="/?lang={lang}">{t["home"]}</a></nav><h1>{html.escape(name)}</h1><p>{rarity_badge(c.get("rarity"),lang)}</p><p id="ownership">{LABELS[lang][10]}</p><a class="cta" href="/?lang={lang}#daily-entry">{LABELS[lang][9]}</a><div class="card-detail"><img width="720" height="1080" fetchpriority="high" src="/assets/cards/{slug}.webp" alt="{html.escape(name)}"><article><h2>{t["keywords"]}</h2><p class="keywords">{html.escape(", ".join(keywords))}</p><h2>{t["upright"]}</h2><p>{html.escape(upright)}</p><h2>{t["reversed"]}</h2><p>{html.escape(reversed)}</p><h2>{t["reflection"]}</h2><p>{html.escape(reflection)}</p></article></div>'''
  body += ownership_script(slug,lang)
  return HTMLResponse(_page(head,body,lang,f"/cards/{slug}"),headers={"Vary":"Accept-Language"})
 

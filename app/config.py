@@ -4,7 +4,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 from pydantic_settings import BaseSettings
-from pydantic import Field, AliasChoices
+from pydantic import Field
 
 _project_root = Path(__file__).resolve().parents[1]
 load_dotenv(_project_root / ".env")
@@ -73,7 +73,20 @@ class Settings(BaseSettings):
 
     # Dodo Payments billing. Credentials and product IDs are environment-only.
     DODO_API_KEY: str = ""
-    DODO_WEBHOOK_KEY: str = Field(default="", validation_alias=AliasChoices("DODO_WEBHOOK_SECRET", "DODO_WEBHOOK_KEY"))
+    DODO_WEBHOOK_SECRET: str = Field(default="", repr=False)
+    DODO_LIVE_WEBHOOK_SECRET: str = Field(default="", repr=False)
+    DODO_WEBHOOK_KEY: str = Field(default="", repr=False)  # Test-only legacy fallback.
+
+    @property
+    def dodo_webhook_secret_name(self) -> str:
+        if self.DODO_ENVIRONMENT == "live_mode":
+            return "DODO_LIVE_WEBHOOK_SECRET"
+        return "DODO_WEBHOOK_SECRET" if self.DODO_WEBHOOK_SECRET else "DODO_WEBHOOK_KEY"
+
+    @property
+    def dodo_webhook_secret(self) -> str:
+        return getattr(self, self.dodo_webhook_secret_name)
+
     DODO_ENVIRONMENT: str = "test_mode"
     DODO_PRODUCT_ID: str = ""
     BILLING_ENABLED: bool = False

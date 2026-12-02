@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import logging
-import os
+import re
 import uuid
 from datetime import datetime, timezone
 from typing import Annotated, Any
@@ -28,6 +28,34 @@ RETURN_URL = "https://tarot.maxime-she.site/billing/return"
 
 class IntentIn(BaseModel):
     device_id: str | None = Field(default=None, min_length=4, max_length=128)
+
+
+def log_billing_configuration() -> None:
+    # Never log credential values, including when configuration is incomplete.
+    # WARNING remains visible under Uvicorn's default application logger level.
+    log.warning("Dodo webhook signing variable=%s", settings.dodo_webhook_secret_name)
+
+
+def _provider_error(operation: str, exc: Exception) -> HTTPException:
+    status = getattr(exc, "status_code", None)
+    status = status if type(status) is int and 100 <= status <= 599 else "unknown"
+    body = getattr(exc, "body", None)
+    code = getattr(exc, "code", None)
+    if not code and isinstance(body, dict):
+        nested = body.get("error")
+        code = body.get("code") or (nested.get("code") if isinstance(nested, dict) else None)
+    # Provider bodies/messages may contain credentials or customer data. Log only
+    # bounded machine codes, never exception strings, response bodies or traces.
+    secrets = (settings.DODO_API_KEY, settings.DODO_WEBHOOK_SECRET,
+               settings.DODO_WEBHOOK_KEY, settings.DODO_LIVE_WEBHOOK_SECRET)
+    if not isinstance(code, str) or not re.fullmatch(r"[A-Za-z][A-Za-z0-9_.-]{0,63}", code) or any(secret and secret in code for secret in secrets):
+        code = "unknown"
+    log.warning("Dodo %s failed status=%s code=%s", operation, status, code)
+    message = {
+        "cancel": "Unable to cancel right now. Please try again later or contact support.",
+        "checkout": "Unable to start checkout right now. Please try again later or contact support.",
+    }[operation]
+    return HTTPException(502, {"code": f"billing_{operation}_unavailable", "message": message})
 
 
 def _client() -> AsyncDodoPayments:
@@ -162,8 +190,7 @@ async def checkout(
             raise RuntimeError("checkout URL missing")
         return {"checkout_url": response.checkout_url}
     except Exception as exc:
-        log.warning("Dodo checkout failed status=%s", getattr(exc, "status_code", "unknown"))
-        raise HTTPException(502, "billing_provider_error") from None
+        raise _provider_error("checkout", exc) from None
 
 
 @router.post("/cancel")
@@ -184,8 +211,7 @@ async def cancel(
             cancel_reason="cancelled_by_customer",
         )
     except Exception as exc:
-        log.warning("Dodo cancellation failed status=%s", getattr(exc, "status_code", "unknown"))
-        raise HTTPException(502, "billing_provider_error") from None
+        raise _provider_error("cancel", exc) from None
     subscription.cancel_at_period_end = True
     subscription.status = "canceled"
     await sync_user_plan(db, user, subscription)
@@ -226,7 +252,7 @@ async def intent(
 async def webhook(request: Request, db: Annotated[AsyncSession, Depends(get_db)]):
     raw = await request.body()
     try:
-        payload = Webhook(settings.DODO_WEBHOOK_KEY or os.getenv("DODO_WEBHOOK_SECRET", "")).verify(raw, dict(request.headers))
+        payload = Webhook(settings.dodo_webhook_secret).verify(raw, dict(request.headers))
     except (WebhookVerificationError, EmptyWebhookSecretError, ValueError, TypeError):
         raise HTTPException(400, "invalid_webhook_signature") from None
     webhook_id = request.headers.get("webhook-id")

@@ -112,4 +112,24 @@ def test_brand_image_and_private_noindex(frontend):
         assert image.size == (1200,630)
     assert 'noindex, nofollow' in get('/admin').text
     assert get('/cards/does-not-exist').status_code == 404
-    assert main.app.version == '2.10.0'
+    assert main.app.version == '2.10.1'
+
+
+@pytest.mark.parametrize('path', ['/', '/profile', '/billing/return', '/cards', '/cards/the-fool', '/privacy', '/terms', '/odds'])
+def test_language_html_never_shared_cached(frontend, path):
+    for lang in ['ja', 'zh', 'ko', 'en', 'pt-BR']:
+        for _ in range(2):
+            response = get(path, headers={'Accept-Language': lang})
+            assert response.headers['cache-control'] == 'private, no-cache'
+            assert 'Accept-Language' in response.headers['vary']
+            expected = HTML_LANGS.get(lang, 'en')
+            assert f'<html lang="{expected}"' in response.text
+
+
+def test_assets_openapi_and_draw_anchor(frontend):
+    assert get('/assets/brand/og.png').headers['cache-control'] == 'public, max-age=31536000, immutable'
+    schema = get('/openapi.json')
+    assert schema.headers['cache-control'] == 'no-cache'
+    assert schema.json()['info']['version'] == '2.10.1'
+    assert '/?lang=en#daily-entry' in get('/cards/the-fool?lang=en').text
+    assert 'id="daily-entry"' in (main.ROOT/'frontend/src/main.jsx').read_text()

@@ -1,4 +1,5 @@
 from __future__ import annotations
+from app.services.analytics_service import record_event
 import asyncio, base64, hashlib, hmac, io, json, logging, os, random, re, secrets, unicodedata, uuid
 from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
@@ -459,7 +460,7 @@ async def reading(x:ReadingIn,request:Request,bg:BackgroundTasks,db:Annotated[As
     for chunk in re.findall(r".{1,80}(?:\s+|$)|\n+",content,flags=re.S):
      yield "data: "+json.dumps({"content":chunk},ensure_ascii=False)+"\n\n"
    async with async_session_factory() as s:
-    s.add(ReadingRow(user_id=user.id if user else None,device_id=None if user else x.device_id,type=x.type,cards=cards_payload,question=(x.question or "")[:500],content=content,source=source));await finish_generation(s,reservation,True);await s.commit()
+    s.add(ReadingRow(user_id=user.id if user else None,device_id=None if user else x.device_id,type=x.type,cards=cards_payload,question=(x.question or "")[:500],content=content,source=source));await finish_generation(s,reservation,True);await record_event(s,x.device_id,"draw_completed",user.id if user else None);await s.commit()
    succeeded=True;finalized=True
    yield "data: [DONE]\n\n"
   except Exception:
@@ -470,7 +471,7 @@ async def reading(x:ReadingIn,request:Request,bg:BackgroundTasks,db:Annotated[As
     await asyncio.shield(release_unfinished())
  return StreamingResponse(gen(),background=bg,media_type="text/event-stream",headers={"Cache-Control":"no-cache","X-Accel-Buffering":"no","X-Credits-Remaining":str(user.credits if user else max(0,settings.GUEST_FREE_TRIES-(receipt and receipt[2] or 0)))})
 
-async def run_job(jid,summary,lang,reservation=None):
+async def run_job(jid,summary,lang,reservation=None,visitor_id=None):
  async with async_session_factory() as db:
   row=await db.get(DayCardRow,jid)
   try:
@@ -486,6 +487,7 @@ async def run_job(jid,summary,lang,reservation=None):
    key=str(row.user_id) if row.user_id else hashlib.sha256(row.device_id.encode()).hexdigest();sequence=await next_sequence(db,key,row.local_date,"day-card")
    ledger=await append_entry(db,user_id=row.user_id,device_id=None if row.user_id else row.device_id,entry_date=row.local_date,kind="day-card",card_slug=f"day-card:{row.id}",reversed=False,sequence=sequence,payload={"card_slug":f"day-card:{row.id}","question_hash":row.summary_hash,"image_path":image_path})
    row.ledger_serial=ledger.id;row.ledger_hash=ledger.entry_hash
+   await record_event(db,visitor_id or row.device_id or str(row.user_id),"draw_completed",row.user_id)
    if row.user_id:
     owner=await db.get(User,row.user_id)
     await award_daily_first(db,owner,row.local_date)
@@ -510,7 +512,7 @@ async def day_card(x:DayIn,request:Request,bg:BackgroundTasks,db:Annotated[Async
  user,source=await auth_context(request,db);summary_hash=hashlib.sha256(("v2.9.3:"+summary).encode()).hexdigest()
  reservation=await generation_daily_limit(db,user,"day_card") if user else None
  receipt=await charge(db,user,x.device_id,settings.CREDITS_PER_DAY_CARD,"day_card")
- row=DayCardRow(user_id=user.id if user else None,device_id=None if user else x.device_id,local_date=x.local_date,summary_hash=summary_hash,lang=x.lang,status="pending",source=source,charged=not user or settings.CREDITS_ENABLED);db.add(row);await db.flush();await db.commit();bg.add_task(run_job,row.id,summary,x.lang,reservation)
+ row=DayCardRow(user_id=user.id if user else None,device_id=None if user else x.device_id,local_date=x.local_date,summary_hash=summary_hash,lang=x.lang,status="pending",source=source,charged=not user or settings.CREDITS_ENABLED);db.add(row);await db.flush();await db.commit();bg.add_task(run_job,row.id,summary,x.lang,reservation,x.device_id)
  return {"job_id":str(row.id),"credits":user.credits if user else None,"guest_tries_remaining":None if user else settings.GUEST_FREE_TRIES-receipt[2],"credits_enabled":settings.CREDITS_ENABLED,"cached":False}
 @router.get("/day-card/{jid}")
 async def day_job(jid:uuid.UUID,db:Annotated[AsyncSession,Depends(get_db)]):

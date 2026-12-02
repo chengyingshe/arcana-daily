@@ -23,3 +23,5 @@ __all__ = [
     "Achievement", "DailyDiscoveryCounter", "DiscoveredCard", "DrawSequence",
     "HiddenCard", "LedgerEntry", "MerkleRoot", "StardustLedger", "UserCard", "UserPity",
 ]
+
+from app.models.analytics import AnalyticsEvent, VisitorAttribution

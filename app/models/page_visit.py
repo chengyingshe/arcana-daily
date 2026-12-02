@@ -18,6 +18,9 @@ class PageVisit(Base):
     )
     visitor_id: Mapped[str] = mapped_column(String(64), nullable=False)
     path: Mapped[str] = mapped_column(String(255), nullable=False)
+    utm_source: Mapped[str] = mapped_column(String(120), default="", server_default="")
+    utm_medium: Mapped[str] = mapped_column(String(120), default="", server_default="")
+    utm_campaign: Mapped[str] = mapped_column(String(120), default="", server_default="")
     created_at: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True), server_default=func.now()
     )

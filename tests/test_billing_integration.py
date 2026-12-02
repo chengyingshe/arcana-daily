@@ -89,7 +89,8 @@ async def test_concurrent_webhook_is_idempotent(monkeypatch):
     from app.models import WebhookEvent
     from app.routers.billing import webhook
     secret = "whsec_" + "dGVzdC1zZWNyZXQ"
-    monkeypatch.setattr(settings, "DODO_WEBHOOK_KEY", secret)
+    monkeypatch.setattr(settings, "DODO_ENVIRONMENT", "test_mode")
+    monkeypatch.setattr(settings, "DODO_WEBHOOK_SECRET", secret)
     engine = create_async_engine(URL)
     sessions = async_sessionmaker(engine, expire_on_commit=False)
     async with engine.begin() as c:
