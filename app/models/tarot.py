@@ -43,6 +43,7 @@ class DayCard(Base):
     summary_hash: Mapped[str]=mapped_column(String(64),index=True)
     lang: Mapped[str]=mapped_column(String(8),default="en")
     card_name_en: Mapped[str|None]=mapped_column(String(120)); card_name_zh: Mapped[str|None]=mapped_column(String(120))
+    name_local: Mapped[str|None]=mapped_column(String(120))
     epithet_en: Mapped[str|None]=mapped_column(String(200)); epithet_zh: Mapped[str|None]=mapped_column(String(200))
     archetype_slug: Mapped[str|None]=mapped_column(String(80)); image_path: Mapped[str|None]=mapped_column(String(500))
     reading: Mapped[str|None]=mapped_column(Text); reflection: Mapped[str|None]=mapped_column(Text)

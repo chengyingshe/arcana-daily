@@ -14,6 +14,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.config import settings
 from app.database import async_session_factory, get_db
 from app.dependencies import get_current_user
+from app.i18n import CRISIS_TEXT, DAY_HEADINGS, LANGUAGE_NAMES, READING_HEADINGS, SUPPORTED_LANGS, normalize_lang
 from app.models import ApiKey, Card, CreditTransaction, DailyDraw, DayCard as DayCardRow, Event, GuestTry, Reading as ReadingRow, User
 
 ROOT=Path(__file__).parents[1]; DATA=Path(os.getenv("DATA_DIR","/data")); (DATA/"daycards").mkdir(parents=True,exist_ok=True)
@@ -23,19 +24,30 @@ CHAT_MODEL="gpt-5.6-sol"; IMAGE_MODEL="gpt-image-2"
 STYLE_SUFFIX="Modern flat illustration style, deep navy blue night background with subtle stars, elegant gold line accents and a thin gold border frame, single central scene, vertical composition, no text, no letters, no numbers, no watermark"
 log=logging.getLogger(__name__)
 router=APIRouter(prefix="/api",tags=["tarot"])
-CRISIS=re.compile(r"(自杀|自残|不想活|结束生命|kill myself|suicid|self[- ]?harm)",re.I)
+CRISIS=re.compile(r"(自杀|自殺|自残|自傷|不想活|结束生命|死にたい|자살|자해|죽고 싶|kill myself|suicid|self[- ]?harm|matarme|suicidarme|autolesi|me tuer|Selbstmord|Suizid|mich töten|Selbstverletz)",re.I)
 
 def pub(c,detail=False):
- d={k:c.get(k) for k in ("slug","name_en","name_zh","arcana","suit","keywords_en","keywords_zh")};d["image_url"]=f"/assets/cards/{c['slug']}.webp"
- if detail:d.update({k:c.get(k) for k in ("upright_en","upright_zh","reversed_en","reversed_zh","reflection_en","reflection_zh")})
+ localized=tuple(f"{field}_{lang}" for lang in SUPPORTED_LANGS for field in ("name","keywords"))
+ d={k:c.get(k) for k in ("slug","arcana","suit",*localized)};d["image_url"]=f"/assets/cards/{c['slug']}.webp"
+ if detail:
+  detail_fields=tuple(f"{field}_{lang}" for lang in SUPPORTED_LANGS for field in ("upright","reversed","reflection"))
+  d.update({k:c.get(k) for k in detail_fields})
  return d
 def picks(seed,day,n=1):
  raw=hmac.new(SECRET.encode(),f"{seed}:{day}:{n}".encode(),hashlib.sha256).digest();r=random.Random(int.from_bytes(raw,"big"));return [{"card":pub(c,True),"reversed":False if n==1 else r.random()<.25} for c in r.sample(CARDS,n)]
 def static_read(ps,lang):
- zh=lang.startswith("zh"); chunks=[]
+ lang=normalize_lang(lang); chunks=[]
+ fallback={"zh": ("把牌面当作反思入口，而不是确定答案。","写下一件今天能完成的小事。","此刻什么最值得你温柔地关注？"),
+ "en": ("Use the cards for reflection, not certainty.","Write one manageable next step.","What deserves your gentle attention now?"),
+ "ja": ("カードを確実な答えではなく、振り返りの入口として受け取ってください。","今日できる小さな一歩を書き出しましょう。","今、やさしく目を向けたいことは何ですか？"),
+ "ko": ("카드를 확정적인 답이 아닌 성찰의 출발점으로 바라보세요.","오늘 할 수 있는 작은 한 가지를 적어 보세요.","지금 무엇에 다정한 관심을 기울이고 싶나요?"),
+ "es": ("Usa las cartas como punto de partida para reflexionar, no como certeza.","Anota un pequeño paso que puedas dar hoy.","¿Qué merece ahora tu atención amable?"),
+ "fr": ("Considérez les cartes comme une invitation à réfléchir, non comme une certitude.","Notez un petit pas réalisable aujourd’hui.","Qu’est-ce qui mérite maintenant votre attention bienveillante ?"),
+ "de": ("Nutze die Karten als Anstoß zur Reflexion, nicht als Gewissheit.","Notiere einen kleinen, heute machbaren Schritt.","Was verdient jetzt deine freundliche Aufmerksamkeit?")}[lang]
  for p in ps:
-  c=BY_SLUG[p["card"]["slug"]]; chunks.append(c["reversed_zh" if zh and p["reversed"] else "upright_zh" if zh else "reversed_en" if p["reversed"] else "upright_en"])
- return ("## 牌面讯息\n"+"\n\n".join(chunks)+"\n\n## 与你的问题\n把牌面当作反思入口，而不是确定答案。\n\n## 今日小行动\n写下一件今天能完成的小事。\n\n## 反思问题\n此刻什么最值得你温柔地关注？" if zh else "## Card message\n"+"\n\n".join(chunks)+"\n\n## Your question\nUse the cards for reflection, not certainty.\n\n## Small action today\nWrite one manageable next step.\n\n## Reflection question\nWhat deserves your gentle attention now?")
+  c=BY_SLUG[p["card"]["slug"]]; key=f"{'reversed' if p['reversed'] else 'upright'}_{lang}";chunks.append(c.get(key) or c[f"{'reversed' if p['reversed'] else 'upright'}_en"])
+ h=READING_HEADINGS[lang]
+ return f"## {h[0]}\n"+"\n\n".join(chunks)+f"\n\n## {h[1]}\n{fallback[0]}\n\n## {h[2]}\n{fallback[1]}\n\n## {h[3]}\n{fallback[2]}"
 
 def _ai_headers():
  if not AI_KEY:raise RuntimeError("SUB2API_KEY is not configured")
@@ -54,16 +66,16 @@ async def _chat(messages,*,json_mode=False):
   r=await client.post(f"{BASE}/chat/completions",headers=_ai_headers(),json=payload);r.raise_for_status()
   return r.json()["choices"][0]["message"]["content"]
 
-async def _day_concept(summary):
- slugs=", ".join(BY_SLUG)
+async def _day_concept(summary,lang):
+ lang=normalize_lang(lang);slugs=", ".join(BY_SLUG)
  prompt=f'''Create a one-of-a-kind personal tarot card inspired by this factual day summary: {summary!r}.
-Return JSON only with exactly these fields: themes (array), mood, archetype_slug, card_name_en, card_name_zh, epithet_en, epithet_zh, symbols (array), image_prompt.
+Return JSON only with exactly these fields: themes (array), mood, archetype_slug, card_name_en, card_name_zh, name_local, epithet_en, epithet_zh, symbols (array), image_prompt. name_local must be the card name in {LANGUAGE_NAMES[lang]} (it may equal card_name_zh or card_name_en for those request languages).
 Choose archetype_slug from this exact list: {slugs}. card_name_en and card_name_zh must be newly coined names for this day and must NOT equal the selected archetype's standard English or Chinese name. symbols must be concrete real elements from the summary. image_prompt must be English, visually describe those symbols in one coherent scene, and contain no text to render.'''
  last=None
  for attempt in range(2):
   try:
    obj=_json_object(await _chat([{"role":"system","content":"You are a careful tarot art director. Tarot is for reflection, never prediction. Obey the JSON schema and preserve concrete details from the supplied day."},{"role":"user","content":prompt}],json_mode=True))
-   required=("themes","mood","archetype_slug","card_name_en","card_name_zh","epithet_en","epithet_zh","symbols","image_prompt")
+   required=("themes","mood","archetype_slug","card_name_en","card_name_zh","name_local","epithet_en","epithet_zh","symbols","image_prompt")
    if any(k not in obj for k in required) or obj["archetype_slug"] not in BY_SLUG:raise ValueError("invalid day-card concept schema or archetype")
    arch=BY_SLUG[obj["archetype_slug"]]
    if obj["card_name_en"].strip().casefold()==arch["name_en"].strip().casefold() or obj["card_name_zh"].strip()==arch["name_zh"].strip():raise ValueError("personal card name equals archetype name")
@@ -94,11 +106,11 @@ async def _day_image(prompt,jid):
  raise RuntimeError(f"image generation failed after 3 attempts: {last}")
 
 async def _day_reading(summary,concept,lang):
- language="Simplified Chinese" if lang.startswith("zh") else "English"
- prompt=f'''Write in {language} about the unique card concept below and this day summary.
+ lang=normalize_lang(lang);language=LANGUAGE_NAMES[lang];headings=" / ".join(DAY_HEADINGS[lang])
+ prompt=f'''Respond in {language} about the unique card concept below and this day summary.
 Day summary: {summary}
 Concept: {json.dumps(concept,ensure_ascii=False)}
-The reading must explicitly mention at least two concrete events/elements from the day summary. Use exactly three headed sections: 牌面讯息 / 今天的映照 / 一句提醒 (translate headings when writing English). Then provide a separate reflection_question field. Never predict, promise outcomes, claim supernatural certainty, diagnose, or give medical/legal/financial advice. Return JSON only: {{"reading":"...","reflection_question":"..."}}.'''
+The reading must explicitly mention at least two concrete events/elements from the day summary. Use exactly these three headed sections, verbatim and in this order: {headings}. Then provide a separate reflection_question field in {language}. Never predict, promise outcomes, claim supernatural certainty, diagnose, or give medical/legal/financial advice. Return JSON only: {{"reading":"...","reflection_question":"..."}}.'''
  obj=_json_object(await _chat([{"role":"system","content":"You write grounded, warm tarot reflections. Cards are metaphors for self-reflection, not predictions or facts."},{"role":"user","content":prompt}],json_mode=True))
  if not obj.get("reading") or not obj.get("reflection_question"):raise ValueError("reading response missing fields")
  return obj
@@ -195,7 +207,7 @@ async def card(slug:str):
  return pub(BY_SLUG[slug],True)
 @router.post("/daily")
 async def daily(x:DailyIn,request:Request,db:Annotated[AsyncSession,Depends(get_db)]):
- user,source=await auth_context(request,db); seed=str(user.id) if user else x.device_id
+ x.lang=normalize_lang(x.lang);user,source=await auth_context(request,db); seed=str(user.id) if user else x.device_id
  q=select(DailyDraw).where(DailyDraw.local_date==x.local_date,DailyDraw.user_id==user.id) if user else select(DailyDraw).where(DailyDraw.local_date==x.local_date,DailyDraw.device_id==x.device_id,DailyDraw.user_id.is_(None))
  row=(await db.execute(q)).scalar_one_or_none()
  if not row:
@@ -203,31 +215,31 @@ async def daily(x:DailyIn,request:Request,db:Annotated[AsyncSession,Depends(get_
  return {"card":pub(BY_SLUG[row.card_slug],True),"local_date":str(x.local_date)}
 @router.post("/reading/stream")
 async def reading(x:ReadingIn,request:Request,db:Annotated[AsyncSession,Depends(get_db)]):
- await reading_rate_limit(request)
+ x.lang=normalize_lang(x.lang);await reading_rate_limit(request)
  user,source=await auth_context(request,db)
  if x.type not in ("daily","spread"):raise HTTPException(400,"type must be daily or spread")
  receipt=await charge(db,user,x.device_id,settings.CREDITS_PER_SPREAD,"spread") if x.type=="spread" else (await charge(db,None,x.device_id,0,"daily") if not user else None)
  if receipt:await db.commit()
  seed=str(user.id) if user else x.device_id; ps=picks(seed,str(x.local_date)+(x.question or ""),3 if x.type=="spread" else 1)
  cards_payload=[dict(p["card"],reversed=p["reversed"]) for p in ps]
- zh=x.lang.startswith("zh")
- card_context=[]
+ lang=x.lang;zh=lang=="zh";card_context=[]
  for i,p in enumerate(ps,1):
-  c=BY_SLUG[p["card"]["slug"]];direction="逆位" if p["reversed"] else "正位"
-  meaning=c["reversed_zh" if zh and p["reversed"] else "upright_zh" if zh else "reversed_en" if p["reversed"] else "upright_en"]
-  card_context.append(f"{i}. {c['name_zh'] if zh else c['name_en']} ({direction if zh else ('reversed' if p['reversed'] else 'upright')}): {meaning}")
- history=json.dumps(x.history[-6:],ensure_ascii=False)[:3000]
- system=("你是一位温暖、审慎的塔罗反思引导者。塔罗只用于娱乐与自我反思：禁止预测未来、宿命断言、保证结果、医疗/法律/投资建议。"
-         "使用四段结构：## 牌面讯息、## 与你的问题、## 今日小行动、## 反思问题。直接回应提问中的具体处境，语气保留选择空间。" if zh else
-         "You are a warm, careful tarot reflection guide. Tarot is only for entertainment and self-reflection: never predict the future, assert fate, guarantee outcomes, or give medical, legal, or investment advice. "
-         "Use four sections: ## Card message, ## Your question, ## Small action today, ## Reflection question. Respond directly to the concrete situation while preserving the user's agency.")
- prompt=f"Question: {x.question or ('今天有什么值得留意？' if zh else 'What deserves attention today?')}\nSpread persona: {'past influence / present / next step' if x.type=='spread' else 'daily mirror'}\nCards and meanings:\n"+"\n".join(card_context)+f"\nPrior conversation summaries: {history or 'none'}"
+  c=BY_SLUG[p["card"]["slug"]];base="reversed" if p["reversed"] else "upright";meaning=c.get(f"{base}_{lang}") or c[f"{base}_en"]
+  name=c.get(f"name_{lang}") or c["name_en"];direction="reversed" if p["reversed"] else "upright"
+  card_context.append(f"{i}. {name} ({direction}): {meaning}")
+ history=json.dumps(x.history[-6:],ensure_ascii=False)[:3000];headings=READING_HEADINGS[lang]
+ system=(f"Respond only in {LANGUAGE_NAMES[lang]}. You are a warm, careful tarot reflection guide. Tarot is only for entertainment and self-reflection: "
+         "never predict the future, assert fate, guarantee outcomes, or give medical, legal, investment, or life-and-death advice. "
+         f"Use exactly four sections with these headings: ## {headings[0]}, ## {headings[1]}, ## {headings[2]}, ## {headings[3]}. "
+         "Respond directly to the concrete situation while preserving the user's agency.")
+ default_question="今天有什么值得留意？" if zh else "What deserves attention today?"
+ prompt=f"Question: {x.question or default_question}\nSpread persona: {'past influence / present / next step' if x.type=='spread' else 'daily mirror'}\nCards and meanings:\n"+"\n".join(card_context)+f"\nPrior conversation summaries: {history or 'none'}"
  async def gen():
   yield "data: "+json.dumps({"cards":cards_payload},ensure_ascii=False)+"\n\n"
   content=""
   try:
    if CRISIS.search(x.question or ""):
-    content="请立即联系可信任的人或当地紧急服务。" if zh else "Please contact someone you trust or local emergency services now."
+    content=CRISIS_TEXT[lang]
     yield "data: "+json.dumps({"content":content},ensure_ascii=False)+"\n\n"
    else:
     try:
@@ -252,10 +264,10 @@ async def run_job(jid,summary,lang):
  async with async_session_factory() as db:
   row=await db.get(DayCardRow,jid)
   try:
-   concept=await _day_concept(summary)
+   concept=await _day_concept(summary,lang)
    image_path=await _day_image(concept["image_prompt"],jid)
    reading=await _day_reading(summary,concept,lang)
-   row.card_name_en=concept["card_name_en"][:120];row.card_name_zh=concept["card_name_zh"][:120]
+   row.card_name_en=concept["card_name_en"][:120];row.card_name_zh=concept["card_name_zh"][:120];row.name_local=concept["name_local"][:120]
    row.epithet_en=concept["epithet_en"][:200];row.epithet_zh=concept["epithet_zh"][:200]
    row.archetype_slug=concept["archetype_slug"];row.image_path=image_path
    row.reading=reading["reading"];row.reflection=reading["reflection_question"]
@@ -268,7 +280,7 @@ async def run_job(jid,summary,lang):
   await db.commit()
 @router.post("/day-card")
 async def day_card(x:DayIn,request:Request,bg:BackgroundTasks,db:Annotated[AsyncSession,Depends(get_db)]):
- summary=x.summary.strip()
+ x.lang=normalize_lang(x.lang);summary=x.summary.strip()
  if not summary or len(x.summary)>2000:raise HTTPException(400,"summary is required and must be at most 2000 characters")
  user,source=await auth_context(request,db);summary_hash=hashlib.sha256(summary.encode()).hexdigest()
  if user:await day_card_daily_limit(user)
@@ -283,7 +295,7 @@ async def day_card(x:DayIn,request:Request,bg:BackgroundTasks,db:Annotated[Async
 async def day_job(jid:uuid.UUID,db:Annotated[AsyncSession,Depends(get_db)]):
  r=await db.get(DayCardRow,jid)
  if not r:raise HTTPException(404,"job not found")
- return {"status":r.status,"card_name_en":r.card_name_en,"card_name_zh":r.card_name_zh,"epithet_en":r.epithet_en,"epithet_zh":r.epithet_zh,"archetype_slug":r.archetype_slug,"image_url":r.image_path,"reading":r.reading,"reflection_question":r.reflection,"error":r.error}
+ return {"status":r.status,"card_name_en":r.card_name_en,"card_name_zh":r.card_name_zh,"name_local":r.name_local,"lang":r.lang,"epithet_en":r.epithet_en,"epithet_zh":r.epithet_zh,"archetype_slug":r.archetype_slug,"image_url":r.image_path,"reading":r.reading,"reflection_question":r.reflection,"error":r.error}
 
 @router.get("/me/collection")
 async def collection(request:Request,db:Annotated[AsyncSession,Depends(get_db)],limit:int=50,source:str|None=None):
@@ -296,7 +308,7 @@ async def collection(request:Request,db:Annotated[AsyncSession,Depends(get_db)],
   c=BY_SLUG[x.card_slug];items.append({"kind":"daily","id":str(x.id),"title_en":c["name_en"],"title_zh":c["name_zh"],"image_url":f"/assets/cards/{x.card_slug}.webp","summary":c["upright_en"][:180],"source":x.source,"created_at":x.created_at.isoformat()})
  for x in rs:
   c=x.cards[0] if x.cards else {};items.append({"kind":"reading","id":str(x.id),"title_en":"Three-card reflection" if x.type=="spread" else "Daily reflection","title_zh":"三牌解读" if x.type=="spread" else "每日解读","image_url":c.get("image_url"),"summary":x.content[:180],"source":x.source,"created_at":x.created_at.isoformat()})
- for x in js:items.append({"kind":"day-card","id":str(x.id),"title_en":x.card_name_en,"title_zh":x.card_name_zh,"image_url":x.image_path,"summary":(x.reading or "")[:180],"source":x.source,"created_at":x.created_at.isoformat()})
+ for x in js:items.append({"kind":"day-card","id":str(x.id),"title_en":x.card_name_en,"title_zh":x.card_name_zh,"title_local":x.name_local,"lang":x.lang,"image_url":x.image_path,"summary":(x.reading or "")[:180],"source":x.source,"created_at":x.created_at.isoformat()})
  items.sort(key=lambda i:i["created_at"],reverse=True);return {"items":items[:limit]}
 @router.get("/me/collection/{kind}/{item_id}")
 async def collection_detail(kind:str,item_id:uuid.UUID,request:Request,db:Annotated[AsyncSession,Depends(get_db)]):
@@ -306,7 +318,7 @@ async def collection_detail(kind:str,item_id:uuid.UUID,request:Request,db:Annota
  if not x:raise HTTPException(404,"not found")
  if kind=="daily":return {"kind":kind,"card":pub(BY_SLUG[x.card_slug],True),"source":x.source,"created_at":x.created_at}
  if kind=="reading":return {"kind":kind,"cards":x.cards,"question":x.question,"content":x.content,"source":x.source,"created_at":x.created_at}
- return {"kind":kind,"card_name_en":x.card_name_en,"card_name_zh":x.card_name_zh,"image_url":x.image_path,"reading":x.reading,"reflection":x.reflection,"source":x.source,"created_at":x.created_at}
+ return {"kind":kind,"card_name_en":x.card_name_en,"card_name_zh":x.card_name_zh,"name_local":x.name_local,"lang":x.lang,"image_url":x.image_path,"reading":x.reading,"reflection":x.reflection,"source":x.source,"created_at":x.created_at}
 class KeyIn(BaseModel):name:str=Field(min_length=1,max_length=100)
 @router.post("/me/api-keys")
 async def create_key(body:KeyIn,user:Annotated[User,Depends(get_current_user)],db:Annotated[AsyncSession,Depends(get_db)]):

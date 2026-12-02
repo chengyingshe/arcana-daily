@@ -37,6 +37,11 @@ from mcp.server.fastmcp import Context, FastMCP, Image
 
 API_BASE = os.environ.get("TAROT_API_BASE", "https://tarot.maxime-she.site").rstrip("/")
 PORT = int(os.environ.get("PORT", "8012"))
+SUPPORTED_LANGS = ("zh", "en", "ja", "ko", "es", "fr", "de")
+
+def _lang(value: str, default: str = "zh") -> str:
+    value = (value or "").lower().split("-", 1)[0]
+    return value if value in SUPPORTED_LANGS else default
 
 mcp = FastMCP("arcana-tarot", host="0.0.0.0", port=PORT)
 
@@ -259,6 +264,7 @@ async def tarot_card_meaning(card: str, lang: str = "zh") -> list:
     (e.g. 'The Star', '星星', 'the-star'). Returns upright/reversed meanings,
     a reflection question, and the card image."""
     q = card.strip().lower()
+    lang = _lang(lang)
     async with httpx.AsyncClient() as client:
         try:
             r = await client.get(f"{API_BASE}/api/cards", timeout=30)
@@ -274,10 +280,18 @@ async def tarot_card_meaning(card: str, lang: str = "zh") -> list:
             dr = await client.get(f"{API_BASE}/api/cards/{match['slug']}", timeout=30)
             dr.raise_for_status()
             d = dr.json()
-            sfx = "zh" if lang == "zh" else "en"
-            text = (f"《{d[f'name_{sfx}']}》\n关键词：{'、'.join(d[f'keywords_{sfx}'])}\n\n"
-                    f"正位：{d[f'upright_{sfx}']}\n\n逆位：{d[f'reversed_{sfx}']}\n\n"
-                    f"反思问题：{d[f'reflection_{sfx}']}")
+            sfx = lang
+            value = lambda field: d.get(f"{field}_{sfx}") or d.get(f"{field}_en") or d.get(f"{field}_zh")
+            labels = {
+                "zh": ("关键词", "正位", "逆位", "反思问题"), "en": ("Keywords", "Upright", "Reversed", "Reflection question"),
+                "ja": ("キーワード", "正位置", "逆位置", "振り返りの問い"), "ko": ("키워드", "정방향", "역방향", "성찰 질문"),
+                "es": ("Palabras clave", "Al derecho", "Invertida", "Pregunta para reflexionar"),
+                "fr": ("Mots-clés", "À l’endroit", "À l’envers", "Question de réflexion"),
+                "de": ("Schlüsselwörter", "Aufrecht", "Umgekehrt", "Reflexionsfrage"),
+            }[sfx]
+            text = (f"《{value('name')}》\n{labels[0]}：{'、'.join(value('keywords') or [])}\n\n"
+                    f"{labels[1]}：{value('upright')}\n\n{labels[2]}：{value('reversed')}\n\n"
+                    f"{labels[3]}：{value('reflection')}")
             out: list = [text]
             img = await _fetch_image_jpeg(client, d.get("image_url", ""))
             if img:

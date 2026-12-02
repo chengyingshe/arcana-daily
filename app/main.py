@@ -6,8 +6,9 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, PlainTextResponse, Response
 from fastapi.staticfiles import StaticFiles
-from sqlalchemy import select
+from sqlalchemy import select, text
 from app.config import settings
+from app.i18n import HTML_LANGS, SUPPORTED_LANGS, normalize_lang
 from app.database import Base, async_session_factory, engine
 from app.models import Card
 from app.routers import admin, analytics, auth, credits, oauth, redeem
@@ -23,11 +24,15 @@ def _head(title:str,description:str,canonical:str,image:str|None=None)->str:
  og_image=f'<meta property="og:image" content="{html.escape(image,quote=True)}">' if image else ""
  return f'''<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="description" content="{description}"><meta property="og:title" content="{title}"><meta property="og:description" content="{description}">{og_image}<link rel="canonical" href="{canonical}"><style>{SEO_STYLE}</style>'''
 
-def _page(head:str,body:str)->str:
- return f'<!doctype html><html lang="zh-CN"><head>{head}</head><body><main>{body}</main></body></html>'
+def _page(head:str,body:str,lang:str="zh")->str:
+ return f'<!doctype html><html lang="{HTML_LANGS[lang]}"><head>{head}</head><body><main>{body}</main></body></html>'
 @asynccontextmanager
 async def lifespan(app):
- async with engine.begin() as conn:await conn.run_sync(Base.metadata.create_all)
+ async with engine.begin() as conn:
+  await conn.run_sync(Base.metadata.create_all)
+  # Existing installations predate localized day-card names; keep this startup migration idempotent.
+  await conn.execute(text("ALTER TABLE day_cards ADD COLUMN IF NOT EXISTS name_local VARCHAR(120)"))
+  await conn.execute(text("ALTER TABLE day_cards ADD COLUMN IF NOT EXISTS lang VARCHAR(8) DEFAULT 'en'"))
  async with async_session_factory() as db:
   async with db.begin():
    await seed_admin(db)
@@ -57,28 +62,50 @@ app.mount("/assets/daycards",StaticFiles(directory=DATA/"daycards"),name="daycar
 async def old_skill():return FileResponse(ROOT/"skill/tarot-day-card.md",filename="tarot-day-card.md")
 @app.get("/downloads/tarot-mcp-skill.tar.gz")
 async def skill_bundle():return FileResponse(ROOT/"static/tarot-mcp-skill.tar.gz",media_type="application/gzip",filename="tarot-mcp-skill.tar.gz")
+SEO_COPY={
+ "zh":{"index":"78 张塔罗牌牌义","back":"返回首页","all":"全部 78 张牌","home":"首页","keywords":"关键词","upright":"正位牌义","reversed":"逆位牌义","reflection":"反思问题","meaning":"塔罗牌义"},
+ "en":{"index":"Meanings of 78 Tarot Cards","back":"Back to home","all":"All 78 cards","home":"Home","keywords":"Keywords","upright":"Upright meaning","reversed":"Reversed meaning","reflection":"Reflection question","meaning":"Tarot card meaning"},
+ "ja":{"index":"タロットカード78枚の意味","back":"ホームに戻る","all":"全78枚","home":"ホーム","keywords":"キーワード","upright":"正位置の意味","reversed":"逆位置の意味","reflection":"振り返りの問い","meaning":"タロットカードの意味"},
+ "ko":{"index":"타로 카드 78장의 의미","back":"홈으로","all":"78장 전체","home":"홈","keywords":"키워드","upright":"정방향 의미","reversed":"역방향 의미","reflection":"성찰 질문","meaning":"타로 카드 의미"},
+ "es":{"index":"Significado de las 78 cartas del tarot","back":"Volver al inicio","all":"Las 78 cartas","home":"Inicio","keywords":"Palabras clave","upright":"Significado al derecho","reversed":"Significado invertido","reflection":"Pregunta para reflexionar","meaning":"Significado de la carta"},
+ "fr":{"index":"Signification des 78 cartes de tarot","back":"Retour à l’accueil","all":"Les 78 cartes","home":"Accueil","keywords":"Mots-clés","upright":"Signification à l’endroit","reversed":"Signification à l’envers","reflection":"Question de réflexion","meaning":"Signification de la carte"},
+ "de":{"index":"Bedeutung der 78 Tarotkarten","back":"Zur Startseite","all":"Alle 78 Karten","home":"Startseite","keywords":"Schlüsselwörter","upright":"Bedeutung aufrecht","reversed":"Bedeutung umgekehrt","reflection":"Reflexionsfrage","meaning":"Bedeutung der Tarotkarte"},
+}
+def _language_links(path:str)->str:
+ return " ".join(f'<a href="{path}?lang={code}" hreflang="{code}">{code.upper()}</a>' for code in SUPPORTED_LANGS)
+def _alternate_head(path:str)->str:
+ return "".join(f'<link rel="alternate" hreflang="{code}" href="{SITE_URL}{path}?lang={code}">' for code in SUPPORTED_LANGS)+f'<link rel="alternate" hreflang="x-default" href="{SITE_URL}{path}?lang=zh">'
+
 @app.get("/cards",response_class=HTMLResponse)
-async def seo_cards():
- items="".join(f'<li><a href="/cards/{html.escape(c["slug"])}"><img loading="lazy" src="/assets/cards/{html.escape(c["slug"])}.webp" alt="{html.escape(c["name_zh"])} {html.escape(c["name_en"])}"><span>{html.escape(c["name_zh"])}<br>{html.escape(c["name_en"])}</span></a></li>' for c in CARDS)
- description="探索完整的 78 张塔罗牌牌义，包含中英文牌名、关键词、正位与逆位解读及反思问题。"
- return _page(_head("78 张塔罗牌牌义 | Arcana Daily",description,f"{SITE_URL}/cards"),f'<nav><a href="/">← 返回首页</a></nav><h1>78 张塔罗牌牌义</h1><p>{description}</p><ul class="card-list">{items}</ul>')
+async def seo_cards(lang:str="zh"):
+ lang=normalize_lang(lang);t=SEO_COPY[lang]
+ items="".join(f'<li><a href="/cards/{html.escape(c["slug"])}?lang={lang}"><img loading="lazy" src="/assets/cards/{html.escape(c["slug"])}.webp" alt="{html.escape(c.get(f"name_{lang}") or c["name_en"])}"><span>{html.escape(c.get(f"name_{lang}") or c["name_en"])}</span></a></li>' for c in CARDS)
+ description=f'{t["index"]}: {t["keywords"]}, {t["upright"]}, {t["reversed"]}, {t["reflection"]}.'
+ head=_head(f'{t["index"]} | Arcana Daily',description,f"{SITE_URL}/cards?lang={lang}")+_alternate_head("/cards")
+ body=f'<nav><a href="/">← {t["back"]}</a></nav><p>{_language_links("/cards")}</p><h1>{t["index"]}</h1><p>{description}</p><ul class="card-list">{items}</ul>'
+ return _page(head,body,lang)
 
 @app.get("/cards/{slug}",response_class=HTMLResponse)
-async def seo(slug:str):
+async def seo(slug:str,lang:str="zh"):
  c=BY_SLUG.get(slug)
  if not c:raise HTTPException(404,"card not found")
- name_zh=html.escape(c["name_zh"]);name_en=html.escape(c["name_en"])
- kw_zh="、".join(html.escape(x) for x in c["keywords_zh"]);kw_en=", ".join(html.escape(x) for x in c["keywords_en"])
- image=f"{SITE_URL}/assets/cards/{slug}.webp";canonical=f"{SITE_URL}/cards/{slug}"
- description=f'{c["name_zh"]}（{c["name_en"]}）塔罗牌义：关键词{c["keywords_zh"][0]}、{c["keywords_zh"][1]}，了解正位、逆位含义与反思问题。'
- body=f'''<nav><a href="/cards">← 全部 78 张牌</a> · <a href="/">首页</a></nav><h1>{name_zh} {name_en}</h1><div class="card-detail"><img src="/assets/cards/{slug}.webp" alt="{name_zh} {name_en} 塔罗牌牌面"><article><h2>关键词 / Keywords</h2><p class="keywords">{kw_zh}<br>{kw_en}</p><h2>正位牌义 / Upright Meaning</h2><p lang="zh-CN">{html.escape(c["upright_zh"])}</p><p lang="en">{html.escape(c["upright_en"])}</p><h2>逆位牌义 / Reversed Meaning</h2><p lang="zh-CN">{html.escape(c["reversed_zh"])}</p><p lang="en">{html.escape(c["reversed_en"])}</p><h2>反思问题 / Reflection Question</h2><p lang="zh-CN">{html.escape(c["reflection_zh"])}</p><p lang="en">{html.escape(c["reflection_en"])}</p></article></div><p><a href="/cards">浏览全部牌义</a> · <a href="/">返回 Arcana Daily 首页</a></p>'''
- return _page(_head(f"{c['name_zh']} {c['name_en']} 塔罗牌义 | Arcana Daily",description,canonical,image),body)
+ lang=normalize_lang(lang);t=SEO_COPY[lang];name=c.get(f"name_{lang}") or c["name_en"]
+ keywords=c.get(f"keywords_{lang}") or c["keywords_en"];upright=c.get(f"upright_{lang}") or c["upright_en"];reversed=c.get(f"reversed_{lang}") or c["reversed_en"];reflection=c.get(f"reflection_{lang}") or c.get("reflection_en","")
+ image=f"{SITE_URL}/assets/cards/{slug}.webp";canonical=f"{SITE_URL}/cards/{slug}?lang={lang}"
+ description=f'{name} — {t["meaning"]}: {t["keywords"]} {", ".join(keywords[:2])}; {t["upright"]}, {t["reversed"]}.'
+ head=_head(f'{name} — {t["meaning"]} | Arcana Daily',description,canonical,image)+_alternate_head(f"/cards/{slug}")
+ body=f'''<nav><a href="/cards?lang={lang}">← {t["all"]}</a> · <a href="/">{t["home"]}</a></nav><p>{_language_links(f"/cards/{slug}")}</p><h1>{html.escape(name)}</h1><div class="card-detail"><img src="/assets/cards/{slug}.webp" alt="{html.escape(name)}"><article><h2>{t["keywords"]}</h2><p class="keywords">{html.escape(", ".join(keywords))}</p><h2>{t["upright"]}</h2><p>{html.escape(upright)}</p><h2>{t["reversed"]}</h2><p>{html.escape(reversed)}</p><h2>{t["reflection"]}</h2><p>{html.escape(reflection)}</p></article></div>'''
+ return _page(head,body,lang)
 
 @app.get("/sitemap.xml")
 async def sitemap():
- paths=["/","/cards"]+[f'/cards/{c["slug"]}' for c in CARDS]+["/connect","/privacy","/terms"]
- urls="".join(f"<url><loc>{SITE_URL}{path}</loc><lastmod>2026-12-01</lastmod></url>" for path in paths)
- xml=f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>'
+ static_paths=["/","/connect","/privacy","/terms"]
+ urls="".join(f"<url><loc>{SITE_URL}{path}</loc><lastmod>2026-12-01</lastmod></url>" for path in static_paths)
+ for path in ["/cards"]+[f'/cards/{c["slug"]}' for c in CARDS]:
+  alternates="".join(f'<xhtml:link rel="alternate" hreflang="{lang}" href="{SITE_URL}{path}?lang={lang}"/>' for lang in SUPPORTED_LANGS)
+  alternates+=f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE_URL}{path}?lang=zh"/>'
+  for lang in SUPPORTED_LANGS:urls+=f"<url><loc>{SITE_URL}{path}?lang={lang}</loc><lastmod>2026-12-01</lastmod>{alternates}</url>"
+ xml=f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">{urls}</urlset>'
  return Response(xml,media_type="application/xml")
 
 @app.get("/robots.txt",response_class=PlainTextResponse)
