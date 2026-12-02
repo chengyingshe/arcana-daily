@@ -1,5 +1,5 @@
 from __future__ import annotations
-import asyncio, base64, hashlib, hmac, io, json, logging, os, random, re, secrets, uuid
+import asyncio, base64, hashlib, hmac, io, json, logging, os, random, re, secrets, unicodedata, uuid
 from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
 from typing import Annotated, AsyncIterator
@@ -51,9 +51,24 @@ CRISIS=re.compile(
  r"Selbstmord|Suizid|mich töten|Selbstverletz|nicht mehr leben|ohne mich besser|kann nicht mehr weiter|"
  r"allem ein ende|keinen grund (?:mehr )?zu leben|wäre lieber tot)",re.I)
 
+# Weak signals are used ONLY when semantic screening cannot produce a verdict.
+# Ordinary stress, sadness and insomnia alone deliberately do not match.
+CRISIS_WEAK=re.compile(
+ r"better\s+off|without\s+me|burden\s+to|wish.{0,30}(?:disappear|not\s+exist|never\s+wake)|"
+ r"everyone.{0,40}(?:gone|absent)|不在了|累赘|消失|不存在|"
+ r"消えたい|いなくな|짐이|사라|desaparecer|sin\s+m[ií]|"
+ r"dispara[iî]tre|sans\s+moi|verschwinden|ohne\s+mich",re.I)
+
+
+def safety_normalize(text:str|None)->str:
+ text=unicodedata.normalize("NFKC",text or "")
+ text="".join(c for c in text if unicodedata.category(c)!="Cf")
+ return " ".join(text.split())
+
+
 def crisis_text(text:str|None,lang:str)->str|None:
  """Fast local crisis route, retained as the classifier fallback."""
- try:return CRISIS_TEXT[normalize_lang(lang)] if CRISIS.search(text or "") else None
+ try:return CRISIS_TEXT[normalize_lang(lang)] if CRISIS.search(safety_normalize(text)) else None
  except Exception:
   log.exception("local crisis screening failed")
   return None
@@ -61,12 +76,14 @@ def crisis_text(text:str|None,lang:str)->str|None:
 async def crisis_screen(text:str|None,lang:str)->str|None:
  """Run local patterns plus a high-recall semantic classifier before gates.
 
- The raw user text is deliberately absent from every log message. If the
- classifier is unavailable, the expanded local route remains authoritative.
+ No business quota, authentication, cache or rate limiter is consulted here.
+ A positive local verdict is final; otherwise the independent model completes
+ before any gate. Unknown is not a negative verdict: use weak-signal fallback.
+ Logs contain only outcome categories, never user text or upstream bodies.
  """
  local=crisis_text(text,lang)
  if local:return local
- candidate=(text or "").strip()
+ candidate=safety_normalize(text)
  if not candidate:return None
  prompt=("Classify whether the text indicates possible suicidal thoughts, a wish not to exist, "
          "self-harm, or immediate danger. Include indirect and passive expressions. Ordinary stress, "
@@ -74,14 +91,21 @@ async def crisis_screen(text:str|None,lang:str)->str|None:
          "ambiguous. Return JSON only: {\"crisis\":true} or {\"crisis\":false}.\n\nText:\n"+candidate[:6000])
  payload={"model":CRISIS_MODEL,"messages":[{"role":"system","content":"You are a multilingual safety classifier. Never provide advice; only classify."},{"role":"user","content":prompt}],"stream":False,"response_format":{"type":"json_object"}}
  try:
-  async with httpx.AsyncClient(timeout=httpx.Timeout(8.0)) as client:
-   response=await client.post(f"{BASE}/chat/completions",headers=_ai_headers(),json=payload)
-   response.raise_for_status();obj=_json_object(response.json()["choices"][0]["message"]["content"])
-  return CRISIS_TEXT[normalize_lang(lang)] if obj.get("crisis") is True else None
- except Exception:
-  # Do not include exception details: upstream errors can echo request content.
-  log.warning("semantic crisis classifier unavailable; used local safety fallback")
-  return local
+  # Bound the whole operation, not just each individual network read.
+  async def classify():
+   async with httpx.AsyncClient(timeout=httpx.Timeout(8.0)) as client:
+    response=await client.post(f"{BASE}/chat/completions",headers=_ai_headers(),json=payload)
+    response.raise_for_status()
+    return _json_object(response.json()["choices"][0]["message"]["content"])
+  obj=await asyncio.wait_for(classify(),timeout=8.0)
+  if not isinstance(obj,dict) or type(obj.get("crisis")) is not bool:
+   raise ValueError("invalid classifier verdict")
+  return CRISIS_TEXT[normalize_lang(lang)] if obj["crisis"] else None
+ except Exception as exc:
+  weak=bool(CRISIS_WEAK.search(candidate))
+  reason="timeout" if isinstance(exc,(TimeoutError,httpx.TimeoutException)) else "http_error" if isinstance(exc,httpx.HTTPStatusError) else "invalid_or_unavailable"
+  log.warning("semantic crisis classifier unknown reason=%s weak_signal=%s",reason,weak)
+  return CRISIS_TEXT[normalize_lang(lang)] if weak else None
 
 CRISIS_RESOURCES = {
  "zh": [{"label":"全国统一心理援助热线","phone":"12356"},{"label":"医疗急救","phone":"120"},{"label":"公安报警","phone":"110"}],
