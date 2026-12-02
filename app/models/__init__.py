@@ -1,3 +1,4 @@
+from app.models.billing import BillingIntent, Subscription, WebhookEvent
 from app.models.credit_transaction import CreditTransaction
 from app.models.guest_try import GuestTry
 from app.models.oauth_account import OAuthAccount
@@ -9,6 +10,9 @@ from app.models.v28 import (Achievement, DailyDiscoveryCounter, DiscoveredCard, 
     HiddenCard, LedgerEntry, MerkleRoot, StardustLedger, UserCard, UserPity)
 
 __all__ = [
+    "BillingIntent",
+    "Subscription",
+    "WebhookEvent",
     "CreditTransaction",
     "GuestTry",
     "OAuthAccount",

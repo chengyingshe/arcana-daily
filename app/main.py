@@ -13,7 +13,7 @@ from app.config import settings
 from app.i18n import HTML_LANGS, SUPPORTED_LANGS, normalize_lang
 from app.database import Base, async_session_factory, engine
 from app.models import Card, HiddenCard
-from app.routers import admin, analytics, auth, credits, oauth, redeem, ledger
+from app.routers import admin, analytics, auth, billing, credits, oauth, redeem, ledger
 from app.services.auth_service import backfill_signup_credits, seed_admin
 from app.services.ledger_service import compute_merkle_root
 from app.tarot_api import CARDS, BY_SLUG, DATA, router as tarot_router
@@ -65,11 +65,12 @@ async def lifespan(app):
  task=asyncio.create_task(merkle_scheduler())
  try:yield
  finally:task.cancel()
-app=FastAPI(title=settings.APP_NAME,version="2.8.0",lifespan=lifespan)
+app=FastAPI(title=settings.APP_NAME,version="2.9.0",lifespan=lifespan)
 app.add_middleware(CORSMiddleware,allow_origins=settings.CORS_ORIGINS,allow_credentials=True,allow_methods=["*"],allow_headers=["*"])
-app.include_router(auth.router,prefix="/api/v1");app.include_router(oauth.router,prefix="/api/v1");app.include_router(admin.router,prefix="/api/v1");app.include_router(analytics.router,prefix="/api/v1");app.include_router(redeem.router,prefix="/api/v1");app.include_router(credits.router);app.include_router(ledger.router);app.include_router(tarot_router)
+app.include_router(auth.router,prefix="/api/v1");app.include_router(oauth.router,prefix="/api/v1");app.include_router(admin.router,prefix="/api/v1");app.include_router(analytics.router,prefix="/api/v1");app.include_router(redeem.router,prefix="/api/v1");app.include_router(billing.router,prefix="/api/v1");app.include_router(credits.router);app.include_router(ledger.router);app.include_router(tarot_router)
 @app.exception_handler(HTTPException)
-async def http_error(req:Request,exc:HTTPException):return JSONResponse({"error":exc.detail},status_code=exc.status_code)
+async def http_error(req:Request,exc:HTTPException):
+ return JSONResponse(exc.detail if isinstance(exc.detail,dict) else {"error":exc.detail},status_code=exc.status_code)
 @app.get("/health")
 async def health():return {"status":"ok"}
 @app.get("/api/v1/auth/providers")

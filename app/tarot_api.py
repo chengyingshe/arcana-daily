@@ -1,8 +1,9 @@
 from __future__ import annotations
 import asyncio, base64, hashlib, hmac, io, json, logging, os, random, re, secrets, uuid
-from datetime import date, datetime, timezone
+from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
 from typing import Annotated, AsyncIterator
+from zoneinfo import ZoneInfo
 import httpx
 from PIL import Image
 from redis.asyncio import Redis
@@ -20,6 +21,7 @@ from app.models import (ApiKey, Card, CreditTransaction, DailyDiscoveryCounter, 
     Reading as ReadingRow, StardustLedger, User, UserCard, UserPity)
 from app.services.draw_engine import (DrawContext, HMACRandom, PityState, draw as engine_draw,
     fallback_themes, genesis_probability, next_pity, roll_genesis, weighted_roll)
+from app.services.billing_service import user_is_pro
 from app.services.ledger_service import append_entry
 from app.services.v28_service import (award_daily_first, buy_boost, is_pro, locked_pity,
     next_sequence, record_card, shanghai_today)
@@ -219,16 +221,30 @@ async def reading_rate_limit(request:Request):
  bucket=int(datetime.now(timezone.utc).timestamp())//settings.READING_RATE_WINDOW_SECONDS
  await _fixed_window_limit(f"tarot:reading:{ip}:{bucket}",settings.READING_RATE_LIMIT,settings.READING_RATE_WINDOW_SECONDS,"reading_rate_limit_exceeded_try_again_later")
 
-async def day_card_daily_limit(user:User):
- # API keys use the same user id, so MCP cannot bypass the web allowance.
- # Use the server day so clients cannot evade the guardrail with local_date.
- server_day=datetime.now(timezone.utc).date().isoformat()
- key=f"tarot:day-card:{user.id}:{server_day}"
- await _fixed_window_limit(key,settings.DAY_CARD_DAILY_LIMIT,172800,"day_card_daily_limit_reached_try_again_tomorrow")
+def _shanghai_day_bounds():
+ zone=ZoneInfo("Asia/Shanghai");now=datetime.now(zone);start=datetime.combine(now.date(),time.min,zone)
+ return start.astimezone(timezone.utc),(start+timedelta(days=1)).astimezone(timezone.utc)
+
+async def generation_daily_limit(db:AsyncSession,user:User,feature:str):
+ # API keys share the same persisted user rows, so MCP cannot bypass web allowances.
+ if not settings.BILLING_ENABLED:
+  if feature=="day_card":
+   start,end=_shanghai_day_bounds();used=(await db.execute(select(func.count(DayCardRow.id)).where(DayCardRow.user_id==user.id,DayCardRow.status=="done",DayCardRow.finished_at>=start,DayCardRow.finished_at<end))).scalar_one()
+   if used>=settings.DAY_CARD_DAILY_LIMIT:raise HTTPException(429,"day_card_daily_limit_reached_try_again_tomorrow")
+  return
+ pro=await user_is_pro(db,user);limit=(20 if pro else 1) if feature=="day_card" else (50 if pro else 3)
+ start,end=_shanghai_day_bounds()
+ if feature=="day_card":
+  used=(await db.execute(select(func.count(DayCardRow.id)).where(DayCardRow.user_id==user.id,DayCardRow.status=="done",DayCardRow.finished_at>=start,DayCardRow.finished_at<end))).scalar_one()
+ else:
+  used=(await db.execute(select(func.count(ReadingRow.id)).where(ReadingRow.user_id==user.id,ReadingRow.type=="spread",ReadingRow.created_at>=start,ReadingRow.created_at<end))).scalar_one()
+ if used>=limit:
+  if pro:raise HTTPException(429,f"{feature}_anti_abuse_limit_reached")
+  raise HTTPException(402,{"code":"pro_required","feature":feature,"limit":limit,"used":used})
 
 async def charge(db,user,device,cost,kind):
  if user:
-  if not settings.CREDITS_ENABLED:return ("free",user.id,0)
+  if not settings.CREDITS_ENABLED or await user_is_pro(db,user):return ("free",user.id,0)
   row=(await db.execute(select(User).where(User.id==user.id).with_for_update())).scalar_one()
   if row.credits<cost:raise HTTPException(402,"insufficient_credits")
   row.credits-=cost;db.add(CreditTransaction(user_id=row.id,amount=-cost,balance_after=row.credits,kind=kind));return ("user",row.id,cost)
@@ -287,6 +303,7 @@ async def reading(x:ReadingIn,request:Request,bg:BackgroundTasks,db:Annotated[As
  x.lang=normalize_lang(x.lang);await reading_rate_limit(request)
  user,source=await auth_context(request,db)
  if x.type not in ("daily","spread"):raise HTTPException(400,"type must be daily or spread")
+ if user and x.type=="spread":await generation_daily_limit(db,user,"spread")
  receipt=await charge(db,user,x.device_id,settings.CREDITS_PER_SPREAD,"spread") if x.type=="spread" else (await charge(db,None,x.device_id,0,"daily") if not user else None)
  if receipt:await db.commit()
  if x.type=="daily":
@@ -365,7 +382,7 @@ async def day_card(x:DayIn,request:Request,bg:BackgroundTasks,db:Annotated[Async
  x.lang=normalize_lang(x.lang);summary=x.summary.strip()
  if not summary or len(x.summary)>2000:raise HTTPException(400,"summary is required and must be at most 2000 characters")
  user,source=await auth_context(request,db);summary_hash=hashlib.sha256(summary.encode()).hexdigest()
- if user:await day_card_daily_limit(user)
+ if user:await generation_daily_limit(db,user,"day_card")
  receipt=await charge(db,user,x.device_id,settings.CREDITS_PER_DAY_CARD,"day_card")
  cached=(await db.execute(select(DayCardRow).where(DayCardRow.summary_hash==summary_hash,DayCardRow.lang==x.lang,DayCardRow.status=="done").order_by(DayCardRow.finished_at.desc()).limit(1))).scalar_one_or_none()
  if cached:

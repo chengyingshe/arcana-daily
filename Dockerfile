@@ -7,7 +7,7 @@ RUN npm run build
 FROM python:3.12-slim
 WORKDIR /app
 COPY requirements.txt .
-RUN pip install --no-cache-dir --timeout 120 --retries 8 -i http://mirrors.tencentyun.com/pypi/simple --trusted-host mirrors.tencentyun.com -r requirements.txt
+RUN pip install --no-cache-dir --timeout 120 --retries 8 -i https://mirrors.aliyun.com/pypi/simple -r requirements.txt
 COPY app app
 COPY data/cards.json data/cards.json
 COPY data/hidden_cards.json data/hidden_cards.json

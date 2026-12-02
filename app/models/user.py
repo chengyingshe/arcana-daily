@@ -44,6 +44,9 @@ class User(Base):
     created_redeem_codes = relationship(
         "RedeemCode", back_populates="creator", lazy="selectin", foreign_keys="RedeemCode.created_by"
     )
+    subscription = relationship(
+        "Subscription", back_populates="user", uselist=False, lazy="selectin", cascade="all, delete-orphan"
+    )
 
     __table_args__ = (
         Index("ix_users_email", "email"),

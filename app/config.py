@@ -70,6 +70,13 @@ class Settings(BaseSettings):
     READING_RATE_LIMIT: int = 20
     READING_RATE_WINDOW_SECONDS: int = 600
 
+    # Dodo Payments billing. Credentials and product IDs are environment-only.
+    DODO_API_KEY: str = ""
+    DODO_WEBHOOK_KEY: str = ""
+    DODO_ENVIRONMENT: str = "test_mode"
+    DODO_PRODUCT_ID: str = ""
+    BILLING_ENABLED: bool = False
+
     # v2.8 discovery and audit ledger. DISCOVERY_FORCE is test-only and must be false in production.
     DISCOVERY_FORCE: bool = False
     DISCOVERY_DAILY_LIMIT: int = 5

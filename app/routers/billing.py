@@ -1,0 +1,260 @@
+from __future__ import annotations
+
+import logging
+import uuid
+from datetime import datetime, timezone
+from typing import Annotated, Any
+
+from dodopayments import AsyncDodoPayments
+from fastapi import APIRouter, Depends, HTTPException, Request
+from pydantic import BaseModel, Field
+from redis.asyncio import Redis
+from sqlalchemy import or_, select
+from sqlalchemy.ext.asyncio import AsyncSession
+from standardwebhooks import Webhook
+from standardwebhooks.webhooks import EmptyWebhookSecretError, WebhookVerificationError
+
+from app.config import settings
+from app.database import get_db
+from app.dependencies import get_current_user, get_current_user_optional
+from app.models import BillingIntent, Subscription, User, WebhookEvent
+from app.services.billing_service import get_subscription, subscription_is_pro, sync_user_plan
+
+log = logging.getLogger(__name__)
+router = APIRouter(prefix="/billing", tags=["billing"])
+RETURN_URL = "https://tarot.maxime-she.site/billing/return"
+
+
+class IntentIn(BaseModel):
+    device_id: str | None = Field(default=None, min_length=4, max_length=128)
+
+
+def _client() -> AsyncDodoPayments:
+    environment = settings.DODO_ENVIRONMENT if settings.DODO_ENVIRONMENT in {"test_mode", "live_mode"} else "test_mode"
+    return AsyncDodoPayments(bearer_token=settings.DODO_API_KEY, environment=environment)
+
+
+def _status_payload(subscription: Subscription | None) -> dict[str, Any]:
+    return {
+        "billing_enabled": settings.BILLING_ENABLED,
+        "plan": "pro" if subscription_is_pro(subscription) else "free",
+        "status": subscription.status if subscription else None,
+        "current_period_end": subscription.current_period_end.isoformat() if subscription and subscription.current_period_end else None,
+        "cancel_at_period_end": bool(subscription and subscription.cancel_at_period_end),
+    }
+
+
+def _parse_datetime(value: Any) -> datetime | None:
+    if not value:
+        return None
+    if isinstance(value, datetime):
+        return value if value.tzinfo else value.replace(tzinfo=timezone.utc)
+    if isinstance(value, str):
+        try:
+            parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+            return parsed if parsed.tzinfo else parsed.replace(tzinfo=timezone.utc)
+        except ValueError:
+            return None
+    return None
+
+
+def _dict(value: Any) -> dict[str, Any]:
+    return value if isinstance(value, dict) else {}
+
+
+def _first(data: dict[str, Any], *keys: str) -> Any:
+    for key in keys:
+        value: Any = data
+        for part in key.split("."):
+            if not isinstance(value, dict):
+                value = None
+                break
+            value = value.get(part)
+        if value not in (None, ""):
+            return value
+    return None
+
+
+def _event_fields(payload: dict[str, Any]) -> dict[str, Any]:
+    data = _dict(payload.get("data"))
+    subscription = _dict(data.get("subscription"))
+    customer = _dict(data.get("customer"))
+    payment = _dict(data.get("payment"))
+    metadata = _dict(_first(data, "metadata", "subscription.metadata", "payment.metadata"))
+    service_periods = data.get("service_periods") if isinstance(data.get("service_periods"), list) else []
+    first_period = _dict(service_periods[0]) if service_periods else {}
+    subscription_ids = data.get("subscription_ids") if isinstance(data.get("subscription_ids"), list) else []
+    customer_metadata = _dict(_first(data, "customer.metadata", "subscription.customer.metadata"))
+    return {
+        "data": data,
+        "subscription_id": _first(data, "subscription_id", "subscription.subscription_id", "subscription.id", "id") or (subscription_ids[0] if subscription_ids else None),
+        "customer_id": _first(data, "customer_id", "customer.customer_id", "customer.id", "subscription.customer_id"),
+        "email": _first(data, "customer.email", "email", "subscription.customer.email", "payment.customer.email"),
+        "user_id": metadata.get("user_id") or customer_metadata.get("user_id"),
+        "period_end": _parse_datetime(_first(data, "next_billing_date", "subscription.next_billing_date", "current_period_end", "subscription.current_period_end") or first_period.get("ends_at")),
+    }
+
+
+async def _find_user(db: AsyncSession, fields: dict[str, Any]) -> User | None:
+    raw_user_id = fields.get("user_id")
+    if raw_user_id:
+        try:
+            user = await db.get(User, uuid.UUID(str(raw_user_id)))
+            if user:
+                return user
+        except ValueError:
+            pass
+    customer_id = fields.get("customer_id")
+    if customer_id:
+        sub = (await db.execute(select(Subscription).where(Subscription.dodo_customer_id == str(customer_id)))).scalar_one_or_none()
+        if sub:
+            return await db.get(User, sub.user_id)
+    email = fields.get("email")
+    if email:
+        return (await db.execute(select(User).where(User.email == str(email).lower()))).scalar_one_or_none()
+    return None
+
+
+@router.get("/public-config")
+async def public_config():
+    environment = settings.DODO_ENVIRONMENT if settings.DODO_ENVIRONMENT in {"test_mode", "live_mode"} else "test_mode"
+    return {"billing_enabled": settings.BILLING_ENABLED, "environment": environment, "price_usd": 9.99}
+
+
+@router.get("/status")
+async def billing_status(
+    user: Annotated[User, Depends(get_current_user)],
+    db: Annotated[AsyncSession, Depends(get_db)],
+):
+    return _status_payload(await get_subscription(db, user.id))
+
+
+@router.post("/checkout")
+async def checkout(
+    user: Annotated[User, Depends(get_current_user)],
+    db: Annotated[AsyncSession, Depends(get_db)],
+):
+    if not settings.BILLING_ENABLED or not settings.DODO_API_KEY or not settings.DODO_PRODUCT_ID:
+        raise HTTPException(503, {"detail": "billing_unavailable"})
+    if subscription_is_pro(await get_subscription(db, user.id)) or user.plan == "pro":
+        raise HTTPException(409, "already_pro")
+    try:
+        client = _client()
+        response = await client.checkout_sessions.create(
+            product_cart=[{"product_id": settings.DODO_PRODUCT_ID, "quantity": 1}],
+            customer={"email": user.email, "name": user.name},
+            metadata={"user_id": str(user.id)},
+            return_url=RETURN_URL,
+        )
+        if not response.checkout_url:
+            raise RuntimeError("checkout URL missing")
+        return {"checkout_url": response.checkout_url}
+    except Exception as exc:
+        log.warning("Dodo checkout failed status=%s", getattr(exc, "status_code", "unknown"))
+        raise HTTPException(502, "billing_provider_error") from None
+
+
+@router.post("/cancel")
+async def cancel(
+    user: Annotated[User, Depends(get_current_user)],
+    db: Annotated[AsyncSession, Depends(get_db)],
+):
+    subscription = await get_subscription(db, user.id)
+    if not subscription or not subscription.dodo_subscription_id or not subscription_is_pro(subscription):
+        raise HTTPException(404, "active_subscription_not_found")
+    if not settings.BILLING_ENABLED or not settings.DODO_API_KEY:
+        raise HTTPException(503, "billing_unavailable")
+    try:
+        client = _client()
+        await client.subscriptions.update(
+            subscription.dodo_subscription_id,
+            cancel_at_next_billing_date=True,
+            cancel_reason="cancelled_by_customer",
+        )
+    except Exception as exc:
+        log.warning("Dodo cancellation failed status=%s", getattr(exc, "status_code", "unknown"))
+        raise HTTPException(502, "billing_provider_error") from None
+    subscription.cancel_at_period_end = True
+    subscription.status = "cancelled"
+    await sync_user_plan(db, user, subscription)
+    return _status_payload(subscription)
+
+
+@router.post("/intent")
+async def intent(
+    body: IntentIn,
+    request: Request,
+    user: Annotated[User | None, Depends(get_current_user_optional)],
+    db: Annotated[AsyncSession, Depends(get_db)],
+):
+    forwarded = request.headers.get("x-forwarded-for", "").split(",")[0].strip()
+    ip = forwarded or (request.client.host if request.client else "unknown")
+    identity = str(user.id) if user else (body.device_id or ip)
+    bucket = int(datetime.now(timezone.utc).timestamp()) // 3600
+    try:
+        redis = Redis.from_url(settings.REDIS_URL, decode_responses=True)
+        try:
+            count = await redis.incr(f"tarot:billing-intent:{identity}:{bucket}")
+            if count == 1:
+                await redis.expire(f"tarot:billing-intent:{identity}:{bucket}", 7200)
+        finally:
+            await redis.aclose()
+        if count > 5:
+            raise HTTPException(429, "rate_limit_exceeded")
+    except HTTPException:
+        raise
+    except Exception:
+        log.warning("billing intent rate limiter unavailable")
+        raise HTTPException(503, "rate_limit_unavailable") from None
+    db.add(BillingIntent(user_id=user.id if user else None, device_id=body.device_id))
+    return {"ok": True}
+
+
+@router.post("/webhook")
+async def webhook(request: Request, db: Annotated[AsyncSession, Depends(get_db)]):
+    raw = await request.body()
+    try:
+        payload = Webhook(settings.DODO_WEBHOOK_KEY).verify(raw, dict(request.headers))
+    except (WebhookVerificationError, EmptyWebhookSecretError, ValueError, TypeError):
+        raise HTTPException(400, "invalid_webhook_signature") from None
+    webhook_id = request.headers.get("webhook-id")
+    if not webhook_id or not isinstance(payload, dict):
+        raise HTTPException(400, "invalid_webhook_payload")
+    if await db.get(WebhookEvent, webhook_id):
+        return {"ok": True, "duplicate": True}
+
+    event_type = str(payload.get("type") or payload.get("event_type") or "unknown")
+    fields = _event_fields(payload)
+    user = await _find_user(db, fields)
+    subscription = await get_subscription(db, user.id) if user else None
+    subscription_events = {
+        "subscription.active": "active",
+        "subscription.renewed": "active",
+        "subscription.cancelled": "cancelled",
+        "subscription.expired": "expired",
+        "subscription.on_hold": "on_hold",
+        "subscription.failed": "failed",
+    }
+    if event_type in subscription_events and user:
+        if not subscription:
+            subscription = Subscription(user_id=user.id, status="pending")
+            db.add(subscription)
+        subscription.status = subscription_events[event_type]
+        subscription.plan = "pro"
+        if fields.get("subscription_id"):
+            subscription.dodo_subscription_id = str(fields["subscription_id"])
+        if fields.get("customer_id"):
+            subscription.dodo_customer_id = str(fields["customer_id"])
+        if fields.get("period_end"):
+            subscription.current_period_end = fields["period_end"]
+        if event_type in {"subscription.active", "subscription.renewed"}:
+            subscription.cancel_at_period_end = False
+        elif event_type == "subscription.cancelled":
+            subscription.cancel_at_period_end = True
+        await sync_user_plan(db, user, subscription)
+    elif event_type == "payment.succeeded" and subscription and fields.get("period_end"):
+        subscription.current_period_end = fields["period_end"]
+        await sync_user_plan(db, user, subscription)
+
+    db.add(WebhookEvent(webhook_id=webhook_id, event_type=event_type))
+    return {"ok": True}
