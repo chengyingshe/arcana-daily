@@ -5,6 +5,8 @@ from app.models.page_visit import PageVisit
 from app.models.redeem_code import RedeemCode, RedeemRecord
 from app.models.user import User
 from app.models.tarot import ApiKey, Card, DailyDraw, DayCard, Event, Reading
+from app.models.v28 import (Achievement, DailyDiscoveryCounter, DiscoveredCard, DrawSequence,
+    HiddenCard, LedgerEntry, MerkleRoot, StardustLedger, UserCard, UserPity)
 
 __all__ = [
     "CreditTransaction",
@@ -14,4 +16,6 @@ __all__ = [
     "RedeemCode",
     "RedeemRecord",
     "User", "ApiKey", "Card", "DailyDraw", "DayCard", "Event", "Reading",
+    "Achievement", "DailyDiscoveryCounter", "DiscoveredCard", "DrawSequence",
+    "HiddenCard", "LedgerEntry", "MerkleRoot", "StardustLedger", "UserCard", "UserPity",
 ]

@@ -1,0 +1,530 @@
+[
+  {
+    "slug": "the-void",
+    "rarity": "hidden",
+    "themes": [
+      "growth",
+      "choice",
+      "calm"
+    ],
+    "image_prompt": "An enigmatic symbolic tarot scene representing The Void, contemplative and non-religious",
+    "name_en": "The Void",
+    "keywords_en": [
+      "mystery",
+      "reflection",
+      "choice"
+    ],
+    "upright_en": "A hidden image that invites quiet reflection on what is not yet visible. Notice the choice that preserves curiosity and personal agency.",
+    "reversed_en": "Reversed, it invites a pause before filling uncertainty with assumptions. A small grounded step may be enough.",
+    "name_zh": "虚空",
+    "keywords_zh": [
+      "虚空",
+      "reflection",
+      "choice"
+    ],
+    "upright_zh": "这幅隐秘意象邀请你安静地观察尚未显现的部分。留意哪一种选择既保留好奇，也尊重自己的主动权。",
+    "reversed_zh": "逆位时，它提醒你不要急于用假设填满未知。一个踏实的小步骤或许已经足够。",
+    "name_ja": "虚無",
+    "keywords_ja": [
+      "虚無",
+      "reflection",
+      "choice"
+    ],
+    "upright_ja": "この秘められたイメージは、まだ見えていないものを静かに見つめるよう促します。好奇心と自分の主体性を保てる選択に気づいてください。",
+    "reversed_ja": "逆位置では、思い込みで不確かさを埋める前に立ち止まるよう促します。地に足のついた小さな一歩で十分かもしれません。",
+    "name_ko": "공허",
+    "keywords_ko": [
+      "공허",
+      "reflection",
+      "choice"
+    ],
+    "upright_ko": "이 숨겨진 이미지는 아직 보이지 않는 것을 조용히 돌아보도록 권합니다. 호기심과 자신의 주도권을 함께 지키는 선택을 살펴보세요.",
+    "reversed_ko": "역방향에서는 추측으로 불확실함을 채우기 전에 잠시 멈추도록 권합니다. 현실적인 작은 한 걸음이면 충분할 수 있습니다.",
+    "name_es": "El Vacío",
+    "keywords_es": [
+      "El Vacío",
+      "reflection",
+      "choice"
+    ],
+    "upright_es": "Esta imagen oculta invita a reflexionar con calma sobre lo que aún no es visible. Observa qué elección conserva la curiosidad y tu capacidad de decidir.",
+    "reversed_es": "Invertida, invita a detenerte antes de llenar la incertidumbre con suposiciones. Un pequeño paso concreto puede bastar.",
+    "name_fr": "Le Vide",
+    "keywords_fr": [
+      "Le Vide",
+      "reflection",
+      "choice"
+    ],
+    "upright_fr": "Cette image cachée invite à réfléchir calmement à ce qui n’est pas encore visible. Remarquez le choix qui préserve la curiosité et votre pouvoir d’agir.",
+    "reversed_fr": "À l’envers, elle invite à faire une pause avant de combler l’incertitude par des suppositions. Un petit pas concret peut suffire.",
+    "name_de": "Die Leere",
+    "keywords_de": [
+      "Die Leere",
+      "reflection",
+      "choice"
+    ],
+    "upright_de": "Dieses verborgene Bild lädt dazu ein, ruhig über das noch Unsichtbare nachzudenken. Achte auf die Wahl, die Neugier und eigene Handlungsfähigkeit bewahrt.",
+    "reversed_de": "Umgekehrt lädt es zu einer Pause ein, bevor Unsicherheit mit Annahmen gefüllt wird. Ein kleiner, bodenständiger Schritt kann genügen."
+  },
+  {
+    "slug": "twin-stars",
+    "rarity": "hidden",
+    "themes": [
+      "growth",
+      "choice",
+      "calm"
+    ],
+    "image_prompt": "An enigmatic symbolic tarot scene representing Twin Stars, contemplative and non-religious",
+    "name_en": "Twin Stars",
+    "keywords_en": [
+      "mystery",
+      "reflection",
+      "choice"
+    ],
+    "upright_en": "A hidden image that invites quiet reflection on what is not yet visible. Notice the choice that preserves curiosity and personal agency.",
+    "reversed_en": "Reversed, it invites a pause before filling uncertainty with assumptions. A small grounded step may be enough.",
+    "name_zh": "双子星",
+    "keywords_zh": [
+      "双子星",
+      "reflection",
+      "choice"
+    ],
+    "upright_zh": "这幅隐秘意象邀请你安静地观察尚未显现的部分。留意哪一种选择既保留好奇，也尊重自己的主动权。",
+    "reversed_zh": "逆位时，它提醒你不要急于用假设填满未知。一个踏实的小步骤或许已经足够。",
+    "name_ja": "双子星",
+    "keywords_ja": [
+      "双子星",
+      "reflection",
+      "choice"
+    ],
+    "upright_ja": "この秘められたイメージは、まだ見えていないものを静かに見つめるよう促します。好奇心と自分の主体性を保てる選択に気づいてください。",
+    "reversed_ja": "逆位置では、思い込みで不確かさを埋める前に立ち止まるよう促します。地に足のついた小さな一歩で十分かもしれません。",
+    "name_ko": "쌍둥이별",
+    "keywords_ko": [
+      "쌍둥이별",
+      "reflection",
+      "choice"
+    ],
+    "upright_ko": "이 숨겨진 이미지는 아직 보이지 않는 것을 조용히 돌아보도록 권합니다. 호기심과 자신의 주도권을 함께 지키는 선택을 살펴보세요.",
+    "reversed_ko": "역방향에서는 추측으로 불확실함을 채우기 전에 잠시 멈추도록 권합니다. 현실적인 작은 한 걸음이면 충분할 수 있습니다.",
+    "name_es": "Estrellas Gemelas",
+    "keywords_es": [
+      "Estrellas Gemelas",
+      "reflection",
+      "choice"
+    ],
+    "upright_es": "Esta imagen oculta invita a reflexionar con calma sobre lo que aún no es visible. Observa qué elección conserva la curiosidad y tu capacidad de decidir.",
+    "reversed_es": "Invertida, invita a detenerte antes de llenar la incertidumbre con suposiciones. Un pequeño paso concreto puede bastar.",
+    "name_fr": "Étoiles Jumelles",
+    "keywords_fr": [
+      "Étoiles Jumelles",
+      "reflection",
+      "choice"
+    ],
+    "upright_fr": "Cette image cachée invite à réfléchir calmement à ce qui n’est pas encore visible. Remarquez le choix qui préserve la curiosité et votre pouvoir d’agir.",
+    "reversed_fr": "À l’envers, elle invite à faire une pause avant de combler l’incertitude par des suppositions. Un petit pas concret peut suffire.",
+    "name_de": "Zwillingssterne",
+    "keywords_de": [
+      "Zwillingssterne",
+      "reflection",
+      "choice"
+    ],
+    "upright_de": "Dieses verborgene Bild lädt dazu ein, ruhig über das noch Unsichtbare nachzudenken. Achte auf die Wahl, die Neugier und eigene Handlungsfähigkeit bewahrt.",
+    "reversed_de": "Umgekehrt lädt es zu einer Pause ein, bevor Unsicherheit mit Annahmen gefüllt wird. Ein kleiner, bodenständiger Schritt kann genügen."
+  },
+  {
+    "slug": "river-against-time",
+    "rarity": "hidden",
+    "themes": [
+      "growth",
+      "choice",
+      "calm"
+    ],
+    "image_prompt": "An enigmatic symbolic tarot scene representing River Against Time, contemplative and non-religious",
+    "name_en": "River Against Time",
+    "keywords_en": [
+      "mystery",
+      "reflection",
+      "choice"
+    ],
+    "upright_en": "A hidden image that invites quiet reflection on what is not yet visible. Notice the choice that preserves curiosity and personal agency.",
+    "reversed_en": "Reversed, it invites a pause before filling uncertainty with assumptions. A small grounded step may be enough.",
+    "name_zh": "逆流之河",
+    "keywords_zh": [
+      "逆流之河",
+      "reflection",
+      "choice"
+    ],
+    "upright_zh": "这幅隐秘意象邀请你安静地观察尚未显现的部分。留意哪一种选择既保留好奇，也尊重自己的主动权。",
+    "reversed_zh": "逆位时，它提醒你不要急于用假设填满未知。一个踏实的小步骤或许已经足够。",
+    "name_ja": "時を逆らう川",
+    "keywords_ja": [
+      "時を逆らう川",
+      "reflection",
+      "choice"
+    ],
+    "upright_ja": "この秘められたイメージは、まだ見えていないものを静かに見つめるよう促します。好奇心と自分の主体性を保てる選択に気づいてください。",
+    "reversed_ja": "逆位置では、思い込みで不確かさを埋める前に立ち止まるよう促します。地に足のついた小さな一歩で十分かもしれません。",
+    "name_ko": "시간을 거스르는 강",
+    "keywords_ko": [
+      "시간을 거스르는 강",
+      "reflection",
+      "choice"
+    ],
+    "upright_ko": "이 숨겨진 이미지는 아직 보이지 않는 것을 조용히 돌아보도록 권합니다. 호기심과 자신의 주도권을 함께 지키는 선택을 살펴보세요.",
+    "reversed_ko": "역방향에서는 추측으로 불확실함을 채우기 전에 잠시 멈추도록 권합니다. 현실적인 작은 한 걸음이면 충분할 수 있습니다.",
+    "name_es": "Río Contracorriente",
+    "keywords_es": [
+      "Río Contracorriente",
+      "reflection",
+      "choice"
+    ],
+    "upright_es": "Esta imagen oculta invita a reflexionar con calma sobre lo que aún no es visible. Observa qué elección conserva la curiosidad y tu capacidad de decidir.",
+    "reversed_es": "Invertida, invita a detenerte antes de llenar la incertidumbre con suposiciones. Un pequeño paso concreto puede bastar.",
+    "name_fr": "Rivière à contre-courant",
+    "keywords_fr": [
+      "Rivière à contre-courant",
+      "reflection",
+      "choice"
+    ],
+    "upright_fr": "Cette image cachée invite à réfléchir calmement à ce qui n’est pas encore visible. Remarquez le choix qui préserve la curiosité et votre pouvoir d’agir.",
+    "reversed_fr": "À l’envers, elle invite à faire une pause avant de combler l’incertitude par des suppositions. Un petit pas concret peut suffire.",
+    "name_de": "Fluss gegen die Zeit",
+    "keywords_de": [
+      "Fluss gegen die Zeit",
+      "reflection",
+      "choice"
+    ],
+    "upright_de": "Dieses verborgene Bild lädt dazu ein, ruhig über das noch Unsichtbare nachzudenken. Achte auf die Wahl, die Neugier und eigene Handlungsfähigkeit bewahrt.",
+    "reversed_de": "Umgekehrt lädt es zu einer Pause ein, bevor Unsicherheit mit Annahmen gefüllt wird. Ein kleiner, bodenständiger Schritt kann genügen."
+  },
+  {
+    "slug": "the-unwritten-door",
+    "rarity": "hidden",
+    "themes": [
+      "growth",
+      "choice",
+      "calm"
+    ],
+    "image_prompt": "An enigmatic symbolic tarot scene representing The Unwritten Door, contemplative and non-religious",
+    "name_en": "The Unwritten Door",
+    "keywords_en": [
+      "mystery",
+      "reflection",
+      "choice"
+    ],
+    "upright_en": "A hidden image that invites quiet reflection on what is not yet visible. Notice the choice that preserves curiosity and personal agency.",
+    "reversed_en": "Reversed, it invites a pause before filling uncertainty with assumptions. A small grounded step may be enough.",
+    "name_zh": "未书之门",
+    "keywords_zh": [
+      "未书之门",
+      "reflection",
+      "choice"
+    ],
+    "upright_zh": "这幅隐秘意象邀请你安静地观察尚未显现的部分。留意哪一种选择既保留好奇，也尊重自己的主动权。",
+    "reversed_zh": "逆位时，它提醒你不要急于用假设填满未知。一个踏实的小步骤或许已经足够。",
+    "name_ja": "未記の扉",
+    "keywords_ja": [
+      "未記の扉",
+      "reflection",
+      "choice"
+    ],
+    "upright_ja": "この秘められたイメージは、まだ見えていないものを静かに見つめるよう促します。好奇心と自分の主体性を保てる選択に気づいてください。",
+    "reversed_ja": "逆位置では、思い込みで不確かさを埋める前に立ち止まるよう促します。地に足のついた小さな一歩で十分かもしれません。",
+    "name_ko": "쓰이지 않은 문",
+    "keywords_ko": [
+      "쓰이지 않은 문",
+      "reflection",
+      "choice"
+    ],
+    "upright_ko": "이 숨겨진 이미지는 아직 보이지 않는 것을 조용히 돌아보도록 권합니다. 호기심과 자신의 주도권을 함께 지키는 선택을 살펴보세요.",
+    "reversed_ko": "역방향에서는 추측으로 불확실함을 채우기 전에 잠시 멈추도록 권합니다. 현실적인 작은 한 걸음이면 충분할 수 있습니다.",
+    "name_es": "La Puerta no Escrita",
+    "keywords_es": [
+      "La Puerta no Escrita",
+      "reflection",
+      "choice"
+    ],
+    "upright_es": "Esta imagen oculta invita a reflexionar con calma sobre lo que aún no es visible. Observa qué elección conserva la curiosidad y tu capacidad de decidir.",
+    "reversed_es": "Invertida, invita a detenerte antes de llenar la incertidumbre con suposiciones. Un pequeño paso concreto puede bastar.",
+    "name_fr": "La Porte non écrite",
+    "keywords_fr": [
+      "La Porte non écrite",
+      "reflection",
+      "choice"
+    ],
+    "upright_fr": "Cette image cachée invite à réfléchir calmement à ce qui n’est pas encore visible. Remarquez le choix qui préserve la curiosité et votre pouvoir d’agir.",
+    "reversed_fr": "À l’envers, elle invite à faire une pause avant de combler l’incertitude par des suppositions. Un petit pas concret peut suffire.",
+    "name_de": "Die ungeschriebene Tür",
+    "keywords_de": [
+      "Die ungeschriebene Tür",
+      "reflection",
+      "choice"
+    ],
+    "upright_de": "Dieses verborgene Bild lädt dazu ein, ruhig über das noch Unsichtbare nachzudenken. Achte auf die Wahl, die Neugier und eigene Handlungsfähigkeit bewahrt.",
+    "reversed_de": "Umgekehrt lädt es zu einer Pause ein, bevor Unsicherheit mit Annahmen gefüllt wird. Ein kleiner, bodenständiger Schritt kann genügen."
+  },
+  {
+    "slug": "lantern-beneath-the-sea",
+    "rarity": "hidden",
+    "themes": [
+      "growth",
+      "choice",
+      "calm"
+    ],
+    "image_prompt": "An enigmatic symbolic tarot scene representing Lantern Beneath the Sea, contemplative and non-religious",
+    "name_en": "Lantern Beneath the Sea",
+    "keywords_en": [
+      "mystery",
+      "reflection",
+      "choice"
+    ],
+    "upright_en": "A hidden image that invites quiet reflection on what is not yet visible. Notice the choice that preserves curiosity and personal agency.",
+    "reversed_en": "Reversed, it invites a pause before filling uncertainty with assumptions. A small grounded step may be enough.",
+    "name_zh": "海底之灯",
+    "keywords_zh": [
+      "海底之灯",
+      "reflection",
+      "choice"
+    ],
+    "upright_zh": "这幅隐秘意象邀请你安静地观察尚未显现的部分。留意哪一种选择既保留好奇，也尊重自己的主动权。",
+    "reversed_zh": "逆位时，它提醒你不要急于用假设填满未知。一个踏实的小步骤或许已经足够。",
+    "name_ja": "海底の灯",
+    "keywords_ja": [
+      "海底の灯",
+      "reflection",
+      "choice"
+    ],
+    "upright_ja": "この秘められたイメージは、まだ見えていないものを静かに見つめるよう促します。好奇心と自分の主体性を保てる選択に気づいてください。",
+    "reversed_ja": "逆位置では、思い込みで不確かさを埋める前に立ち止まるよう促します。地に足のついた小さな一歩で十分かもしれません。",
+    "name_ko": "바닷속 등불",
+    "keywords_ko": [
+      "바닷속 등불",
+      "reflection",
+      "choice"
+    ],
+    "upright_ko": "이 숨겨진 이미지는 아직 보이지 않는 것을 조용히 돌아보도록 권합니다. 호기심과 자신의 주도권을 함께 지키는 선택을 살펴보세요.",
+    "reversed_ko": "역방향에서는 추측으로 불확실함을 채우기 전에 잠시 멈추도록 권합니다. 현실적인 작은 한 걸음이면 충분할 수 있습니다.",
+    "name_es": "Linterna bajo el Mar",
+    "keywords_es": [
+      "Linterna bajo el Mar",
+      "reflection",
+      "choice"
+    ],
+    "upright_es": "Esta imagen oculta invita a reflexionar con calma sobre lo que aún no es visible. Observa qué elección conserva la curiosidad y tu capacidad de decidir.",
+    "reversed_es": "Invertida, invita a detenerte antes de llenar la incertidumbre con suposiciones. Un pequeño paso concreto puede bastar.",
+    "name_fr": "Lanterne sous la mer",
+    "keywords_fr": [
+      "Lanterne sous la mer",
+      "reflection",
+      "choice"
+    ],
+    "upright_fr": "Cette image cachée invite à réfléchir calmement à ce qui n’est pas encore visible. Remarquez le choix qui préserve la curiosité et votre pouvoir d’agir.",
+    "reversed_fr": "À l’envers, elle invite à faire une pause avant de combler l’incertitude par des suppositions. Un petit pas concret peut suffire.",
+    "name_de": "Laterne unter dem Meer",
+    "keywords_de": [
+      "Laterne unter dem Meer",
+      "reflection",
+      "choice"
+    ],
+    "upright_de": "Dieses verborgene Bild lädt dazu ein, ruhig über das noch Unsichtbare nachzudenken. Achte auf die Wahl, die Neugier und eigene Handlungsfähigkeit bewahrt.",
+    "reversed_de": "Umgekehrt lädt es zu einer Pause ein, bevor Unsicherheit mit Annahmen gefüllt wird. Ein kleiner, bodenständiger Schritt kann genügen."
+  },
+  {
+    "slug": "the-silent-orchard",
+    "rarity": "hidden",
+    "themes": [
+      "growth",
+      "choice",
+      "calm"
+    ],
+    "image_prompt": "An enigmatic symbolic tarot scene representing The Silent Orchard, contemplative and non-religious",
+    "name_en": "The Silent Orchard",
+    "keywords_en": [
+      "mystery",
+      "reflection",
+      "choice"
+    ],
+    "upright_en": "A hidden image that invites quiet reflection on what is not yet visible. Notice the choice that preserves curiosity and personal agency.",
+    "reversed_en": "Reversed, it invites a pause before filling uncertainty with assumptions. A small grounded step may be enough.",
+    "name_zh": "寂静果园",
+    "keywords_zh": [
+      "寂静果园",
+      "reflection",
+      "choice"
+    ],
+    "upright_zh": "这幅隐秘意象邀请你安静地观察尚未显现的部分。留意哪一种选择既保留好奇，也尊重自己的主动权。",
+    "reversed_zh": "逆位时，它提醒你不要急于用假设填满未知。一个踏实的小步骤或许已经足够。",
+    "name_ja": "静かな果樹園",
+    "keywords_ja": [
+      "静かな果樹園",
+      "reflection",
+      "choice"
+    ],
+    "upright_ja": "この秘められたイメージは、まだ見えていないものを静かに見つめるよう促します。好奇心と自分の主体性を保てる選択に気づいてください。",
+    "reversed_ja": "逆位置では、思い込みで不確かさを埋める前に立ち止まるよう促します。地に足のついた小さな一歩で十分かもしれません。",
+    "name_ko": "고요한 과수원",
+    "keywords_ko": [
+      "고요한 과수원",
+      "reflection",
+      "choice"
+    ],
+    "upright_ko": "이 숨겨진 이미지는 아직 보이지 않는 것을 조용히 돌아보도록 권합니다. 호기심과 자신의 주도권을 함께 지키는 선택을 살펴보세요.",
+    "reversed_ko": "역방향에서는 추측으로 불확실함을 채우기 전에 잠시 멈추도록 권합니다. 현실적인 작은 한 걸음이면 충분할 수 있습니다.",
+    "name_es": "El Huerto Silencioso",
+    "keywords_es": [
+      "El Huerto Silencioso",
+      "reflection",
+      "choice"
+    ],
+    "upright_es": "Esta imagen oculta invita a reflexionar con calma sobre lo que aún no es visible. Observa qué elección conserva la curiosidad y tu capacidad de decidir.",
+    "reversed_es": "Invertida, invita a detenerte antes de llenar la incertidumbre con suposiciones. Un pequeño paso concreto puede bastar.",
+    "name_fr": "Le Verger silencieux",
+    "keywords_fr": [
+      "Le Verger silencieux",
+      "reflection",
+      "choice"
+    ],
+    "upright_fr": "Cette image cachée invite à réfléchir calmement à ce qui n’est pas encore visible. Remarquez le choix qui préserve la curiosité et votre pouvoir d’agir.",
+    "reversed_fr": "À l’envers, elle invite à faire une pause avant de combler l’incertitude par des suppositions. Un petit pas concret peut suffire.",
+    "name_de": "Der stille Obstgarten",
+    "keywords_de": [
+      "Der stille Obstgarten",
+      "reflection",
+      "choice"
+    ],
+    "upright_de": "Dieses verborgene Bild lädt dazu ein, ruhig über das noch Unsichtbare nachzudenken. Achte auf die Wahl, die Neugier und eigene Handlungsfähigkeit bewahrt.",
+    "reversed_de": "Umgekehrt lädt es zu einer Pause ein, bevor Unsicherheit mit Annahmen gefüllt wird. Ein kleiner, bodenständiger Schritt kann genügen."
+  },
+  {
+    "slug": "the-glass-mountain",
+    "rarity": "hidden",
+    "themes": [
+      "growth",
+      "choice",
+      "calm"
+    ],
+    "image_prompt": "An enigmatic symbolic tarot scene representing The Glass Mountain, contemplative and non-religious",
+    "name_en": "The Glass Mountain",
+    "keywords_en": [
+      "mystery",
+      "reflection",
+      "choice"
+    ],
+    "upright_en": "A hidden image that invites quiet reflection on what is not yet visible. Notice the choice that preserves curiosity and personal agency.",
+    "reversed_en": "Reversed, it invites a pause before filling uncertainty with assumptions. A small grounded step may be enough.",
+    "name_zh": "琉璃山",
+    "keywords_zh": [
+      "琉璃山",
+      "reflection",
+      "choice"
+    ],
+    "upright_zh": "这幅隐秘意象邀请你安静地观察尚未显现的部分。留意哪一种选择既保留好奇，也尊重自己的主动权。",
+    "reversed_zh": "逆位时，它提醒你不要急于用假设填满未知。一个踏实的小步骤或许已经足够。",
+    "name_ja": "硝子の山",
+    "keywords_ja": [
+      "硝子の山",
+      "reflection",
+      "choice"
+    ],
+    "upright_ja": "この秘められたイメージは、まだ見えていないものを静かに見つめるよう促します。好奇心と自分の主体性を保てる選択に気づいてください。",
+    "reversed_ja": "逆位置では、思い込みで不確かさを埋める前に立ち止まるよう促します。地に足のついた小さな一歩で十分かもしれません。",
+    "name_ko": "유리산",
+    "keywords_ko": [
+      "유리산",
+      "reflection",
+      "choice"
+    ],
+    "upright_ko": "이 숨겨진 이미지는 아직 보이지 않는 것을 조용히 돌아보도록 권합니다. 호기심과 자신의 주도권을 함께 지키는 선택을 살펴보세요.",
+    "reversed_ko": "역방향에서는 추측으로 불확실함을 채우기 전에 잠시 멈추도록 권합니다. 현실적인 작은 한 걸음이면 충분할 수 있습니다.",
+    "name_es": "La Montaña de Cristal",
+    "keywords_es": [
+      "La Montaña de Cristal",
+      "reflection",
+      "choice"
+    ],
+    "upright_es": "Esta imagen oculta invita a reflexionar con calma sobre lo que aún no es visible. Observa qué elección conserva la curiosidad y tu capacidad de decidir.",
+    "reversed_es": "Invertida, invita a detenerte antes de llenar la incertidumbre con suposiciones. Un pequeño paso concreto puede bastar.",
+    "name_fr": "La Montagne de verre",
+    "keywords_fr": [
+      "La Montagne de verre",
+      "reflection",
+      "choice"
+    ],
+    "upright_fr": "Cette image cachée invite à réfléchir calmement à ce qui n’est pas encore visible. Remarquez le choix qui préserve la curiosité et votre pouvoir d’agir.",
+    "reversed_fr": "À l’envers, elle invite à faire une pause avant de combler l’incertitude par des suppositions. Un petit pas concret peut suffire.",
+    "name_de": "Der Glasberg",
+    "keywords_de": [
+      "Der Glasberg",
+      "reflection",
+      "choice"
+    ],
+    "upright_de": "Dieses verborgene Bild lädt dazu ein, ruhig über das noch Unsichtbare nachzudenken. Achte auf die Wahl, die Neugier und eigene Handlungsfähigkeit bewahrt.",
+    "reversed_de": "Umgekehrt lädt es zu einer Pause ein, bevor Unsicherheit mit Annahmen gefüllt wird. Ein kleiner, bodenständiger Schritt kann genügen."
+  },
+  {
+    "slug": "the-last-firefly",
+    "rarity": "hidden",
+    "themes": [
+      "growth",
+      "choice",
+      "calm"
+    ],
+    "image_prompt": "An enigmatic symbolic tarot scene representing The Last Firefly, contemplative and non-religious",
+    "name_en": "The Last Firefly",
+    "keywords_en": [
+      "mystery",
+      "reflection",
+      "choice"
+    ],
+    "upright_en": "A hidden image that invites quiet reflection on what is not yet visible. Notice the choice that preserves curiosity and personal agency.",
+    "reversed_en": "Reversed, it invites a pause before filling uncertainty with assumptions. A small grounded step may be enough.",
+    "name_zh": "最后的萤火",
+    "keywords_zh": [
+      "最后的萤火",
+      "reflection",
+      "choice"
+    ],
+    "upright_zh": "这幅隐秘意象邀请你安静地观察尚未显现的部分。留意哪一种选择既保留好奇，也尊重自己的主动权。",
+    "reversed_zh": "逆位时，它提醒你不要急于用假设填满未知。一个踏实的小步骤或许已经足够。",
+    "name_ja": "最後の蛍",
+    "keywords_ja": [
+      "最後の蛍",
+      "reflection",
+      "choice"
+    ],
+    "upright_ja": "この秘められたイメージは、まだ見えていないものを静かに見つめるよう促します。好奇心と自分の主体性を保てる選択に気づいてください。",
+    "reversed_ja": "逆位置では、思い込みで不確かさを埋める前に立ち止まるよう促します。地に足のついた小さな一歩で十分かもしれません。",
+    "name_ko": "마지막 반딧불이",
+    "keywords_ko": [
+      "마지막 반딧불이",
+      "reflection",
+      "choice"
+    ],
+    "upright_ko": "이 숨겨진 이미지는 아직 보이지 않는 것을 조용히 돌아보도록 권합니다. 호기심과 자신의 주도권을 함께 지키는 선택을 살펴보세요.",
+    "reversed_ko": "역방향에서는 추측으로 불확실함을 채우기 전에 잠시 멈추도록 권합니다. 현실적인 작은 한 걸음이면 충분할 수 있습니다.",
+    "name_es": "La Última Luciérnaga",
+    "keywords_es": [
+      "La Última Luciérnaga",
+      "reflection",
+      "choice"
+    ],
+    "upright_es": "Esta imagen oculta invita a reflexionar con calma sobre lo que aún no es visible. Observa qué elección conserva la curiosidad y tu capacidad de decidir.",
+    "reversed_es": "Invertida, invita a detenerte antes de llenar la incertidumbre con suposiciones. Un pequeño paso concreto puede bastar.",
+    "name_fr": "La Dernière Luciole",
+    "keywords_fr": [
+      "La Dernière Luciole",
+      "reflection",
+      "choice"
+    ],
+    "upright_fr": "Cette image cachée invite à réfléchir calmement à ce qui n’est pas encore visible. Remarquez le choix qui préserve la curiosité et votre pouvoir d’agir.",
+    "reversed_fr": "À l’envers, elle invite à faire une pause avant de combler l’incertitude par des suppositions. Un petit pas concret peut suffire.",
+    "name_de": "Das letzte Glühwürmchen",
+    "keywords_de": [
+      "Das letzte Glühwürmchen",
+      "reflection",
+      "choice"
+    ],
+    "upright_de": "Dieses verborgene Bild lädt dazu ein, ruhig über das noch Unsichtbare nachzudenken. Achte auf die Wahl, die Neugier und eigene Handlungsfähigkeit bewahrt.",
+    "reversed_de": "Umgekehrt lädt es zu einer Pause ein, bevor Unsicherheit mit Annahmen gefüllt wird. Ein kleiner, bodenständiger Schritt kann genügen."
+  }
+]

@@ -49,6 +49,7 @@ class DayCard(Base):
     reading: Mapped[str|None]=mapped_column(Text); reflection: Mapped[str|None]=mapped_column(Text)
     source: Mapped[str]=mapped_column(String(10),default="web"); status: Mapped[str]=mapped_column(String(20),default="pending")
     error: Mapped[str|None]=mapped_column(String(500)); charged: Mapped[bool]=mapped_column(Boolean,default=False)
+    ledger_serial: Mapped[int|None]=mapped_column(Integer); ledger_hash: Mapped[str|None]=mapped_column(String(64))
     created_at: Mapped[datetime]=mapped_column(DateTime(timezone=True),server_default=func.now()); finished_at: Mapped[datetime|None]=mapped_column(DateTime(timezone=True))
 
 class ApiKey(Base):

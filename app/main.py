@@ -1,7 +1,9 @@
 from __future__ import annotations
-import html, json, os
+import asyncio, html, json, os
 from contextlib import asynccontextmanager
+from datetime import datetime, timedelta
 from pathlib import Path
+from zoneinfo import ZoneInfo
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, PlainTextResponse, Response
@@ -10,9 +12,10 @@ from sqlalchemy import select, text
 from app.config import settings
 from app.i18n import HTML_LANGS, SUPPORTED_LANGS, normalize_lang
 from app.database import Base, async_session_factory, engine
-from app.models import Card
-from app.routers import admin, analytics, auth, credits, oauth, redeem
+from app.models import Card, HiddenCard
+from app.routers import admin, analytics, auth, credits, oauth, redeem, ledger
 from app.services.auth_service import backfill_signup_credits, seed_admin
+from app.services.ledger_service import compute_merkle_root
 from app.tarot_api import CARDS, BY_SLUG, DATA, router as tarot_router
 
 ROOT=Path(__file__).parents[1]; DIST=ROOT/"frontend/dist"
@@ -26,6 +29,17 @@ def _head(title:str,description:str,canonical:str,image:str|None=None)->str:
 
 def _page(head:str,body:str,lang:str="zh")->str:
  return f'<!doctype html><html lang="{HTML_LANGS[lang]}"><head>{head}</head><body><main>{body}</main></body></html>'
+async def merkle_scheduler():
+ while True:
+  now=datetime.now(ZoneInfo("Asia/Shanghai"));target=now.replace(hour=0,minute=10,second=0,microsecond=0)
+  if target<=now:target+=timedelta(days=1)
+  await asyncio.sleep((target-now).total_seconds())
+  try:
+   async with async_session_factory() as db:
+    await compute_merkle_root(db,(target-timedelta(days=1)).date());await db.commit()
+  except Exception:
+   import logging;logging.getLogger(__name__).exception("daily Merkle root computation failed")
+
 @asynccontextmanager
 async def lifespan(app):
  async with engine.begin() as conn:
@@ -33,15 +47,27 @@ async def lifespan(app):
   # Existing installations predate localized day-card names; keep this startup migration idempotent.
   await conn.execute(text("ALTER TABLE day_cards ADD COLUMN IF NOT EXISTS name_local VARCHAR(120)"))
   await conn.execute(text("ALTER TABLE day_cards ADD COLUMN IF NOT EXISTS lang VARCHAR(8) DEFAULT 'en'"))
+  await conn.execute(text("ALTER TABLE users ADD COLUMN IF NOT EXISTS plan VARCHAR(20) NOT NULL DEFAULT 'free'"))
+  await conn.execute(text("ALTER TABLE day_cards ADD COLUMN IF NOT EXISTS ledger_serial INTEGER"))
+  await conn.execute(text("ALTER TABLE day_cards ADD COLUMN IF NOT EXISTS ledger_hash VARCHAR(64)"))
+  # PostgreSQL permissions make the audit ledger append-only even if an application path is added later.
+  await conn.execute(text("""CREATE OR REPLACE FUNCTION reject_ledger_mutation() RETURNS trigger AS $$ BEGIN RAISE EXCEPTION 'ledger_entries is append-only'; END; $$ LANGUAGE plpgsql"""))
+  await conn.execute(text("DROP TRIGGER IF EXISTS ledger_entries_append_only ON ledger_entries"))
+  await conn.execute(text("CREATE TRIGGER ledger_entries_append_only BEFORE UPDATE OR DELETE ON ledger_entries FOR EACH ROW EXECUTE FUNCTION reject_ledger_mutation()"))
  async with async_session_factory() as db:
   async with db.begin():
    await seed_admin(db)
    await backfill_signup_credits(db)
    if not (await db.execute(select(Card.slug).limit(1))).scalar_one_or_none():db.add_all([Card(slug=c["slug"],data=c) for c in CARDS])
- yield
-app=FastAPI(title=settings.APP_NAME,version="2.0.0",lifespan=lifespan)
+   if not (await db.execute(select(HiddenCard.slug).limit(1))).scalar_one_or_none():
+    hidden=json.loads((ROOT/"data/hidden_cards.json").read_text())
+    db.add_all([HiddenCard(slug=c["slug"],data=c,image_path=f"/assets/hidden/{c['slug']}.webp") for c in hidden])
+ task=asyncio.create_task(merkle_scheduler())
+ try:yield
+ finally:task.cancel()
+app=FastAPI(title=settings.APP_NAME,version="2.8.0",lifespan=lifespan)
 app.add_middleware(CORSMiddleware,allow_origins=settings.CORS_ORIGINS,allow_credentials=True,allow_methods=["*"],allow_headers=["*"])
-app.include_router(auth.router,prefix="/api/v1");app.include_router(oauth.router,prefix="/api/v1");app.include_router(admin.router,prefix="/api/v1");app.include_router(analytics.router,prefix="/api/v1");app.include_router(redeem.router,prefix="/api/v1");app.include_router(credits.router);app.include_router(tarot_router)
+app.include_router(auth.router,prefix="/api/v1");app.include_router(oauth.router,prefix="/api/v1");app.include_router(admin.router,prefix="/api/v1");app.include_router(analytics.router,prefix="/api/v1");app.include_router(redeem.router,prefix="/api/v1");app.include_router(credits.router);app.include_router(ledger.router);app.include_router(tarot_router)
 @app.exception_handler(HTTPException)
 async def http_error(req:Request,exc:HTTPException):return JSONResponse({"error":exc.detail},status_code=exc.status_code)
 @app.get("/health")
@@ -58,6 +84,9 @@ async def card_image(slug:str):
  svg=f'''<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1080"><rect width="100%" height="100%" fill="#070c20"/><rect x="35" y="35" width="650" height="1010" rx="24" fill="none" stroke="#d5ad57" stroke-width="5"/><circle cx="360" cy="440" r="170" fill="none" stroke="#d5ad57" stroke-width="3"/><text x="360" y="900" fill="#f7e7b1" font-size="42" font-family="serif" text-anchor="middle">{name}</text></svg>'''
  return HTMLResponse(svg,media_type="image/svg+xml")
 app.mount("/assets/daycards",StaticFiles(directory=DATA/"daycards"),name="daycards")
+(DATA/"discovered").mkdir(parents=True,exist_ok=True);(DATA/"hidden").mkdir(parents=True,exist_ok=True)
+app.mount("/assets/discovered",StaticFiles(directory=DATA/"discovered"),name="discovered")
+app.mount("/assets/hidden",StaticFiles(directory=DATA/"hidden"),name="hidden")
 @app.get("/skill/tarot-day-card.md")
 async def old_skill():return FileResponse(ROOT/"skill/tarot-day-card.md",filename="tarot-day-card.md")
 @app.get("/downloads/tarot-mcp-skill.tar.gz")

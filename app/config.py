@@ -70,6 +70,11 @@ class Settings(BaseSettings):
     READING_RATE_LIMIT: int = 20
     READING_RATE_WINDOW_SECONDS: int = 600
 
+    # v2.8 discovery and audit ledger. DISCOVERY_FORCE is test-only and must be false in production.
+    DISCOVERY_FORCE: bool = False
+    DISCOVERY_DAILY_LIMIT: int = 5
+    DRAW_SECRET: str = "dev-change-me"
+
     # Seeded administrator (production values belong only in the server env)
     ADMIN_USERNAME: str = "admin"
     ADMIN_PASSWORD: str = "123456789"

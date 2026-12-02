@@ -24,6 +24,7 @@ class User(Base):
     must_change_password: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
     is_active: Mapped[bool] = mapped_column(Boolean, default=True)
     credits: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    plan: Mapped[str] = mapped_column(String(20), nullable=False, default="free")
     created_at: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True), server_default=func.now()
     )

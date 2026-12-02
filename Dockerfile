@@ -10,6 +10,7 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir --timeout 120 --retries 8 -i http://mirrors.tencentyun.com/pypi/simple --trusted-host mirrors.tencentyun.com -r requirements.txt
 COPY app app
 COPY data/cards.json data/cards.json
+COPY data/hidden_cards.json data/hidden_cards.json
 COPY assets assets
 COPY mcp mcp
 COPY skill skill

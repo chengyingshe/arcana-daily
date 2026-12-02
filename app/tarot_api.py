@@ -15,7 +15,15 @@ from app.config import settings
 from app.database import async_session_factory, get_db
 from app.dependencies import get_current_user
 from app.i18n import CRISIS_TEXT, DAY_HEADINGS, LANGUAGE_NAMES, READING_HEADINGS, SUPPORTED_LANGS, normalize_lang
-from app.models import ApiKey, Card, CreditTransaction, DailyDraw, DayCard as DayCardRow, Event, GuestTry, Reading as ReadingRow, User
+from app.models import (ApiKey, Card, CreditTransaction, DailyDiscoveryCounter, DailyDraw,
+    DayCard as DayCardRow, DiscoveredCard, Event, GuestTry, HiddenCard, LedgerEntry,
+    Reading as ReadingRow, StardustLedger, User, UserCard, UserPity)
+from app.services.draw_engine import (DrawContext, HMACRandom, PityState, draw as engine_draw,
+    fallback_themes, genesis_probability, next_pity, roll_genesis, weighted_roll)
+from app.services.ledger_service import append_entry
+from app.services.v28_service import (award_daily_first, buy_boost, is_pro, locked_pity,
+    next_sequence, record_card, shanghai_today)
+from app.services.discovery_service import reserve_slot, run_discovery_job
 
 ROOT=Path(__file__).parents[1]; DATA=Path(os.getenv("DATA_DIR","/data")); (DATA/"daycards").mkdir(parents=True,exist_ok=True)
 CARDS=json.loads((ROOT/"data/cards.json").read_text()); BY_SLUG={c["slug"]:c for c in CARDS}; SECRET=os.getenv("DRAW_SECRET","dev")
@@ -24,6 +32,7 @@ CHAT_MODEL="gpt-5.6-sol"; IMAGE_MODEL="gpt-image-2"
 STYLE_SUFFIX="Modern flat illustration style, deep navy blue night background with subtle stars, elegant gold line accents and a thin gold border frame, single central scene, vertical composition, no text, no letters, no numbers, no watermark"
 log=logging.getLogger(__name__)
 router=APIRouter(prefix="/api",tags=["tarot"])
+RANK={"common":0,"uncommon":1,"rare":2,"epic":3,"legendary":4,"hidden":5}
 CRISIS=re.compile(r"(自杀|自殺|自残|自傷|不想活|结束生命|死にたい|자살|자해|죽고 싶|kill myself|suicid|self[- ]?harm|matarme|suicidarme|autolesi|me tuer|Selbstmord|Suizid|mich töten|Selbstverletz)",re.I)
 
 def pub(c,detail=False):
@@ -33,8 +42,54 @@ def pub(c,detail=False):
   detail_fields=tuple(f"{field}_{lang}" for lang in SUPPORTED_LANGS for field in ("upright","reversed","reflection"))
   d.update({k:c.get(k) for k in detail_fields})
  return d
-def picks(seed,day,n=1):
- raw=hmac.new(SECRET.encode(),f"{seed}:{day}:{n}".encode(),hashlib.sha256).digest();r=random.Random(int.from_bytes(raw,"big"));return [{"card":pub(c,True),"reversed":False if n==1 else r.random()<.25} for c in r.sample(CARDS,n)]
+async def combined_pool(db,user=None):
+ discovered=(await db.execute(select(DiscoveredCard).where(DiscoveredCard.status=="active"))).scalars().all()
+ pool=[dict(c,image_url=f"/assets/cards/{c['slug']}.webp",is_discovered=False) for c in CARDS]
+ for row in discovered:pool.append(dict(row.data,slug=row.slug,rarity=row.rarity,image_url=row.image_path,is_discovered=True,discovered_at=row.discovered_at.isoformat()))
+ hidden=(await db.execute(select(HiddenCard).where(HiddenCard.active.is_(True)))).scalars().all()
+ owned=set()
+ if user:owned=set((await db.execute(select(UserCard.card_slug).where(UserCard.user_id==user.id))).scalars())
+ for row in hidden:
+  # Locked hidden cards only enter the private draw pool; public endpoints filter them.
+  if row.slug not in owned:pool.append(dict(row.data,slug=row.slug,rarity="hidden",image_url=row.image_path,is_hidden=True,seasonal_month=row.seasonal_month))
+ return pool
+
+def _public_card(c,detail=True):
+ d=pub(c,detail) if not c.get("is_discovered") and c.get("slug") in BY_SLUG else {k:v for k,v in c.items() if k!="image_prompt"}
+ d.update({k:c.get(k) for k in ("rarity","themes","image_url","is_discovered","is_hidden","discovered_at") if c.get(k) is not None})
+ return d
+
+async def perform_draw(db,user,device,kind,local_date,text_input,n=1,write_ledger=True):
+ key=str(user.id) if user else hashlib.sha256(device.encode()).hexdigest();seq=await next_sequence(db,key,local_date,kind)
+ pity_row=await locked_pity(db,user.id) if user else None;boost=pity_row.next_boost if pity_row else None
+ pity=PityState(pity_row.since_rare,pity_row.since_epic,pity_row.since_genesis) if pity_row else PityState()
+ pool=await combined_pool(db,user);themes=fallback_themes(text_input);pro=is_pro(user);excluded=[];out=[]
+ for i in range(n):
+  ctx=DrawContext(key,kind,local_date.isoformat(),seq,is_pro=pro,resonance_cap=5 if boost=="resonance" else 3,hidden_boost=10 if boost=="gate" else 1)
+  if boost=="rare" and pity.since_rare< (12 if pro else 20):pity=PityState(12 if pro else 20,pity.since_epic,pity.since_genesis)
+  try:r=engine_draw(SECRET,ctx,pity,pool,themes,excluded_slugs=excluded)
+  except LookupError:
+   # A depleted rarity pool folds into epic as specified for hidden and safely for sparse discovered pools.
+   epic=[c for c in pool if c.get("rarity")=="epic" and c.get("slug") not in excluded]
+   rr=HMACRandom(SECRET,ctx);c=epic[int(rr.random(f"fallback-{i}")*len(epic))];r=type("R",(),{"card":c,"rarity":"epic","foil":rr.random(f"foil-{i}")<(.2 if pro else .1),"resonance_multiplier":1,"resonance_themes":()})()
+  reversed_=False if n==1 else HMACRandom(SECRET,ctx).random(f"reversed-{i}")<.25;excluded.append(r.card["slug"])
+  ledger=await append_entry(db,user_id=user.id if user else None,device_id=None if user else device,entry_date=local_date,kind=kind,card_slug=r.card["slug"],reversed=reversed_,sequence=seq,payload={"card_slug":r.card["slug"],"reversed":reversed_,"question_hash":hashlib.sha256((text_input or "").encode()).hexdigest() if text_input else None,"rarity":r.rarity,"foil":r.foil,"themes":themes.themes}) if write_ledger else None
+  first=reward=0
+  if user:first,reward=await record_card(db,user,r.card["slug"],r.rarity,r.foil)
+  out.append({"card":_public_card(r.card,True),"reversed":reversed_,"rarity":r.rarity,"foil":r.foil,"resonance_multiplier":r.resonance_multiplier,"resonance_themes":r.resonance_themes,"ledger":{"serial":ledger.id,"hash":ledger.entry_hash} if ledger else None,"first_obtained":bool(first),"stardust_reward":reward})
+  pity=next_pity(pity,rarity=r.rarity,genesis_triggered=False)
+ if pity_row:
+  pity_row.since_rare,pity_row.since_epic,pity_row.since_genesis=pity.since_rare,pity.since_epic,pity.since_genesis
+  pity_row.next_boost=None
+  genesis_ctx=DrawContext(key,kind,local_date.isoformat(),seq,is_pro=pro)
+  hit=settings.DISCOVERY_FORCE or roll_genesis(HMACRandom(SECRET,genesis_ctx),PityState(since_genesis=pity_row.since_genesis),genesis_ctx,multiplier=5 if boost=="gate" else 1)
+  if hit:
+   if await reserve_slot(db):
+    pity_row.since_genesis=0;out[0]["discovery_queued"]=True
+   else:out[0]["discovery_cap_reached"]=True
+  out[0]["genesis_probability"]=genesis_probability(pity_row.since_genesis,is_pro=pro,multiplier=5 if boost=="gate" else 1)
+  out[0]["fate"]={"since_rare":pity_row.since_rare,"remaining":max(0,(12 if pro else 20)-pity_row.since_rare),"stardust":pity_row.stardust_balance}
+ return out,seq
 def static_read(ps,lang):
  lang=normalize_lang(lang); chunks=[]
  fallback={"zh": ("把牌面当作反思入口，而不是确定答案。","写下一件今天能完成的小事。","此刻什么最值得你温柔地关注？"),
@@ -45,7 +100,7 @@ def static_read(ps,lang):
  "fr": ("Considérez les cartes comme une invitation à réfléchir, non comme une certitude.","Notez un petit pas réalisable aujourd’hui.","Qu’est-ce qui mérite maintenant votre attention bienveillante ?"),
  "de": ("Nutze die Karten als Anstoß zur Reflexion, nicht als Gewissheit.","Notiere einen kleinen, heute machbaren Schritt.","Was verdient jetzt deine freundliche Aufmerksamkeit?")}[lang]
  for p in ps:
-  c=BY_SLUG[p["card"]["slug"]]; key=f"{'reversed' if p['reversed'] else 'upright'}_{lang}";chunks.append(c.get(key) or c[f"{'reversed' if p['reversed'] else 'upright'}_en"])
+  c=p["card"]; key=f"{'reversed' if p['reversed'] else 'upright'}_{lang}";chunks.append(c.get(key) or c.get(f"{'reversed' if p['reversed'] else 'upright'}_en",fallback[0]))
  h=READING_HEADINGS[lang]
  return f"## {h[0]}\n"+"\n\n".join(chunks)+f"\n\n## {h[1]}\n{fallback[0]}\n\n## {h[2]}\n{fallback[1]}\n\n## {h[3]}\n{fallback[2]}"
 
@@ -200,31 +255,55 @@ async def guest_status(device_id:str,db:Annotated[AsyncSession,Depends(get_db)])
  used=min(row.tries if row else 0,settings.GUEST_FREE_TRIES)
  return {"remaining":max(0,settings.GUEST_FREE_TRIES-used),"limit":settings.GUEST_FREE_TRIES,"used":used}
 @router.get("/cards")
-async def cards():return [pub(c) for c in CARDS]
+async def cards(db:Annotated[AsyncSession,Depends(get_db)]):
+ discovered=(await db.execute(select(DiscoveredCard).where(DiscoveredCard.status=="active"))).scalars().all()
+ hidden=(await db.execute(select(HiddenCard).where(HiddenCard.active.is_(True),HiddenCard.first_discovered_at.is_not(None)))).scalars().all()
+ base=[_public_card(dict(c,image_url=f"/assets/cards/{c['slug']}.webp",is_discovered=False),False) for c in CARDS]
+ extra=[_public_card(dict(x.data,slug=x.slug,rarity=x.rarity,image_url=x.image_path,is_discovered=True,discovered_at=x.discovered_at.isoformat()),False) for x in discovered]
+ unlocked=[_public_card(dict(x.data,slug=x.slug,rarity="hidden",image_url=x.image_path,is_hidden=True),False) for x in hidden]
+ return base+extra+unlocked
 @router.get("/cards/{slug}")
-async def card(slug:str):
- if slug not in BY_SLUG:raise HTTPException(404,"card not found")
- return pub(BY_SLUG[slug],True)
+async def card(slug:str,db:Annotated[AsyncSession,Depends(get_db)]):
+ if slug in BY_SLUG:return _public_card(dict(BY_SLUG[slug],image_url=f"/assets/cards/{slug}.webp"),True)
+ x=(await db.execute(select(DiscoveredCard).where(DiscoveredCard.slug==slug,DiscoveredCard.status=="active"))).scalar_one_or_none()
+ if x:return _public_card(dict(x.data,slug=x.slug,rarity=x.rarity,image_url=x.image_path,is_discovered=True,discovered_at=x.discovered_at.isoformat()),True)
+ h=await db.get(HiddenCard,slug)
+ if h and h.active and h.first_discovered_at:return _public_card(dict(h.data,slug=h.slug,rarity="hidden",image_url=h.image_path,is_hidden=True),True)
+ raise HTTPException(404,"card not found")
 @router.post("/daily")
 async def daily(x:DailyIn,request:Request,db:Annotated[AsyncSession,Depends(get_db)]):
  x.lang=normalize_lang(x.lang);user,source=await auth_context(request,db); seed=str(user.id) if user else x.device_id
  q=select(DailyDraw).where(DailyDraw.local_date==x.local_date,DailyDraw.user_id==user.id) if user else select(DailyDraw).where(DailyDraw.local_date==x.local_date,DailyDraw.device_id==x.device_id,DailyDraw.user_id.is_(None))
  row=(await db.execute(q)).scalar_one_or_none()
  if not row:
-  p=picks(seed,str(x.local_date))[0];row=DailyDraw(user_id=user.id if user else None,device_id=None if user else x.device_id,local_date=x.local_date,card_slug=p["card"]["slug"],source=source);db.add(row);await db.flush()
- return {"card":pub(BY_SLUG[row.card_slug],True),"local_date":str(x.local_date)}
+  results,_=await perform_draw(db,user,x.device_id,"daily",x.local_date,"",1);p=results[0]
+  row=DailyDraw(user_id=user.id if user else None,device_id=None if user else x.device_id,local_date=x.local_date,card_slug=p["card"]["slug"],source=source);db.add(row);await db.flush()
+  if user:await award_daily_first(db,user,x.local_date)
+  return {**p,"card":p["card"],"local_date":str(x.local_date)}
+ pool=await combined_pool(db,user);c=next((c for c in pool if c["slug"]==row.card_slug),BY_SLUG.get(row.card_slug))
+ return {"card":_public_card(c,True),"local_date":str(x.local_date)}
 @router.post("/reading/stream")
-async def reading(x:ReadingIn,request:Request,db:Annotated[AsyncSession,Depends(get_db)]):
+async def reading(x:ReadingIn,request:Request,bg:BackgroundTasks,db:Annotated[AsyncSession,Depends(get_db)]):
  x.lang=normalize_lang(x.lang);await reading_rate_limit(request)
  user,source=await auth_context(request,db)
  if x.type not in ("daily","spread"):raise HTTPException(400,"type must be daily or spread")
  receipt=await charge(db,user,x.device_id,settings.CREDITS_PER_SPREAD,"spread") if x.type=="spread" else (await charge(db,None,x.device_id,0,"daily") if not user else None)
  if receipt:await db.commit()
- seed=str(user.id) if user else x.device_id; ps=picks(seed,str(x.local_date)+(x.question or ""),3 if x.type=="spread" else 1)
- cards_payload=[dict(p["card"],reversed=p["reversed"]) for p in ps]
+ if x.type=="daily":
+  q=select(DailyDraw).where(DailyDraw.local_date==x.local_date,DailyDraw.user_id==user.id) if user else select(DailyDraw).where(DailyDraw.local_date==x.local_date,DailyDraw.device_id==x.device_id,DailyDraw.user_id.is_(None))
+  existing=(await db.execute(q)).scalar_one_or_none()
+  if existing:
+   pool=await combined_pool(db,user);c=next((c for c in pool if c["slug"]==existing.card_slug),BY_SLUG.get(existing.card_slug));ps=[{"card":_public_card(c,True),"reversed":False,"rarity":c.get("rarity","common"),"foil":False,"resonance_multiplier":1,"resonance_themes":(),"ledger":None,"stardust_reward":0}];sequence=0
+  else:ps,sequence=await perform_draw(db,user,x.device_id,x.type,x.local_date,x.question or "",1)
+ else:ps,sequence=await perform_draw(db,user,x.device_id,x.type,x.local_date,x.question or "",3)
+ cards_payload=[dict(p["card"],reversed=p["reversed"],rarity=p["rarity"],foil=p["foil"],resonance_multiplier=p["resonance_multiplier"],resonance_themes=p["resonance_themes"],ledger=p["ledger"],stardust_reward=p["stardust_reward"]) for p in ps]
+ discovery_queued=bool(ps and ps[0].get("discovery_queued"))
+ if discovery_queued:
+  weights={"common":60,"rare":25,"epic":11,"legendary":4};rarity=weighted_roll(HMACRandom(SECRET,DrawContext(str(user.id),x.type,x.local_date.isoformat(),sequence,is_pro=is_pro(user))).random("discovery-rarity"),weights)
+  bg.add_task(run_discovery_job,user.id,rarity,x.type,hashlib.sha256((x.question or "").encode()).hexdigest() if x.question else None)
  lang=x.lang;zh=lang=="zh";card_context=[]
  for i,p in enumerate(ps,1):
-  c=BY_SLUG[p["card"]["slug"]];base="reversed" if p["reversed"] else "upright";meaning=c.get(f"{base}_{lang}") or c[f"{base}_en"]
+  c=p["card"];base="reversed" if p["reversed"] else "upright";meaning=c.get(f"{base}_{lang}") or c.get(f"{base}_en","")
   name=c.get(f"name_{lang}") or c["name_en"];direction="reversed" if p["reversed"] else "upright"
   card_context.append(f"{i}. {name} ({direction}): {meaning}")
  history=json.dumps(x.history[-6:],ensure_ascii=False)[:3000];headings=READING_HEADINGS[lang]
@@ -235,7 +314,7 @@ async def reading(x:ReadingIn,request:Request,db:Annotated[AsyncSession,Depends(
  default_question="今天有什么值得留意？" if zh else "What deserves attention today?"
  prompt=f"Question: {x.question or default_question}\nSpread persona: {'past influence / present / next step' if x.type=='spread' else 'daily mirror'}\nCards and meanings:\n"+"\n".join(card_context)+f"\nPrior conversation summaries: {history or 'none'}"
  async def gen():
-  yield "data: "+json.dumps({"cards":cards_payload},ensure_ascii=False)+"\n\n"
+  yield "data: "+json.dumps({"cards":cards_payload,"fate":ps[0].get("fate"),"discovery_queued":discovery_queued},ensure_ascii=False)+"\n\n"
   content=""
   try:
    if CRISIS.search(x.question or ""):
@@ -272,6 +351,9 @@ async def run_job(jid,summary,lang):
    row.archetype_slug=concept["archetype_slug"];row.image_path=image_path
    row.reading=reading["reading"];row.reflection=reading["reflection_question"]
    row.status="done";row.error=None;row.finished_at=datetime.now(timezone.utc)
+   key=str(row.user_id) if row.user_id else hashlib.sha256(row.device_id.encode()).hexdigest();sequence=await next_sequence(db,key,row.local_date,"day-card")
+   ledger=await append_entry(db,user_id=row.user_id,device_id=None if row.user_id else row.device_id,entry_date=row.local_date,kind="day-card",card_slug=f"day-card:{row.id}",reversed=False,sequence=sequence,payload={"card_slug":f"day-card:{row.id}","question_hash":row.summary_hash,"image_path":image_path})
+   row.ledger_serial=ledger.id;row.ledger_hash=ledger.entry_hash
   except Exception as e:
    log.exception("day-card job %s failed",jid)
    row.status="failed";row.error=str(e)[:400];row.finished_at=datetime.now(timezone.utc)
@@ -295,7 +377,51 @@ async def day_card(x:DayIn,request:Request,bg:BackgroundTasks,db:Annotated[Async
 async def day_job(jid:uuid.UUID,db:Annotated[AsyncSession,Depends(get_db)]):
  r=await db.get(DayCardRow,jid)
  if not r:raise HTTPException(404,"job not found")
- return {"status":r.status,"card_name_en":r.card_name_en,"card_name_zh":r.card_name_zh,"name_local":r.name_local,"lang":r.lang,"epithet_en":r.epithet_en,"epithet_zh":r.epithet_zh,"archetype_slug":r.archetype_slug,"image_url":r.image_path,"reading":r.reading,"reflection_question":r.reflection,"error":r.error}
+ return {"status":r.status,"card_name_en":r.card_name_en,"card_name_zh":r.card_name_zh,"name_local":r.name_local,"lang":r.lang,"epithet_en":r.epithet_en,"epithet_zh":r.epithet_zh,"archetype_slug":r.archetype_slug,"image_url":r.image_path,"reading":r.reading,"reflection_question":r.reflection,"ledger":{"serial":r.ledger_serial,"hash":r.ledger_hash} if r.ledger_serial else None,"error":r.error}
+
+class BoostIn(BaseModel):boost:str
+@router.post("/me/stardust/boost")
+async def stardust_boost(body:BoostIn,request:Request,db:Annotated[AsyncSession,Depends(get_db)]):
+ user,_=await auth_context(request,db)
+ if not user:raise HTTPException(401,"authentication required")
+ try:balance=await buy_boost(db,user.id,body.boost)
+ except ValueError as e:raise HTTPException(400,str(e))
+ return {"balance":balance,"armed":body.boost}
+
+@router.get("/announcements")
+async def announcements(db:Annotated[AsyncSession,Depends(get_db)]):
+ cutoff=datetime.now(timezone.utc).timestamp()-86400
+ rows=(await db.execute(select(LedgerEntry).where(LedgerEntry.kind.in_(("discovery","hidden_first"))).order_by(LedgerEntry.id.desc()).limit(5))).scalars().all()
+ return [{"serial":x.id,"kind":x.kind,"card_slug":x.card_slug,"created_at":x.created_at} for x in rows if x.created_at.timestamp()>=cutoff]
+
+@router.get("/me/collection/cards")
+async def card_collection(request:Request,db:Annotated[AsyncSession,Depends(get_db)]):
+ user,_=await auth_context(request,db)
+ if not user:raise HTTPException(401,"authentication required")
+ rows=(await db.execute(select(UserCard).where(UserCard.user_id==user.id))).scalars().all();pity=await locked_pity(db,user.id)
+ total=(await db.execute(select(func.count(Card.slug)))).scalar_one()+ (await db.execute(select(func.count(DiscoveredCard.id)).where(DiscoveredCard.status=="active"))).scalar_one()
+ return {"cards":[{"slug":x.card_slug,"count":x.count,"foil_count":x.foil_count,"first_obtained_at":x.first_obtained_at} for x in rows],"owned":len(rows),"total":total,"completion":round(100*len(rows)/total,2) if total else 0,"stardust":pity.stardust_balance,"fate_remaining":max(0,(12 if is_pro(user) else 20)-pity.since_rare)}
+
+@router.get("/admin/discoveries")
+async def admin_discoveries(admin:Annotated[User,Depends(get_current_user)],db:Annotated[AsyncSession,Depends(get_db)]):
+ if admin.role!="admin":raise HTTPException(403,"admin required")
+ rows=(await db.execute(select(DiscoveredCard).order_by(DiscoveredCard.discovered_at.desc()))).scalars().all()
+ return [{"id":str(x.id),"slug":x.slug,"name":x.data.get("name_en"),"rarity":x.rarity,"status":x.status,"discoverer_id":str(x.discoverer_id) if x.discoverer_id else None,"discovered_at":x.discovered_at} for x in rows]
+
+@router.put("/admin/discoveries/{cid}/status")
+async def admin_discovery_status(cid:uuid.UUID,body:dict,admin:Annotated[User,Depends(get_current_user)],db:Annotated[AsyncSession,Depends(get_db)]):
+ if admin.role!="admin":raise HTTPException(403,"admin required")
+ row=await db.get(DiscoveredCard,cid)
+ if not row or body.get("status") not in ("active","disabled"):raise HTTPException(400,"invalid discovery or status")
+ row.status=body["status"];return {"ok":True}
+
+@router.delete("/admin/discoveries/{cid}")
+async def admin_discovery_delete(cid:uuid.UUID,admin:Annotated[User,Depends(get_current_user)],db:Annotated[AsyncSession,Depends(get_db)]):
+ if admin.role!="admin":raise HTTPException(403,"admin required")
+ row=await db.get(DiscoveredCard,cid)
+ if not row or row.status!="disabled":raise HTTPException(409,"disable discovery before deletion")
+ await append_entry(db,user_id=admin.id,device_id=None,entry_date=shanghai_today(),kind="tombstone",card_slug=row.slug,reversed=False,payload={"deleted_discovery_id":str(row.id),"discovery_serial":row.serial})
+ await db.delete(row);return {"ok":True}
 
 @router.get("/me/collection")
 async def collection(request:Request,db:Annotated[AsyncSession,Depends(get_db)],limit:int=50,source:str|None=None):
