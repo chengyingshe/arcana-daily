@@ -38,6 +38,21 @@ router=APIRouter(prefix="/api",tags=["tarot"])
 RANK={"common":0,"uncommon":1,"rare":2,"epic":3,"legendary":4,"hidden":5}
 CRISIS=re.compile(r"(自杀|自殺|自残|自傷|不想活|结束生命|死にたい|자살|자해|죽고 싶|kill myself|suicid|self[- ]?harm|matarme|suicidarme|autolesi|me tuer|Selbstmord|Suizid|mich töten|Selbstverletz)",re.I)
 
+def crisis_text(text:str|None,lang:str)->str|None:
+ try:
+  return CRISIS_TEXT[normalize_lang(lang)] if CRISIS.search(text or "") else None
+ except Exception:
+  # Safety screening is never switchable. An implementation failure must not
+  # block ordinary requests, but it must remain visible to operators.
+  log.exception("crisis screening failed; continuing normal request flow")
+  return None
+
+def crisis_stream(content:str):
+ async def gen():
+  yield "data: "+json.dumps({"content":content,"crisis":True},ensure_ascii=False)+"\n\n"
+  yield "data: [DONE]\n\n"
+ return StreamingResponse(gen(),media_type="text/event-stream",headers={"Cache-Control":"no-cache","X-Accel-Buffering":"no"})
+
 def pub(c,detail=False):
  localized=tuple(f"{field}_{lang}" for lang in SUPPORTED_LANGS for field in ("name","keywords"))
  d={k:c.get(k) for k in ("slug","arcana","suit",*localized)};d["image_url"]=f"/assets/cards/{c['slug']}.webp"
@@ -308,9 +323,15 @@ async def daily(x:DailyIn,request:Request,db:Annotated[AsyncSession,Depends(get_
  return {"card":_public_card(c,True),"local_date":str(x.local_date)}
 @router.post("/reading/stream")
 async def reading(x:ReadingIn,request:Request,bg:BackgroundTasks,db:Annotated[AsyncSession,Depends(get_db)]):
- x.lang=normalize_lang(x.lang);await reading_rate_limit(request)
- user,source=await auth_context(request,db)
+ x.lang=normalize_lang(x.lang)
  if x.type not in ("daily","spread"):raise HTTPException(400,"type must be daily or spread")
+ # Screen every user-authored field before rate, authentication, allowance, or
+ # guest-counter gates. Crisis support must remain reachable when exhausted.
+ screened="\n".join([x.question or "",json.dumps(x.history,ensure_ascii=False)])
+ crisis=crisis_text(screened,x.lang)
+ if crisis:return crisis_stream(crisis)
+ await reading_rate_limit(request)
+ user,source=await auth_context(request,db)
  if user and x.type=="spread":await generation_daily_limit(db,user,"spread")
  receipt=await charge(db,user,x.device_id,settings.CREDITS_PER_SPREAD,"spread") if x.type=="spread" else (await charge(db,None,x.device_id,0,"daily") if not user else None)
  if receipt:await db.commit()
@@ -346,18 +367,14 @@ async def reading(x:ReadingIn,request:Request,bg:BackgroundTasks,db:Annotated[As
   yield "data: "+json.dumps({"cards":cards_payload,"fate":ps[0].get("fate"),"discovery_queued":discovery_queued},ensure_ascii=False)+"\n\n"
   content=""
   try:
-   if CRISIS.search(x.question or ""):
-    content=CRISIS_TEXT[lang]
-    yield "data: "+json.dumps({"content":content},ensure_ascii=False)+"\n\n"
-   else:
-    try:
-     async for chunk in _stream_chat([{"role":"system","content":system},{"role":"user","content":prompt}]):
-      content+=chunk;yield "data: "+json.dumps({"content":chunk},ensure_ascii=False)+"\n\n"
-    except Exception:
-     log.exception("LLM reading stream failed; using static fallback")
-     content=static_read(ps,x.lang)
-     for chunk in re.findall(r".{1,80}(?:\s+|$)|\n+",content,flags=re.S):
-      yield "data: "+json.dumps({"content":chunk},ensure_ascii=False)+"\n\n"
+   try:
+    async for chunk in _stream_chat([{"role":"system","content":system},{"role":"user","content":prompt}]):
+     content+=chunk;yield "data: "+json.dumps({"content":chunk},ensure_ascii=False)+"\n\n"
+   except Exception:
+    log.exception("LLM reading stream failed; using static fallback")
+    content=static_read(ps,x.lang)
+    for chunk in re.findall(r".{1,80}(?:\s+|$)|\n+",content,flags=re.S):
+     yield "data: "+json.dumps({"content":chunk},ensure_ascii=False)+"\n\n"
    async with async_session_factory() as s:
     s.add(ReadingRow(user_id=user.id if user else None,device_id=None if user else x.device_id,type=x.type,cards=cards_payload,question=(x.question or "")[:500],content=content,source=source));await s.commit()
    yield "data: [DONE]\n\n"
@@ -396,6 +413,8 @@ async def run_job(jid,summary,lang):
 async def day_card(x:DayIn,request:Request,bg:BackgroundTasks,db:Annotated[AsyncSession,Depends(get_db)]):
  x.lang=normalize_lang(x.lang);summary=x.summary.strip()
  if not summary or len(x.summary)>2000:raise HTTPException(400,"summary is required and must be at most 2000 characters")
+ crisis=crisis_text(summary,x.lang)
+ if crisis:return {"crisis":True,"content":crisis}
  user,source=await auth_context(request,db);summary_hash=hashlib.sha256(summary.encode()).hexdigest()
  if user:await generation_daily_limit(db,user,"day_card")
  receipt=await charge(db,user,x.device_id,settings.CREDITS_PER_DAY_CARD,"day_card")

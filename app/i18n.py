@@ -32,11 +32,11 @@ DAY_HEADINGS = {
     "de": ("Botschaft der Karte", "Der heutige Spiegel", "Eine sanfte Erinnerung"),
 }
 CRISIS_TEXT = {
-    "zh": "你不必独自承受这些感受。请立即联系信任的人或专业支持；如有紧迫危险，请联系当地急救服务。你也可以联系希望24热线 400-161-9995。",
-    "en": "You do not have to face this alone. Please contact someone you trust or a qualified professional now. In the US or Canada, call or text 988; if you are in immediate danger, call local emergency services.",
-    "ja": "ひとりで抱え込まなくて大丈夫です。信頼できる人や専門家に今すぐ相談してください。いのちの電話 0570-783-556（10:00–22:00）、よりそいホットライン 0120-279-338。差し迫った危険がある場合は緊急通報を利用してください。",
-    "ko": "혼자 감당하지 않아도 됩니다. 지금 믿을 수 있는 사람이나 전문가에게 연락해 주세요. 자살예방 상담전화 109를 이용할 수 있으며, 즉각적인 위험이 있다면 지역 응급 서비스에 연락하세요.",
-    "es": "No tienes que afrontar esto a solas. Habla ahora con alguien de confianza o con un profesional. En España puedes llamar al 024; ante un peligro inmediato, llama al 112 o al número de emergencias local.",
-    "fr": "Vous n’avez pas à traverser cela seul·e. Contactez dès maintenant une personne de confiance ou un professionnel. En France, appelez le 3114 ; en cas de danger immédiat, contactez les urgences locales.",
-    "de": "Du musst das nicht allein tragen. Bitte wende dich jetzt an eine vertraute Person oder professionelle Hilfe. Telefonseelsorge: 0800 111 0 111 oder 0800 111 0 222. Bei unmittelbarer Gefahr rufe den örtlichen Notdienst.",
+    "zh": "你不必独自承受这些感受。请现在联系信任的人或专业支持，并尽量不要独处。全国统一心理援助热线：12356。如有立即危险或已经伤害自己，请拨打 120 或 110，或立即前往最近的医院急诊。",
+    "en": "You do not have to face this alone. Please contact someone you trust or a qualified professional now and try not to stay alone. In the US, call or text 988. In the UK and Ireland, call Samaritans at 116 123. Elsewhere, find local support at findahelpline.com. If you are in immediate danger, call local emergency services or go to the nearest emergency department.",
+    "ja": "ひとりで抱え込まなくて大丈夫です。今すぐ信頼できる人や専門家に連絡し、できるだけ一人にならないでください。いのちの電話 0570-783-556 を利用できます。差し迫った危険がある場合は、緊急通報を利用するか、最寄りの救急外来へ行ってください。",
+    "ko": "혼자 감당하지 않아도 됩니다. 지금 믿을 수 있는 사람이나 전문가에게 연락하고 가능하면 혼자 있지 마세요. 자살예방 상담전화 109를 이용할 수 있습니다. 즉각적인 위험이 있다면 지역 응급 서비스에 연락하거나 가까운 응급실로 가세요.",
+    "es": "No tienes que afrontar esto a solas. Habla ahora con alguien de confianza o con un profesional e intenta no quedarte a solas. En España puedes llamar al 024. Ante un peligro inmediato, llama al 112 o al número de emergencias local, o acude a urgencias.",
+    "fr": "Vous n’avez pas à traverser cela seul·e. Contactez dès maintenant une personne de confiance ou un professionnel et, si possible, ne restez pas seul·e. En France, appelez le 3114. En cas de danger immédiat, contactez les urgences locales ou rendez-vous aux urgences.",
+    "de": "Du musst das nicht allein tragen. Wende dich jetzt an eine vertraute Person oder professionelle Hilfe und bleibe möglichst nicht allein. Die Telefonseelsorge erreichst du unter 0800-1110111. Bei unmittelbarer Gefahr rufe den örtlichen Notdienst oder gehe in die nächste Notaufnahme.",
 }

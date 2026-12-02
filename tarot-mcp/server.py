@@ -128,6 +128,8 @@ async def _collect_reading(client: httpx.AsyncClient, payload: dict,
                 cards = obj["cards"]
             if "content" in obj:
                 parts.append(obj["content"])
+            if obj.get("crisis"):
+                return [], obj.get("content", ""), 200
     return cards, "".join(parts), 200
 
 
@@ -162,7 +164,10 @@ async def tarot_day_card(day_summary: str, ctx: Context, local_date: str = "",
                 return ["今日之牌今天已生成 5 次，明天再来。" if lang == "zh"
                         else "Daily day-card limit reached (5/day). Try again tomorrow."]
             r.raise_for_status()
-            job_id = r.json()["job_id"]
+            payload = r.json()
+            if payload.get("crisis"):
+                return [payload["content"]]
+            job_id = payload["job_id"]
             result = None
             for _ in range(60):
                 await asyncio.sleep(5)
@@ -204,6 +209,8 @@ async def tarot_daily_card(ctx: Context, question: str = "", lang: str = "zh",
             cards, reading, _ = await _collect_reading(client, {
                 "type": "daily", "device_id": dev, "local_date": day,
                 "question": question, "lang": lang}, _headers(_api_key(ctx)))
+            if reading and not cards:
+                return [reading]
             if not cards:
                 return ["No card returned by the tarot service."]
             c = cards[0]
@@ -243,6 +250,8 @@ async def tarot_draw_spread(question: str, ctx: Context, lang: str = "zh",
                 return [NO_CREDITS_MSG.get(lang, NO_CREDITS_MSG["en"])]
             if status == 401:
                 return [NO_KEY_MSG.get(lang, NO_KEY_MSG["en"])]
+            if reading and not cards:
+                return [reading]
             if not cards:
                 return ["No cards returned by the tarot service."]
             names = "、".join(

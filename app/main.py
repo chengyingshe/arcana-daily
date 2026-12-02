@@ -69,7 +69,7 @@ async def lifespan(app):
  task=asyncio.create_task(merkle_scheduler())
  try:yield
  finally:task.cancel()
-app=FastAPI(title=settings.APP_NAME,version="2.9.1",lifespan=lifespan)
+app=FastAPI(title=settings.APP_NAME,version="2.9.2",lifespan=lifespan)
 app.add_middleware(CORSMiddleware,allow_origins=settings.CORS_ORIGINS,allow_credentials=True,allow_methods=["*"],allow_headers=["*"])
 app.include_router(auth.router,prefix="/api/v1");app.include_router(oauth.router,prefix="/api/v1");app.include_router(admin.router,prefix="/api/v1");app.include_router(analytics.router,prefix="/api/v1");app.include_router(redeem.router,prefix="/api/v1");app.include_router(billing.router,prefix="/api/v1");app.include_router(credits.router);app.include_router(ledger.router);app.include_router(tarot_router)
 @app.exception_handler(HTTPException)
