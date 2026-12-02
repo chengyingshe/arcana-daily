@@ -36,13 +36,23 @@ async def locked_pity(db: AsyncSession, user_id) -> UserPity:
     return row
 
 
-async def add_stardust(db: AsyncSession, user_id, amount: int, reason: str) -> int:
+async def add_stardust(db: AsyncSession, user_id, amount: int, reason: str, *, kind: str | None = None,
+                       idempotency_key: str | None = None) -> int:
+    # Lock the user's balance before checking the key so concurrent requests cannot
+    # both observe a missing reward and then race on the unique index.
     pity = await locked_pity(db, user_id)
+    if idempotency_key:
+        existing = (await db.execute(select(StardustLedger).where(
+            StardustLedger.user_id == user_id,
+            StardustLedger.idempotency_key == idempotency_key))).scalar_one_or_none()
+        if existing:
+            return existing.balance_after
     new_balance = pity.stardust_balance + amount
     if new_balance < 0:
         raise ValueError("insufficient_stardust")
     pity.stardust_balance = new_balance
-    db.add(StardustLedger(user_id=user_id, delta=amount, reason=reason, balance_after=new_balance))
+    db.add(StardustLedger(user_id=user_id, delta=amount, reason=reason, kind=kind,
+                          idempotency_key=idempotency_key, balance_after=new_balance))
     return new_balance
 
 
@@ -82,7 +92,7 @@ async def award_daily_first(db: AsyncSession, user, day: date) -> int:
     if exists:
         return 0
     amount = 20 if is_pro(user) else 10
-    await add_stardust(db, user.id, amount, reason)
+    await add_stardust(db, user.id, amount, reason, kind="daily_first", idempotency_key=reason)
     return amount
 
 

@@ -49,6 +49,7 @@ def user_to_out(user: User) -> UserOut:
         role=user.role,
         has_password=bool(user.password_hash),
         must_change_password=user.must_change_password,
+        leaderboard_public=user.leaderboard_public,
         created_at=user.created_at,
     )
 
@@ -177,7 +178,8 @@ async def update_profile(
 ):
     try:
         updated = await update_user_profile(
-            db, user_id=user.id, name=body.name, avatar_url=body.avatar_url
+            db, user_id=user.id, name=body.name, avatar_url=body.avatar_url,
+            leaderboard_public=body.leaderboard_public
         )
     except ValueError as e:
         raise HTTPException(

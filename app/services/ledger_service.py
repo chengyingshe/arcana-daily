@@ -23,9 +23,16 @@ def entry_digest(prev_hash: str, payload: dict, created_at: datetime) -> str:
 
 async def append_entry(db: AsyncSession, *, user_id, device_id: str | None, entry_date: date,
                        kind: str, card_slug: str, reversed: bool, payload: dict,
-                       sequence: int | None = None, genesis: bool = False) -> LedgerEntry:
-    # One transaction-scoped PostgreSQL advisory lock serializes the global chain tail.
+                       sequence: int | None = None, genesis: bool = False,
+                       daily_idempotent: bool = False) -> LedgerEntry:
+    # One transaction-scoped PostgreSQL advisory lock serializes the global chain tail and daily lookup.
     await db.execute(text("SELECT pg_advisory_xact_lock(:key)"), {"key": LOCK_ID})
+    if daily_idempotent:
+        identity = [LedgerEntry.entry_date == entry_date, LedgerEntry.kind == kind]
+        identity.append(LedgerEntry.user_id == user_id if user_id else LedgerEntry.device_hash == hashlib.sha256((device_id or "").encode()).hexdigest())
+        existing = (await db.execute(select(LedgerEntry).where(*identity).order_by(LedgerEntry.id).limit(1))).scalar_one_or_none()
+        if existing:
+            return existing
     prev = ZERO_HASH if genesis else (await db.execute(
         select(LedgerEntry.entry_hash).order_by(LedgerEntry.id.desc()).limit(1)
     )).scalar_one_or_none() or ZERO_HASH

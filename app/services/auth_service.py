@@ -198,7 +198,8 @@ async def authenticate_user(
 
 
 async def update_user_profile(
-    db: AsyncSession, *, user_id: uuid.UUID, name: str, avatar_url: str | None
+    db: AsyncSession, *, user_id: uuid.UUID, name: str, avatar_url: str | None,
+    leaderboard_public: bool = True
 ) -> User:
     result = await db.execute(select(User).where(User.id == user_id))
     user = result.scalar_one_or_none()
@@ -206,6 +207,7 @@ async def update_user_profile(
         raise ValueError("User not found")
     user.name = name
     user.avatar_url = avatar_url
+    user.leaderboard_public = leaderboard_public
     await db.flush()
     return user
 

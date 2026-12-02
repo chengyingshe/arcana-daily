@@ -48,6 +48,10 @@ async def lifespan(app):
   await conn.execute(text("ALTER TABLE day_cards ADD COLUMN IF NOT EXISTS name_local VARCHAR(120)"))
   await conn.execute(text("ALTER TABLE day_cards ADD COLUMN IF NOT EXISTS lang VARCHAR(8) DEFAULT 'en'"))
   await conn.execute(text("ALTER TABLE users ADD COLUMN IF NOT EXISTS plan VARCHAR(20) NOT NULL DEFAULT 'free'"))
+  await conn.execute(text("ALTER TABLE users ADD COLUMN IF NOT EXISTS leaderboard_public BOOLEAN NOT NULL DEFAULT TRUE"))
+  await conn.execute(text("ALTER TABLE stardust_ledger ADD COLUMN IF NOT EXISTS kind VARCHAR(32)"))
+  await conn.execute(text("ALTER TABLE stardust_ledger ADD COLUMN IF NOT EXISTS idempotency_key VARCHAR(120)"))
+  await conn.execute(text("CREATE UNIQUE INDEX IF NOT EXISTS uq_stardust_user_idempotency ON stardust_ledger(user_id,idempotency_key) WHERE idempotency_key IS NOT NULL"))
   await conn.execute(text("ALTER TABLE day_cards ADD COLUMN IF NOT EXISTS ledger_serial INTEGER"))
   await conn.execute(text("ALTER TABLE day_cards ADD COLUMN IF NOT EXISTS ledger_hash VARCHAR(64)"))
   # PostgreSQL permissions make the audit ledger append-only even if an application path is added later.
@@ -65,7 +69,7 @@ async def lifespan(app):
  task=asyncio.create_task(merkle_scheduler())
  try:yield
  finally:task.cancel()
-app=FastAPI(title=settings.APP_NAME,version="2.9.0",lifespan=lifespan)
+app=FastAPI(title=settings.APP_NAME,version="2.9.1",lifespan=lifespan)
 app.add_middleware(CORSMiddleware,allow_origins=settings.CORS_ORIGINS,allow_credentials=True,allow_methods=["*"],allow_headers=["*"])
 app.include_router(auth.router,prefix="/api/v1");app.include_router(oauth.router,prefix="/api/v1");app.include_router(admin.router,prefix="/api/v1");app.include_router(analytics.router,prefix="/api/v1");app.include_router(redeem.router,prefix="/api/v1");app.include_router(billing.router,prefix="/api/v1");app.include_router(credits.router);app.include_router(ledger.router);app.include_router(tarot_router)
 @app.exception_handler(HTTPException)

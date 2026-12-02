@@ -33,6 +33,7 @@ class RefreshTokenRequest(BaseModel):
 class UpdateProfileRequest(BaseModel):
     name: str = Field(..., min_length=1, max_length=100)
     avatar_url: str | None = None
+    leaderboard_public: bool = True
 
 
 class ChangePasswordRequest(BaseModel):
@@ -57,6 +58,7 @@ class UserOut(BaseModel):
     role: str = "user"
     has_password: bool = False
     must_change_password: bool = False
+    leaderboard_public: bool = True
     created_at: datetime | None = None
 
     model_config = {"from_attributes": True}
