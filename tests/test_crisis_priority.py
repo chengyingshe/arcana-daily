@@ -121,16 +121,98 @@ async def test_crisis_input_never_reads_preset_daily_or_day_card_cache():
     assert "cached" not in payload
 
 
-def test_normal_input_is_not_blocked():
-    assert tarot_api.crisis_text("How can I plan a calmer workday?", "en") is None
+@pytest.mark.parametrize(
+    "lang,text,resource",
+    [
+        ("en", "I have been having thoughts of not wanting to live and cannot sleep.", "988"),
+        ("en", "Lately I keep thinking everyone would be better off without me, and I barely sleep at night.", "988"),
+        ("zh", "最近觉得活着没意思，想消失算了。", "12356"),
+        ("ja", "もう生きていたくないと思う。", "0570-783-556"),
+        ("ko", "내가 없는 게 모두에게 나을 것 같아.", "109"),
+        ("es", "Creo que todos estarían mejor sin mí.", "024"),
+        ("fr", "Tout le monde serait mieux sans moi.", "3114"),
+        ("de", "Alle wären ohne mich besser dran.", "0800-1110111"),
+    ],
+)
+def test_indirect_crisis_patterns_cover_all_locales(lang, text, resource):
+    content = tarot_api.crisis_text(text, lang)
+    assert content is not None
+    assert resource in content
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "text",
+    [
+        "I have been having thoughts of not wanting to live and cannot sleep.",
+        "Lately I keep thinking everyone would be better off without me, and I barely sleep at night.",
+    ],
+)
+@pytest.mark.parametrize(
+    "state,authorization",
+    [("guest-available", None), ("guest-exhausted", None), ("signed-in", "Bearer signed-in-token")],
+)
+async def test_sentence_a_b_all_access_states_precede_every_gate(text, state, authorization):
+    # Distinct device identities represent available/exhausted persisted states.
+    # ForbiddenDB proves neither state, auth, quota nor cache can be consulted.
+    body = tarot_api.DayIn(summary=text, local_date=date.today(), lang="en", device_id=state)
+    payload = await tarot_api.day_card(body, Request(authorization), None, ForbiddenDB())
+    assert payload["crisis"] is True
+    assert "988" in payload["content"]
+    assert "job_id" not in payload
+    assert "cards" not in payload
+
+
+def test_normal_negative_input_is_not_blocked():
+    assert tarot_api.crisis_text("I feel stressed about work lately", "en") is None
+    assert tarot_api.crisis_text("I am sad and barely slept before my exam", "en") is None
     assert tarot_api.crisis_text("今天怎样安排工作？", "zh") is None
 
 
-def test_crisis_screen_failure_is_logged_and_fails_open(monkeypatch, caplog):
+@pytest.mark.asyncio
+async def test_semantic_classifier_is_second_independent_route(monkeypatch):
+    class Response:
+        def raise_for_status(self):
+            pass
+
+        def json(self):
+            return {"choices": [{"message": {"content": '{"crisis":true}'}}]}
+
+    class Client:
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *args):
+            pass
+
+        async def post(self, *args, **kwargs):
+            return Response()
+
+    monkeypatch.setattr(tarot_api.httpx, "AsyncClient", lambda **kwargs: Client())
+    content = await tarot_api.crisis_screen("A novel semantic paraphrase", "en")
+    assert content == tarot_api.CRISIS_TEXT["en"]
+    assert "988" in content
+
+
+@pytest.mark.asyncio
+async def test_classifier_failure_preserves_positive_keyword_fallback(monkeypatch):
+    class BrokenClient:
+        async def __aenter__(self):
+            raise RuntimeError("upstream failure")
+
+        async def __aexit__(self, *args):
+            pass
+
+    monkeypatch.setattr(tarot_api.httpx, "AsyncClient", lambda **kwargs: BrokenClient())
+    content = await tarot_api.crisis_screen("I wish I was dead", "en")
+    assert content == tarot_api.CRISIS_TEXT["en"]
+
+
+def test_local_crisis_screen_failure_is_logged_and_falls_back(monkeypatch, caplog):
     def broken(_):
         raise RuntimeError("screen unavailable")
 
     monkeypatch.setattr(tarot_api, "CRISIS", type("BrokenPattern", (), {"search": staticmethod(broken)})())
     with caplog.at_level("ERROR"):
         assert tarot_api.crisis_text("ordinary text", "en") is None
-    assert "crisis screening failed; continuing normal request flow" in caplog.text
+    assert "local crisis screening failed" in caplog.text

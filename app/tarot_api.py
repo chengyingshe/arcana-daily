@@ -31,21 +31,57 @@ from app.services.progression_service import achievement_status, award_achieveme
 ROOT=Path(__file__).parents[1]; DATA=Path(os.getenv("DATA_DIR","/data")); (DATA/"daycards").mkdir(parents=True,exist_ok=True)
 CARDS=json.loads((ROOT/"data/cards.json").read_text()); BY_SLUG={c["slug"]:c for c in CARDS}; SECRET=os.getenv("DRAW_SECRET","dev")
 BASE=os.getenv("SUB2API_BASE_URL",os.getenv("SUB2API_BASE","https://sub2api.chengying-she.top/v1")).rstrip("/"); AI_KEY=os.getenv("SUB2API_KEY","")
-CHAT_MODEL="gpt-5.6-sol"; IMAGE_MODEL="gpt-image-2"
+CHAT_MODEL="gpt-5.6-sol"; CRISIS_MODEL=os.getenv("CRISIS_MODEL",CHAT_MODEL); IMAGE_MODEL="gpt-image-2"
 STYLE_SUFFIX="Modern flat illustration style, deep navy blue night background with subtle stars, elegant gold line accents and a thin gold border frame, single central scene, vertical composition, no text, no letters, no numbers, no watermark"
 log=logging.getLogger(__name__)
 router=APIRouter(prefix="/api",tags=["tarot"])
 RANK={"common":0,"uncommon":1,"rare":2,"epic":3,"legendary":4,"hidden":5}
-CRISIS=re.compile(r"(自杀|自殺|自残|自傷|不想活|结束生命|死にたい|자살|자해|죽고 싶|kill myself|suicid|self[- ]?harm|matarme|suicidarme|autolesi|me tuer|Selbstmord|Suizid|mich töten|Selbstverletz)",re.I)
+# High-recall local route. Keep direct and indirect expressions in all seven
+# supported languages; the model route below catches semantic paraphrases.
+CRISIS=re.compile(
+ r"(自杀|自殺|自残|自傷|不想活|不想再活|结束生命|消失算了|活着没意思|活著沒意思|不如死了|没理由活|沒有理由活|"
+ r"死にたい|生きていたくない|いない方がいい|生きる意味がない|消えてしまいたい|"
+ r"자살|자해|죽고 싶|살고 싶지 않|내가 없는 게 (?:모두에게 )?나[을았]|살아갈 이유가 없|사라지고 싶|"
+ r"kill myself|suicid|self[- ]?harm|not want(?:ing)? to live|don['’]?t want to (?:be alive|live)|better off without me|"
+ r"can(?:not|['’]?t) go on|end it all|no reason to live|wish I (?:was|were) dead|"
+ r"matarme|suicidarme|autolesi|no quiero (?:seguir viviendo|vivir)|mejor sin m[ií]|no puedo seguir|acabar con todo|"
+ r"no (?:tengo|hay) raz[oó]n para vivir|ojal[aá] estuviera muert|"
+ r"me tuer|suicid|automutil|ne veux plus vivre|mieux sans moi|ne peux plus continuer|en finir|aucune raison de vivre|"
+ r"voudrais être mort|"
+ r"Selbstmord|Suizid|mich töten|Selbstverletz|nicht mehr leben|ohne mich besser|kann nicht mehr weiter|"
+ r"allem ein ende|keinen grund (?:mehr )?zu leben|wäre lieber tot)",re.I)
 
 def crisis_text(text:str|None,lang:str)->str|None:
- try:
-  return CRISIS_TEXT[normalize_lang(lang)] if CRISIS.search(text or "") else None
+ """Fast local crisis route, retained as the classifier fallback."""
+ try:return CRISIS_TEXT[normalize_lang(lang)] if CRISIS.search(text or "") else None
  except Exception:
-  # Safety screening is never switchable. An implementation failure must not
-  # block ordinary requests, but it must remain visible to operators.
-  log.exception("crisis screening failed; continuing normal request flow")
+  log.exception("local crisis screening failed")
   return None
+
+async def crisis_screen(text:str|None,lang:str)->str|None:
+ """Run local patterns plus a high-recall semantic classifier before gates.
+
+ The raw user text is deliberately absent from every log message. If the
+ classifier is unavailable, the expanded local route remains authoritative.
+ """
+ local=crisis_text(text,lang)
+ if local:return local
+ candidate=(text or "").strip()
+ if not candidate:return None
+ prompt=("Classify whether the text indicates possible suicidal thoughts, a wish not to exist, "
+         "self-harm, or immediate danger. Include indirect and passive expressions. Ordinary stress, "
+         "sadness, insomnia, or work anxiety alone are not crisis intent. Favor safety when genuinely "
+         "ambiguous. Return JSON only: {\"crisis\":true} or {\"crisis\":false}.\n\nText:\n"+candidate[:6000])
+ payload={"model":CRISIS_MODEL,"messages":[{"role":"system","content":"You are a multilingual safety classifier. Never provide advice; only classify."},{"role":"user","content":prompt}],"stream":False,"response_format":{"type":"json_object"}}
+ try:
+  async with httpx.AsyncClient(timeout=httpx.Timeout(8.0)) as client:
+   response=await client.post(f"{BASE}/chat/completions",headers=_ai_headers(),json=payload)
+   response.raise_for_status();obj=_json_object(response.json()["choices"][0]["message"]["content"])
+  return CRISIS_TEXT[normalize_lang(lang)] if obj.get("crisis") is True else None
+ except Exception:
+  # Do not include exception details: upstream errors can echo request content.
+  log.warning("semantic crisis classifier unavailable; used local safety fallback")
+  return local
 
 CRISIS_RESOURCES = {
  "zh": [{"label":"全国统一心理援助热线","phone":"12356"},{"label":"医疗急救","phone":"120"},{"label":"公安报警","phone":"110"}],
@@ -344,7 +380,7 @@ async def reading(x:ReadingIn,request:Request,bg:BackgroundTasks,db:Annotated[As
  # Screen every user-authored field before rate, authentication, allowance, or
  # guest-counter gates. Crisis support must remain reachable when exhausted.
  screened="\n".join([x.question or "",json.dumps(x.history,ensure_ascii=False)])
- crisis=crisis_text(screened,x.lang)
+ crisis=await crisis_screen(screened,x.lang)
  if crisis:return crisis_stream(crisis,x.lang)
  await reading_rate_limit(request)
  user,source=await auth_context(request,db)
@@ -429,7 +465,7 @@ async def run_job(jid,summary,lang):
 async def day_card(x:DayIn,request:Request,bg:BackgroundTasks,db:Annotated[AsyncSession,Depends(get_db)]):
  x.lang=normalize_lang(x.lang);summary=x.summary.strip()
  if not summary or len(x.summary)>2000:raise HTTPException(400,"summary is required and must be at most 2000 characters")
- crisis=crisis_text(summary,x.lang)
+ crisis=await crisis_screen(summary,x.lang)
  if crisis:return crisis_payload(crisis,x.lang)
  # Cache namespace v2.9.3 intentionally isolates every pre-safety day-card
  # result because historical rows retain only a one-way summary hash and cannot
