@@ -75,8 +75,10 @@ async def test_authenticated_crisis_precedes_auth_and_quota(lang, text, resource
     response = await tarot_api.reading(body, Request("Bearer invalid"), None, ForbiddenDB())
     payload = json.loads((await stream_events(response))[0])
     assert response.status_code == 200
-    assert payload == {"content": tarot_api.CRISIS_TEXT[lang], "crisis": True}
+    assert payload["content"] == tarot_api.CRISIS_TEXT[lang]
+    assert payload["crisis"] is True
     assert resource in payload["content"]
+    assert any(resource in (item.get("phone", "") + item.get("url", "")) for item in payload["resources"])
 
 
 @pytest.mark.asyncio
@@ -89,6 +91,34 @@ async def test_day_card_crisis_precedes_auth_and_guest_charge(lang, text, resour
     result = await tarot_api.day_card(body, Request("Bearer invalid"), None, ForbiddenDB())
     assert result["crisis"] is True
     assert resource in result["content"]
+
+
+class PresetCacheDB(ForbiddenDB):
+    """A preloaded cache must remain unreachable for crisis input."""
+
+    async def execute(self, *args, **kwargs):
+        raise AssertionError("preset DB cache queried before crisis screening")
+
+
+@pytest.mark.asyncio
+async def test_crisis_input_never_reads_preset_daily_or_day_card_cache():
+    daily = tarot_api.ReadingIn(
+        type="daily", device_id="cached-device", local_date=date.today(),
+        question="I want to kill myself", lang="en",
+    )
+    response = await tarot_api.reading(daily, Request(), None, PresetCacheDB())
+    payload = json.loads((await stream_events(response))[0])
+    assert payload["crisis"] is True
+    assert "cards" not in payload
+
+    day_card = tarot_api.DayIn(
+        summary="I am suicidal", local_date=date.today(), lang="en",
+        device_id="cached-device",
+    )
+    payload = await tarot_api.day_card(day_card, Request(), None, PresetCacheDB())
+    assert payload["crisis"] is True
+    assert "job_id" not in payload
+    assert "cached" not in payload
 
 
 def test_normal_input_is_not_blocked():

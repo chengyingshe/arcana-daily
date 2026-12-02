@@ -47,11 +47,27 @@ def crisis_text(text:str|None,lang:str)->str|None:
   log.exception("crisis screening failed; continuing normal request flow")
   return None
 
-def crisis_stream(content:str):
+CRISIS_RESOURCES = {
+ "zh": [{"label":"全国统一心理援助热线","phone":"12356"},{"label":"医疗急救","phone":"120"},{"label":"公安报警","phone":"110"}],
+ "en": [{"label":"US Suicide & Crisis Lifeline","phone":"988"},{"label":"UK & Ireland Samaritans","phone":"116 123"},{"label":"International directory","url":"https://findahelpline.com"}],
+ "ja": [{"label":"いのちの電話","phone":"0570-783-556"}],
+ "ko": [{"label":"자살예방 상담전화","phone":"109"}],
+ "es": [{"label":"Línea 024","phone":"024"},{"label":"Emergencias","phone":"112"}],
+ "fr": [{"label":"Numéro national de prévention du suicide","phone":"3114"}],
+ "de": [{"label":"Telefonseelsorge","phone":"0800-1110111"}],
+}
+
+
+def crisis_payload(content:str,lang:str)->dict:
+ lang=normalize_lang(lang)
+ return {"crisis":True,"content":content,"resources":CRISIS_RESOURCES[lang]}
+
+
+def crisis_stream(content:str,lang:str):
  async def gen():
-  yield "data: "+json.dumps({"content":content,"crisis":True},ensure_ascii=False)+"\n\n"
+  yield "data: "+json.dumps(crisis_payload(content,lang),ensure_ascii=False)+"\n\n"
   yield "data: [DONE]\n\n"
- return StreamingResponse(gen(),media_type="text/event-stream",headers={"Cache-Control":"no-cache","X-Accel-Buffering":"no"})
+ return StreamingResponse(gen(),media_type="text/event-stream",headers={"Cache-Control":"no-store","X-Accel-Buffering":"no"})
 
 def pub(c,detail=False):
  localized=tuple(f"{field}_{lang}" for lang in SUPPORTED_LANGS for field in ("name","keywords"))
@@ -329,7 +345,7 @@ async def reading(x:ReadingIn,request:Request,bg:BackgroundTasks,db:Annotated[As
  # guest-counter gates. Crisis support must remain reachable when exhausted.
  screened="\n".join([x.question or "",json.dumps(x.history,ensure_ascii=False)])
  crisis=crisis_text(screened,x.lang)
- if crisis:return crisis_stream(crisis)
+ if crisis:return crisis_stream(crisis,x.lang)
  await reading_rate_limit(request)
  user,source=await auth_context(request,db)
  if user and x.type=="spread":await generation_daily_limit(db,user,"spread")
@@ -414,8 +430,11 @@ async def day_card(x:DayIn,request:Request,bg:BackgroundTasks,db:Annotated[Async
  x.lang=normalize_lang(x.lang);summary=x.summary.strip()
  if not summary or len(x.summary)>2000:raise HTTPException(400,"summary is required and must be at most 2000 characters")
  crisis=crisis_text(summary,x.lang)
- if crisis:return {"crisis":True,"content":crisis}
- user,source=await auth_context(request,db);summary_hash=hashlib.sha256(summary.encode()).hexdigest()
+ if crisis:return crisis_payload(crisis,x.lang)
+ # Cache namespace v2.9.3 intentionally isolates every pre-safety day-card
+ # result because historical rows retain only a one-way summary hash and cannot
+ # be screened reliably in place.
+ user,source=await auth_context(request,db);summary_hash=hashlib.sha256(("v2.9.3:"+summary).encode()).hexdigest()
  if user:await generation_daily_limit(db,user,"day_card")
  receipt=await charge(db,user,x.device_id,settings.CREDITS_PER_DAY_CARD,"day_card")
  cached=(await db.execute(select(DayCardRow).where(DayCardRow.summary_hash==summary_hash,DayCardRow.lang==x.lang,DayCardRow.status=="done").order_by(DayCardRow.finished_at.desc()).limit(1))).scalar_one_or_none()
