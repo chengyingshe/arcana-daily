@@ -79,6 +79,21 @@ SWITCH_STARTED=$(date +%s)
 if ! "${COMPOSE[@]}" up -d --no-build tarot tarot-mcp; then
   rollback
 fi
+
+# Ensure every service actually started; compose can return with dependents
+# stuck in Created when backend health is slow.
+for i in $(seq 1 30); do
+  created=$("${COMPOSE[@]}" ps -a --format '{{.Service}} {{.State}}' | awk '$2=="created"{print $1}')
+  if [ -n "$created" ]; then
+    echo "services still Created: $created — starting them"
+    "${COMPOSE[@]}" up -d $created
+  fi
+  running=$("${COMPOSE[@]}" ps --format '{{.Service}}' | wc -l)
+  total=$("${COMPOSE[@]}" ps -a --format '{{.Service}}' | wc -l)
+  if [ "$running" -eq "$total" ]; then break; fi
+  sleep 10
+done
+"${COMPOSE[@]}" ps
 if ! wait_for_health; then
   rollback
 fi
