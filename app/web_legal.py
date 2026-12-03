@@ -1,6 +1,6 @@
 """Server-rendered policies based on the application's implemented data flows."""
 import html
-from app.web_seo import CONTACT_EMAIL, LABELS
+from app.web_seo import CONTACT_EMAIL, LABELS, REFUND_LABELS
 
 PRIVACY = {
 'en': [
@@ -28,7 +28,7 @@ TERMS = {
 ('Purpose and eligibility', 'By using Arcana Daily you agree to these terms and must be at least 18. Tarot cards and AI content are for entertainment and self-reflection only. They do not predict events, guarantee outcomes or replace medical, psychological, legal or investment advice. Seek qualified professional help where appropriate.'),
 ('Accounts and fair use', 'Keep your login tokens and API keys confidential and provide accurate account information. You are responsible for activity you authorize. Respect the displayed guest and plan limits and do not evade limits, automate abusive traffic, misuse others’ data or submit unlawful content. We may restrict access to prevent abuse or protect service security.'),
 ('Virtual items', 'Stardust, collection entries and other virtual items are in-service features, have no cash value and cannot be transferred or redeemed for money. Published draw odds explain random outcomes, not real-world results. Availability and applicable limits are shown in the service.'),
-('Pro subscriptions and payments', 'Pro is displayed at US$9.99 per month; the Dodo Payments checkout shows the applicable price, currency and taxes before confirmation. A live subscription renews automatically unless canceled. Manage or cancel renewal through the billing/customer portal accessible from your profile, or contact us if you cannot access it. Cancellation normally stops the next renewal while access continues until the recorded paid period ends; the subscription status and checkout terms govern. Refund requests are handled through the payment provider, subject to its actual policy and applicable law; no unconditional refund is promised. Test-mode checkout is for testing, not a live purchase. Credits are not required for draws while the credits system is disabled.'),
+('Pro subscriptions and payments', 'Pro is displayed at US$9.99 per month; the Dodo Payments checkout shows the applicable price, currency and taxes before confirmation. A live subscription renews automatically unless canceled. Manage or cancel renewal through the billing/customer portal accessible from your profile, or contact us if you cannot access it. Cancellation normally stops the next renewal while access continues until the recorded paid period ends; the subscription status and checkout terms govern. See our Refund Policy for cancellation and refund details. Test-mode checkout is for testing, not a live purchase. Credits are not required for draws while the credits system is disabled.'),
 ('Content and intellectual property', 'You retain any rights you have in your submitted content and permit processing necessary to provide the service. We grant personal, non-exclusive use of the card displays and generated readings made available to you, subject to third-party rights. AI output may not be unique or eligible for copyright protection. No exclusive ownership or commercial clearance is guaranteed; do not misrepresent generated material as professional advice.'),
 ('Changes, suspension and termination', 'Features, availability and these terms may change. Material paid-service changes will be communicated where required by applicable law. We may suspend or terminate access for abuse, security reasons or discontinuation. You may stop using the service, cancel a subscription and request account closure via the contact below; these are separate actions.'),
 ('Limitations and governing law', 'The service is provided as available; uninterrupted access, accuracy and fitness for a particular purpose are not guaranteed. To the extent permitted by law, the operator is not liable for indirect losses or decisions made in reliance on entertainment content. Nothing excludes liability or consumer rights that cannot lawfully be excluded. The law applicable at the service provider’s place of residence applies, subject to mandatory consumer protections in your jurisdiction. No corporate entity or registered address is asserted by these terms. Contact the operator below for questions or disputes.'),
@@ -37,19 +37,25 @@ TERMS = {
 ('定位与使用资格', '使用 Arcana Daily 即表示同意本条款，且你须年满 18 周岁。塔罗牌与 AI 内容仅用于娱乐和自我反思，不预测事件、不保证效果，不替代医疗、心理、法律或投资建议；需要时请寻求合格专业人士帮助。'),
 ('账号与公平使用', '请妥善保管登录令牌及 API key，提供准确账号资料，并对授权的使用行为负责。遵守页面显示的游客和方案限额，不得绕过限制、制造滥用流量、滥用他人数据或提交违法内容。为防滥用与保障安全，我们可以限制访问。'),
 ('虚拟物品', '星尘、图鉴及其他虚拟物品仅是站内功能，无现金价值，不可转让，不可兑换金钱。公开抽取概率说明随机结果，不代表现实世界效果。可用功能与适用额度以服务展示为准。'),
-('Pro 订阅与支付', 'Pro 展示价格为每月 9.99 美元，确认前以 Dodo Payments 结账页列明的价格、币种与税费为准。正式订阅在取消前自动续费。可通过个人页的账单或客户门户管理和取消续费；无法访问时请联系我们。取消通常停止下次续费，权益持续至记录的已付周期结束，具体以订阅状态及结账条款为准。退款通过支付服务商处理，按其实际政策与适用法律执行，不承诺无条件退款。测试模式结账仅用于测试，并非正式购买。积分系统关闭期间，抽牌不需要消费积分。'),
+('Pro 订阅与支付', 'Pro 展示价格为每月 US$9.99，确认前以 Dodo Payments 结账页列明的价格、币种与税费为准。正式订阅在取消前自动续费。可通过个人页的账单或客户门户管理和取消续费；无法访问时请联系我们。取消通常停止下次续费，权益持续至记录的已付周期结束，具体以订阅状态及结账条款为准。取消与退款详情请参阅退款与取消政策。测试模式结账仅用于测试，并非正式购买。积分系统关闭期间，抽牌不需要消费积分。'),
 ('内容与知识产权', '你保留对提交内容依法享有的权利，并允许为提供服务所必需的处理。在不侵犯第三方权利的前提下，我们授予你对站内提供的牌面和生成解读进行个人、非独占使用的许可。AI 输出可能不唯一或不受著作权保护，不保证独占权或商业使用授权；不得将生成内容冒充专业建议。'),
 ('服务变更与终止', '功能、可用性及条款可能调整，涉及付费服务的重要变更会按适用法律要求通知。我们可因滥用、安全或停止运营而暂停或终止访问。你可以停止使用、取消订阅，并通过下方联系方式申请注销；这些是不同操作。'),
 ('责任限制与适用法律', '服务按可用状态提供，不保证持续可用、完全准确或适合特定目的。在法律允许范围内，运营者不对间接损失或依赖娱乐内容所作决定负责。本条款不排除法律不得排除的责任或消费者权利。适用服务提供者所在地法律，但不影响你所在司法辖区的强制消费者保护。本条款不宣称任何公司主体或注册地址。如有问题或争议，请联系下方运营者邮箱。'),
 ]}
 
+REFUND = {'zh': [('周期末取消', '可通过个人页的账单门户取消续费；无法访问时请联系我们。取消后不会再续费，Pro 权益保留至当前已付周期结束。'), ('账单错误退款', '如出现重复收费或其他账单错误，我们将在核实后对错误收费全额退款。本政策不限制适用法律赋予你的消费者权利。'), ('申请退款', '请发送邮件至 maximeshe@163.com，提供账号邮箱、付款或订单编号及问题说明；请勿发送完整银行卡号或密码。我们将在 3 个工作日内回复。'), ('退款到账时间', '批准的退款将通过支付服务商退回原付款方式。到账通常需要 5–10 个工作日，具体取决于支付服务商和发卡银行，可能更久；超过该时间仍未到账，请联系我们协助查询。')], 'en': [('Cancellation at period end', 'Cancel renewal through the billing portal on your profile, or contact us if you cannot access it. Cancellation stops future renewals; Pro access remains until the end of the current paid period.'), ('Billing error refunds', 'We provide a full refund of erroneous charges, including duplicate charges, after verification. This policy does not limit your consumer rights under applicable law.'), ('Request a refund', 'Email maximeshe@163.com with your account email, payment or order reference, and a description of the issue. Do not send full card details or passwords. We will reply within 3 business days.'), ('Refund timing', 'Approved refunds are returned to the original payment method through the payment provider. They typically take 5–10 business days to appear, depending on the payment provider and issuing bank, and may take longer. Contact us for help if the refund has not arrived after that time.')]}
+
 def legal_body(kind, lang):
-    title = LABELS[lang][5 if kind == 'privacy' else 6]
+    title = REFUND_LABELS.get(lang, REFUND_LABELS['en']) if kind == 'refund' else LABELS[lang][5 if kind == 'privacy' else 6]
     content_lang = 'zh' if lang == 'zh' else 'en'
-    sections = (PRIVACY if kind == 'privacy' else TERMS)[content_lang]
+    sections = (REFUND if kind == 'refund' else PRIVACY if kind == 'privacy' else TERMS)[content_lang]
     body = f'<article class="legal"><h1>{html.escape(title)}</h1><div lang="{content_lang}">'
     if lang not in ('zh','en'):
         body += '<p>Full policy text is currently available in English and Chinese. The English text follows.</p>'
     for heading, text in sections:
-        body += f'<section><h2>{html.escape(heading)}</h2><p>{html.escape(text)}</p></section>'
+        text = html.escape(text)
+        if kind == 'terms':
+            phrase = '退款与取消政策' if content_lang == 'zh' else 'Refund Policy'
+            text = text.replace(phrase, f'<a href="/refund?lang={lang}">{phrase}</a>')
+        body += f'<section><h2>{html.escape(heading)}</h2><p>{text}</p></section>'
     return body + f'<p><a href="mailto:{html.escape(CONTACT_EMAIL, quote=True)}">{html.escape(CONTACT_EMAIL)}</a></p></div></article>'

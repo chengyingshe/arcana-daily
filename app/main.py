@@ -156,6 +156,7 @@ def ownership_script(slug,lang):
  # Authentication remains in the browser; neither tokens nor account data enter cached HTML.
  return '<script>(async()=>{try{const token=localStorage.access_token;if(!token)return;const r=await fetch("/api/me/collection/cards",{headers:{Authorization:"Bearer "+token}});if(!r.ok)return;const data=await r.json();const card=data.cards.find(c=>c.slug==='+json.dumps(slug)+');document.getElementById("ownership").textContent=(card&&card.owned)?'+json.dumps(labels[0])+':'+json.dumps(labels[1])+'}catch(e){}})()</script>'
 
+@app.get("/refund",response_class=HTMLResponse)
 @app.get("/privacy",response_class=HTMLResponse)
 @app.get("/terms",response_class=HTMLResponse)
 async def legal(request:Request,lang:str|None=None):

@@ -2,12 +2,12 @@
 import html
 import json
 from app.i18n import SUPPORTED_LANGS
-from app.config import settings
 
 SITE_URL = 'https://tarot.maxime-she.site'
 BRAND_IMAGE = SITE_URL + '/assets/brand/og.png'
 # Existing configured operator contact, not an invented legal entity.
-CONTACT_EMAIL = settings.ADMIN_EMAIL
+CONTACT_EMAIL = 'maximeshe@163.com'
+REFUND_LABELS = {'zh': '退款与取消政策', 'en': 'Refund Policy'}
 LABELS = {
  'zh': ['首页','牌义','概率公示','排行榜','连接 Agent','隐私政策','服务条款','图鉴','登录','去抽牌','登录查看拥有状态','语言'],
  'en': ['Home','Card meanings','Draw odds','Leaderboard','Connect your agent','Privacy policy','Terms of service','Collection','Sign in','Draw a card','Sign in to view ownership','Language'],
@@ -59,6 +59,8 @@ def metadata(title, description, path, lang, image=None, structured=None):
 
 def page_metadata(path, lang):
     label = LABELS[lang][PATHS.index(path)] if path in PATHS else LABELS[lang][0]
+    if path == '/refund':
+        label = REFUND_LABELS.get(lang, REFUND_LABELS['en'])
     title = f'{label} | Arcana Daily'
     description = f'{label} — {DESCRIPTIONS[lang]}'
     structured = None
@@ -74,7 +76,7 @@ def chrome(body, path, lang):
     names = {'zh':'中文','en':'English','ja':'日本語','ko':'한국어','es':'Español','fr':'Français','de':'Deutsch'}
     options = ''.join(f'<option value="{code}"'+(' selected' if code == lang else '')+f'>{names[code]}</option>' for code in SUPPORTED_LANGS)
     selector = f'<form action="{html.escape(path, quote=True)}" method="get"><label>{labels[11]} <select name="lang" aria-label="{labels[11]}" onchange="localStorage.setItem(\'lang\',this.value);this.form.submit()">{options}</select></label><noscript><button type="submit">OK</button></noscript></form>'
-    return f'<header><a class="logo" href="/?lang={lang}">Arcana Daily</a><nav>{"".join(link(i) for i in [0,1,7,3,4,8])}</nav>{selector}</header><main>{body}</main><footer>{"".join(link(i) for i in [5,6,2])}<a href="mailto:{html.escape(CONTACT_EMAIL, quote=True)}">{html.escape(CONTACT_EMAIL)}</a></footer>'
+    return f'<header><a class="logo" href="/?lang={lang}">Arcana Daily</a><nav>{"".join(link(i) for i in [0,1,7,3,4,8])}</nav>{selector}</header><main>{body}</main><footer>{"".join(link(i) for i in [5,6,2])}<a href="/refund?lang={lang}">{REFUND_LABELS.get(lang, REFUND_LABELS["en"])}</a><a href="mailto:{html.escape(CONTACT_EMAIL, quote=True)}">{html.escape(CONTACT_EMAIL)}</a></footer>'
 
 def rarity_badge(rarity, lang):
     kinds = ['common','uncommon','rare','epic','legendary','hidden']
