@@ -3,19 +3,30 @@
 # Builds while the old containers serve, then switches and health-checks.
 set -euo pipefail
 
+# The forced SSH command runs as root; use the shared lock owner's account.
+# This also avoids fs.protected_regular rejecting root's O_CREAT in /tmp.
+if [ "$(id -u)" = 0 ]; then
+  exec sudo -u ubuntu "$0" "$@"
+fi
+
 # Serialize all machine deployments from checkout through health verification.
 # Re-exec under the shared lock so timeout failure is explicit and non-zero.
 if [ "${MAXIME_DEPLOY_LOCKED:-}" != 1 ]; then
-  if flock -w 1800 /tmp/maxime-deploy.lock env MAXIME_DEPLOY_LOCKED=1 "$0" "$@"; then
-    exit 0
-  else
-    status=$?
-    echo "ERROR: deployment failed or could not acquire /tmp/maxime-deploy.lock within 1800 seconds" >&2
-    exit "$status"
-  fi
+  exec 9>/tmp/maxime-deploy.lock
+  # 等锁心跳：静默等待会让部署 SSH 连接被中间链路断开（2026-12-04 homepage v1.3.0 实发），每 20 秒输出一行保活
+  waited=0
+  until flock -n 9; do
+    echo "[tarot-deploy] waiting for deploy lock... ${waited}s"
+    sleep 20
+    waited=$((waited + 20))
+    if [ "$waited" -ge 1800 ]; then echo "ERROR: could not acquire /tmp/maxime-deploy.lock within 1800 seconds" >&2; exit 1; fi
+  done
+  echo "[tarot-deploy] deploy lock acquired (waited ${waited}s)"
+  MAXIME_DEPLOY_LOCKED=1
+  export MAXIME_DEPLOY_LOCKED
 fi
 
-REPO=/home/ubuntu/tarot
+REPO=/home/ubuntu/tarot-release2102
 COMPOSE=(docker compose -f "$REPO/docker-compose.yml" --env-file "$REPO/.env")
 cd "$REPO"
 git() { sudo -u ubuntu git -C "$REPO" "$@"; }
