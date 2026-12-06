@@ -1,0 +1,44 @@
+import pytest
+
+from app.i18n import HTML_LANGS, SUPPORTED_LANGS
+from app.main import NOT_FOUND_COPY, SEO_COPY
+from test_web_seo import frontend, get
+
+
+@pytest.mark.parametrize('language', SUPPORTED_LANGS)
+def test_unknown_path_returns_localized_404(language):
+    response = get('/not-a-page-xyz', headers={'Accept-Language': language})
+    assert response.status_code == 404
+    assert f'<html lang="{HTML_LANGS[language]}">' in response.text
+    assert f'<h1>404 — {NOT_FOUND_COPY[language][0]}</h1>' in response.text
+    assert f'href="/?lang={language}">{SEO_COPY[language]["back"]}</a>' in response.text
+    assert '<meta name="robots" content="noindex">' in response.text
+    assert response.headers['cache-control'] == 'private, no-cache'
+    assert response.headers['vary'] == 'Accept-Language'
+
+
+def test_collection_redirect_and_known_app_routes(frontend):
+    response = get('/collection?lang=ko&utm_source=check')
+    assert response.status_code == 301
+    assert response.headers['location'] == '/mine?lang=ko&utm_source=check'
+    for path in ['/mine', '/login', '/billing/return', '/admin/login', '/admin',
+                 '/profile', '/verify/42', '/auth/github/callback', '/auth/google/callback']:
+        assert get(path).status_code == 200, path
+    for path in ['/verify/42/nope', '/auth/google/callback-nope', '/cards/no-such-card']:
+        assert get(path).status_code == 404, path
+    api = get('/api/no-such-endpoint')
+    assert api.status_code == 404
+    assert api.headers['content-type'].startswith('application/json')
+
+
+@pytest.mark.parametrize('language', SUPPORTED_LANGS)
+def test_pricing_and_odds_in_initial_html(frontend, language):
+    pricing = get('/pricing?lang=' + language)
+    assert pricing.status_code == 200
+    for token in ('US$9.99', '20%', '12/40', '×2', 'mailto:maximeshe@163.com',
+                  '/refund?lang=', '/terms?lang=', 'pricing-faq'):
+        assert token in pricing.text.replace(" %", "%").replace("× ", "×")
+    odds = get('/odds?lang=' + language)
+    assert odds.status_code == 200
+    for token in ('62%', '24%', '9%', '3.5%', '1%', '0.4%', 'SHA-256', '<table>', '>300<'):
+        assert token in odds.text

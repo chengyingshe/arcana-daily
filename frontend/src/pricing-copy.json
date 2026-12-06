@@ -1,0 +1,72 @@
+{
+  "en": {
+    "title": "Pricing",
+    "free": "Free",
+    "pro": "Pro",
+    "price": "US$9.99/month",
+    "monthly": "Billed monthly",
+    "free_limits": "One daily card free · Personal day card: 1/day · Three-card reflection: 3/day · Guests: 3 total uses",
+    "pro_benefits": "Unlimited personal day cards and three-card reflections · Foil chance 20% · Rare/Epic guarantees 12/40 · Stardust ×2",
+    "cancel": "Cancel renewal anytime; Pro stays active until the current billing period ends."
+  },
+  "zh": {
+    "title": "价格方案",
+    "free": "免费版",
+    "pro": "Pro",
+    "price": "US$9.99/月",
+    "monthly": "按月计费",
+    "free_limits": "每日一牌免费 · 今日之牌 1 次/天 · 三牌反思 3 次/天 · 游客合计 3 次",
+    "pro_benefits": "不限次抽取 · 闪卡概率 20% · 稀有/史诗保底 12/40 · 星尘 ×2",
+    "cancel": "可随时取消续费，Pro 权益保留至当前计费周期结束。"
+  },
+  "ja": {
+    "title": "料金",
+    "free": "無料",
+    "pro": "Pro",
+    "price": "US$9.99/月",
+    "monthly": "月額請求",
+    "free_limits": "毎日のカード無料・今日のカード1日1回・3枚引き1日3回・ゲスト合計3回",
+    "pro_benefits": "無制限・フォイル20%・レア/エピック保証12/40・スターダスト×2",
+    "cancel": "自動更新はいつでも解約でき、現在の請求期間が終了するまでProをご利用いただけます。"
+  },
+  "ko": {
+    "title": "요금제",
+    "free": "무료",
+    "pro": "Pro",
+    "price": "월 US$9.99",
+    "monthly": "월별 결제",
+    "free_limits": "매일 카드 무료 · 오늘의 카드 하루 1회 · 세 장 하루 3회 · 게스트 총 3회",
+    "pro_benefits": "무제한 이용 · 포일 20% · 희귀/영웅 보장 12/40 · 스타더스트 ×2",
+    "cancel": "언제든지 갱신을 취소할 수 있으며 현재 결제 기간이 끝날 때까지 Pro를 이용할 수 있습니다."
+  },
+  "es": {
+    "title": "Precios",
+    "free": "Gratis",
+    "pro": "Pro",
+    "price": "US$9.99/mes",
+    "monthly": "Facturación mensual",
+    "free_limits": "Una carta diaria gratis · Carta del día: 1/día · Tirada triple: 3/día · Invitados: 3 usos totales",
+    "pro_benefits": "Tiradas ilimitadas · Foil 20% · Garantías rara/épica 12/40 · Polvo estelar ×2",
+    "cancel": "Cancela la renovación en cualquier momento y conserva Pro hasta el final del periodo de facturación actual."
+  },
+  "fr": {
+    "title": "Tarifs",
+    "free": "Gratuit",
+    "pro": "Pro",
+    "price": "US$9.99/mois",
+    "monthly": "Facturation mensuelle",
+    "free_limits": "Une carte quotidienne gratuite · Carte du jour : 1/jour · Tirage à trois cartes : 3/jour · Visiteurs : 3 utilisations au total",
+    "pro_benefits": "Tirages illimités · Foil 20 % · Garanties rare/épique 12/40 · Poussière d’étoile ×2",
+    "cancel": "Annulez le renouvellement à tout moment et conservez Pro jusqu’à la fin de la période de facturation en cours."
+  },
+  "de": {
+    "title": "Preise",
+    "free": "Kostenlos",
+    "pro": "Pro",
+    "price": "US$9.99/Monat",
+    "monthly": "Monatliche Abrechnung",
+    "free_limits": "Tägliche Karte kostenlos · Persönliche Tageskarte: 1/Tag · Drei-Karten-Reflexion: 3/Tag · Gäste: insgesamt 3 Nutzungen",
+    "pro_benefits": "Unbegrenzte Ziehungen · Foil 20% · Selten/Episch-Garantie 12/40 · Sternenstaub ×2",
+    "cancel": "Du kannst die Verlängerung jederzeit kündigen und Pro bis zum Ende des aktuellen Abrechnungszeitraums nutzen."
+  }
+}

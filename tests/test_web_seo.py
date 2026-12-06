@@ -25,7 +25,7 @@ def frontend(tmp_path, monkeypatch):
     monkeypatch.setattr(main, 'DIST', tmp_path)
 
 
-@pytest.mark.parametrize('path', ['/', '/cards', '/cards/the-fool', '/odds', '/leaderboard', '/connect', '/privacy', '/terms'])
+@pytest.mark.parametrize('path', ['/', '/cards', '/cards/the-fool', '/odds', '/leaderboard', '/connect', '/privacy', '/terms', '/pricing'])
 @pytest.mark.parametrize('lang', SUPPORTED_LANGS)
 def test_public_metadata(frontend, path, lang):
     response = get(path+'?lang='+lang, headers={'Accept-Language':'zh-TW'})
@@ -71,7 +71,7 @@ def test_structured_data_and_chrome(frontend):
 
 def test_sitemap_and_robots():
     root = ET.fromstring(get('/sitemap.xml').text)
-    assert len(root) == (78+7)*7 == 595
+    assert len(root) == (78+8)*7 == 602
     ns = {'s':'http://www.sitemaps.org/schemas/sitemap/0.9', 'x':'http://www.w3.org/1999/xhtml'}
     for url in root:
         assert len(url.findall('x:link',ns)) == 8

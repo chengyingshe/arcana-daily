@@ -6,14 +6,15 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, PlainTextResponse, Response
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, PlainTextResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy import select, text
 from app.config import settings
 from app.i18n import HTML_LANGS, SUPPORTED_LANGS, normalize_lang
 from app.web_language import web_language
-from app.web_seo import CHROME_STYLE, LABELS, metadata, page_metadata, chrome, rarity_badge
+from app.web_seo import CHROME_STYLE, LABELS, metadata, page_metadata, chrome, pricing_body, rarity_badge
 from app.web_legal import legal_body
+from app.web_odds import odds_body
 from app.database import Base, async_session_factory, engine
 from app.models import Card, HiddenCard
 from app.routers import admin, analytics, auth, billing, credits, oauth, redeem, ledger
@@ -140,7 +141,7 @@ async def seo_cards(request:Request,lang:str|None=None):
 @app.get("/cards/{slug}",response_class=HTMLResponse)
 async def seo(slug:str,request:Request,lang:str|None=None):
  c=BY_SLUG.get(slug)
- if not c:raise HTTPException(404,"card not found")
+ if not c:return not_found(web_language(lang,request.headers.get("accept-language", "")))
  lang=web_language(lang,request.headers.get("accept-language", ""));t=SEO_COPY[lang];name=c.get(f"name_{lang}") or c["name_en"]
  keywords=c.get(f"keywords_{lang}") or c["keywords_en"];upright=c.get(f"upright_{lang}") or c["upright_en"];reversed=c.get(f"reversed_{lang}") or c["reversed_en"];reflection=c.get(f"reflection_{lang}") or c.get("reflection_en","")
  image=f"{SITE_URL}/assets/cards/{slug}.webp";canonical=f"{SITE_URL}/cards/{slug}?lang={lang}"
@@ -164,9 +165,18 @@ async def legal(request:Request,lang:str|None=None):
  head='<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+page_metadata(path,lang)+f'<style>{SEO_STYLE}{CHROME_STYLE}</style>'
  return HTMLResponse(_page(head,legal_body(path.strip("/"),lang),lang,path),headers={"Vary":"Accept-Language"})
 
+@app.get('/pricing', response_class=HTMLResponse)
+@app.head('/pricing', include_in_schema=False)
+async def pricing(request: Request, lang: str | None = None):
+ language = web_language(lang, request.headers.get('accept-language', ''))
+ head = ('<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+         + page_metadata('/pricing', language) + f'<style>{SEO_STYLE}{CHROME_STYLE}</style>')
+ return HTMLResponse(_page(head, pricing_body(language), language, '/pricing'))
+
+
 @app.get("/sitemap.xml")
 async def sitemap():
- paths=["/","/cards","/odds","/leaderboard","/connect","/privacy","/terms"]+[f'/cards/{c["slug"]}' for c in CARDS]
+ paths=["/","/cards","/odds","/leaderboard","/connect","/privacy","/terms","/pricing"]+[f'/cards/{c["slug"]}' for c in CARDS]
  # Files are the source of truth; never claim a fabricated future update date.
  updated=datetime.fromtimestamp(max(p.stat().st_mtime for p in [Path(__file__),ROOT/"app/web_seo.py",ROOT/"app/web_legal.py",ROOT/"data/cards.json"]),ZoneInfo("UTC")).date().isoformat()
  urls=[]
@@ -180,19 +190,67 @@ async def sitemap():
 @app.get("/robots.txt",response_class=PlainTextResponse)
 async def robots():return f"User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api\nContent-Signal: search=yes, ai-input=yes, ai-train=no\nSitemap: {SITE_URL}/sitemap.xml\n"
 
-@app.get("/{path:path}")
-async def spa(path:str,request:Request,lang:str|None=None):
- p=(DIST/path).resolve()
- if p.is_relative_to(DIST.resolve()) and p.is_file() and p.suffix != ".html":return FileResponse(p)
- index=DIST/"index.html"
- if index.exists():
-  language=web_language(lang,request.headers.get("accept-language",""))
-  document=index.read_text()
-  document=re.sub(r'<html[^>]*>',f'<html lang="{HTML_LANGS[language]}">',document,count=1,flags=re.I)
-  document=re.sub(r'<title>.*?</title>|<meta\b(?=[^>]*(?:name=["\'](?:description|twitter:[^"\']+)["\']|property=["\']og:[^"\']+["\']))[^>]*>|<link\b(?=[^>]*rel=["\'](?:canonical|alternate)["\'])[^>]*>', '',document,flags=re.I|re.S)
-  public_path='/'+path
-  extra=page_metadata(public_path,language)
-  if public_path not in ["/","/odds","/leaderboard","/connect"]:extra+='<meta name="robots" content="noindex, nofollow">'
-  document=document.replace('</head>',extra+'</head>')
-  return HTMLResponse(document,headers={"Vary":"Accept-Language"})
- raise HTTPException(404,"frontend not built")
+NOT_FOUND_COPY = {
+ 'en': ('Page not found', 'This page may have moved or the address may be incorrect.'),
+ 'zh': ('页面未找到', '此页面可能已移动，或访问地址有误。'),
+ 'ja': ('ページが見つかりません', 'ページが移動したか、アドレスが間違っている可能性があります。'),
+ 'ko': ('페이지를 찾을 수 없습니다', '페이지가 이동했거나 주소가 잘못되었을 수 있습니다.'),
+ 'es': ('Página no encontrada', 'Es posible que la página se haya movido o que la dirección no sea correcta.'),
+ 'fr': ('Page introuvable', 'La page a peut-être été déplacée ou l’adresse est incorrecte.'),
+ 'de': ('Seite nicht gefunden', 'Die Seite wurde möglicherweise verschoben oder die Adresse ist falsch.'),
+}
+
+
+def not_found(lang):
+ title, message = NOT_FOUND_COPY[lang]
+ head = ('<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+         '<meta name="robots" content="noindex"><title>404 — ' + title + ' | Arcana Daily</title>'
+         f'<style>{SEO_STYLE}{CHROME_STYLE}</style>')
+ body = f'<h1>404 — {title}</h1><p>{message}</p><a class="cta" href="/?lang={lang}">{SEO_COPY[lang]["back"]}</a>'
+ # Do not reflect the unknown URL or emit canonical/alternate links for it.
+ return HTMLResponse(_page(head, body, lang), status_code=404)
+
+
+@app.api_route("/collection", methods=["GET", "HEAD"], include_in_schema=False)
+@app.api_route("/collection/", methods=["GET", "HEAD"], include_in_schema=False)
+async def collection_alias(request: Request):
+ # /mine is the existing personal collection and guest atlas, not the public card meanings catalog.
+ query = '?' + request.url.query if request.url.query else ''
+ return RedirectResponse('/mine' + query, status_code=301)
+
+
+SPA_PATHS = {"/", "/login", "/billing/return", "/profile", "/mine", "/leaderboard",
+             "/admin/login", "/admin", "/odds", "/connect",
+             "/auth/github/callback", "/auth/google/callback"}
+PUBLIC_SPA_PATHS = {"/", "/odds", "/leaderboard", "/connect"}
+
+
+@app.api_route("/{path:path}", methods=["GET", "HEAD"], include_in_schema=False)
+async def spa(path: str, request: Request, lang: str | None = None):
+ p = (DIST / path).resolve()
+ if p.is_relative_to(DIST.resolve()) and p.is_file() and p.suffix != '.html':
+  return FileResponse(p)
+ public_path = '/' + path
+ normalized = public_path.rstrip('/') or '/'
+ known = normalized in SPA_PATHS or re.fullmatch(r'/verify/[0-9]+', normalized)
+ if known and normalized != public_path:
+  query = '?' + request.url.query if request.url.query else ''
+  return RedirectResponse(normalized + query, status_code=308)
+ language = web_language(lang, request.headers.get('accept-language', ''))
+ if not known:
+  if path.partition('/')[0] in {'api', 'assets', 'downloads', 'skill'}:
+   raise HTTPException(404, 'Not found')
+  return not_found(language)
+ index = DIST / 'index.html'
+ if not index.exists():
+  return not_found(language)
+ document = index.read_text(encoding='utf-8')
+ document = re.sub(r'<html[^>]*>', f'<html lang="{HTML_LANGS[language]}">', document, count=1, flags=re.I)
+ document = re.sub(r'<title>.*?</title>|<meta\b(?=[^>]*(?:name=["\'](?:description|twitter:[^"\']+)["\']|property=["\']og:[^"\']+["\']))[^>]*>|<link\b(?=[^>]*rel=["\'](?:canonical|alternate)["\'])[^>]*>', '', document, flags=re.I|re.S)
+ if public_path == '/odds':
+  document = document.replace('<div id="root"></div>', f'<div id="root">{odds_body(language)}</div>', 1)
+ extra = page_metadata(public_path, language)
+ if public_path not in PUBLIC_SPA_PATHS:
+  extra += '<meta name="robots" content="noindex, nofollow">'
+ document = document.replace('</head>', extra + '</head>')
+ return HTMLResponse(document)
