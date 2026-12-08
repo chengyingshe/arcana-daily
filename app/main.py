@@ -1,5 +1,5 @@
 from __future__ import annotations
-import asyncio, html, json, os, re
+import asyncio, hashlib, html, json, os, re
 from contextlib import asynccontextmanager
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -30,7 +30,15 @@ def _head(title, description, path, lang, image=None, structured=None):
  return '<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+metadata(title,description,path,lang,image,structured)+f'<style>{SEO_STYLE}{CHROME_STYLE}</style>'
 
 def _page(head,body,lang="en",path="/"):
- return f'<!doctype html><html lang="{HTML_LANGS[lang]}"><head>{head}</head><body>{chrome(body,path,lang)}</body></html>'
+ index=DIST/"index.html"
+ assets=""
+ if index.is_file():
+  built=index.read_text(encoding="utf-8")
+  assets="".join(re.findall(r'<link\b[^>]*rel="stylesheet"[^>]*>',built,re.I))
+  assets+="".join(re.findall(r'<script\b[^>]*type="module"[^>]*src="/assets/[^"<>]+"[^>]*></script>',built,re.I))
+ if assets:
+  head=re.sub(r'<style>(.*?)</style>',lambda m:'<style>@layer ssr-fallback{'+m[1]+'}</style>',head,flags=re.S)
+ return f'<!doctype html><html lang="{HTML_LANGS[lang]}"><head>{head}{assets}</head><body><div id="root" data-ssr-page>{chrome(body,path,lang)}</div></body></html>'
 
 async def merkle_scheduler():
  while True:
@@ -135,7 +143,7 @@ async def seo_cards(request:Request,lang:str|None=None):
  items="".join(f'<li><a href="/cards/{html.escape(c["slug"])}?lang={lang}"><img width="720" height="1080" loading="{"eager" if i < 3 else "lazy"}" fetchpriority="{"high" if i == 0 else "auto"}" decoding="async" src="/assets/cards/{html.escape(c["slug"])}.webp" alt="{html.escape(c.get(f"name_{lang}") or c["name_en"])}"><span>{html.escape(c.get(f"name_{lang}") or c["name_en"])}</span>{rarity_badge(c.get("rarity"),lang)}</a></li>' for i,c in enumerate(CARDS))
  description=f'{t["index"]}: {t["keywords"]}, {t["upright"]}, {t["reversed"]}, {t["reflection"]}.'
  head=_head(f'{t["index"]} | Arcana Daily',description,"/cards",lang)
- body=f'<h1>{t["index"]}</h1><p>{description}</p><ul class="card-list">{items}</ul>'
+ body=f'<h1>{t["index"]}</h1><p>{description}</p><ul class="card-list cardgrid">{items}</ul>'
  return HTMLResponse(_page(head,body,lang,"/cards"),headers={"Vary":"Accept-Language"})
 
 @app.get("/cards/{slug}",response_class=HTMLResponse)
@@ -148,7 +156,18 @@ async def seo(slug:str,request:Request,lang:str|None=None):
  description=f'{name} — {t["meaning"]}: {t["keywords"]} {", ".join(keywords[:2])}; {t["upright"]}, {t["reversed"]}.'
  structured={"@context":"https://schema.org","@type":"CreativeWork","name":name,"description":description,"image":image,"inLanguage":lang,"url":canonical}
  head=_head(f'{name} — {t["meaning"]} | Arcana Daily',description,f"/cards/{slug}",lang,image,structured)
- body=f'''<nav><a href="/cards?lang={lang}">← {t["all"]}</a> · <a href="/?lang={lang}">{t["home"]}</a></nav><h1>{html.escape(name)}</h1><p>{rarity_badge(c.get("rarity"),lang)}</p><p id="ownership">{LABELS[lang][10]}</p><a class="cta" href="/?lang={lang}#daily-entry">{LABELS[lang][9]}</a><div class="card-detail"><img width="720" height="1080" fetchpriority="high" src="/assets/cards/{slug}.webp" alt="{html.escape(name)}"><article><h2>{t["keywords"]}</h2><p class="keywords">{html.escape(", ".join(keywords))}</p><h2>{t["upright"]}</h2><p>{html.escape(upright)}</p><h2>{t["reversed"]}</h2><p>{html.escape(reversed)}</p><h2>{t["reflection"]}</h2><p>{html.escape(reflection)}</p></article></div>'''
+ body=f'''<nav><a href="/cards?lang={lang}">← {t["all"]}</a> · <a href="/?lang={lang}">{t["home"]}</a></nav><h1>{html.escape(name)}</h1><p>{rarity_badge(c.get("rarity"),lang)}</p><p id="ownership">{LABELS[lang][10]}</p><a class="cta" href="/?lang={lang}#daily-entry">{LABELS[lang][9]}</a><div class="card-detail"><div class="detail-art"><div class="reveal-card"><div class="flip-inner"><img class="flip-back" src="/assets/cards/card-back.webp" alt="" width="720" height="1080"><img class="flip-front" data-image-state="loading" width="720" height="1080" fetchpriority="high" src="/assets/cards/{slug}.webp" alt="{html.escape(name)}"></div></div><noscript><style>.detail-art .flip-inner{{transform:rotateY(180deg)}}</style></noscript></div><article><h2>{t["keywords"]}</h2><p class="keywords">{html.escape(", ".join(keywords))}</p><h2>{t["upright"]}</h2><p>{html.escape(upright)}</p><h2>{t["reversed"]}</h2><p>{html.escape(reversed)}</p><h2>{t["reflection"]}</h2><p>{html.escape(reflection)}</p></article></div>'''
+ # Keep related art in the same stable, lazy-loaded catalog grid.
+ related = [item for item in CARDS if item['slug'] != slug and
+            (item.get('suit') == c['suit'] if c.get('suit') else item.get('rarity') == c.get('rarity'))][:4]
+ if related:
+  items = ''.join(f'<li><a href="/cards/{item["slug"]}?lang={lang}"><img loading="lazy" width="720" height="1080" src="/assets/cards/{item["slug"]}.webp" alt=""><span>{html.escape(item.get(f"name_{lang}") or item["name_en"])}</span></a></li>' for item in related)
+  body += f'<ul class="card-list cardgrid" aria-label="{html.escape(t["all"])}">{items}</ul>'
+ body += """<script>(()=>{const front=document.querySelector('.detail-art .flip-front');
+ const reveal=()=>{if(front.dataset.imageState!=='loading')return;
+ front.dataset.imageState=front.naturalWidth?'ready':'error';
+ if(front.naturalWidth)requestAnimationFrame(()=>requestAnimationFrame(()=>front.closest('.flip-inner').classList.add('revealed')));
+ };front.addEventListener('load',reveal);front.addEventListener('error',reveal);if(front.complete)reveal();})();</script>"""
  body += ownership_script(slug,lang)
  return HTMLResponse(_page(head,body,lang,f"/cards/{slug}"),headers={"Vary":"Accept-Language"})
 
@@ -156,6 +175,25 @@ def ownership_script(slug,lang):
  labels={"zh":["已拥有","未拥有"],"en":["Owned","Not owned"],"ja":["所持済み","未所持"],"ko":["보유 중","미보유"],"es":["En tu colección","Sin obtener"],"fr":["Possédée","Non possédée"],"de":["Im Besitz","Nicht im Besitz"]}[lang]
  # Authentication remains in the browser; neither tokens nor account data enter cached HTML.
  return '<script>(async()=>{try{const token=localStorage.access_token;if(!token)return;const r=await fetch("/api/me/collection/cards",{headers:{Authorization:"Bearer "+token}});if(!r.ok)return;const data=await r.json();const card=data.cards.find(c=>c.slug==='+json.dumps(slug)+');document.getElementById("ownership").textContent=(card&&card.owned)?'+json.dumps(labels[0])+':'+json.dumps(labels[1])+'}catch(e){}})()</script>'
+
+SITE_CHROME_TODAY = ('今日塔罗', 'Today’s Tarot', '今日のタロット', '오늘의 타로', 'Tarot de hoy', 'Tarot du jour', 'Tarot des Tages')
+
+
+@app.get('/today', response_class=HTMLResponse)
+async def today(request: Request, lang: str | None = None):
+ language = web_language(lang, request.headers.get('accept-language', ''))
+ day = datetime.now(ZoneInfo('UTC')).date()
+ deck = sorted(CARDS, key=lambda card: card['slug'])
+ card = deck[int.from_bytes(hashlib.sha256(f'public-calendar-v1:{day}'.encode()).digest()[:8], 'big') % len(deck)]
+ title = SITE_CHROME_TODAY[SUPPORTED_LANGS.index(language)]
+ labels = SEO_COPY[language]
+ name = html.escape(card.get(f'name_{language}') or card['name_en'])
+ body = f'<h1>{title}</h1><time datetime="{day}">{day} UTC</time><h2><a href="/cards/{card["slug"]}?lang={language}">{name}</a></h2>'
+ for key in ('upright', 'reversed'):
+  body += f'<h3>{labels[key]}</h3><p>{html.escape(card.get(f"{key}_{language}") or card[f"{key}_en"])}</p>'
+ head = _head(f'{title} | Arcana Daily', f'{title} — {name}', '/today', language)
+ return HTMLResponse(_page(head, body, language, '/today'), headers={'Vary': 'Accept-Language'})
+
 
 @app.get("/refund",response_class=HTMLResponse)
 @app.get("/privacy",response_class=HTMLResponse)
@@ -206,9 +244,9 @@ def not_found(lang):
  head = ('<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
          '<meta name="robots" content="noindex"><title>404 — ' + title + ' | Arcana Daily</title>'
          f'<style>{SEO_STYLE}{CHROME_STYLE}</style>')
- body = f'<h1>404 — {title}</h1><p>{message}</p><a class="cta" href="/?lang={lang}">{SEO_COPY[lang]["back"]}</a>'
+ body = f'<div class="empty-state"><img src="/assets/cards/card-back.webp" width="80" height="120" alt=""><h1>404 — {title}</h1><p>{message}</p><a class="cta" href="/?lang={lang}">{SEO_COPY[lang]["back"]}</a></div>'
  # Do not reflect the unknown URL or emit canonical/alternate links for it.
- return HTMLResponse(_page(head, body, lang), status_code=404)
+ return HTMLResponse(_page(head, body, lang, "/404"), status_code=404)
 
 
 @app.api_route("/collection", methods=["GET", "HEAD"], include_in_schema=False)
@@ -220,7 +258,7 @@ async def collection_alias(request: Request):
 
 
 SPA_PATHS = {"/", "/login", "/billing/return", "/profile", "/mine", "/leaderboard",
-             "/admin/login", "/admin", "/odds", "/connect",
+             "/admin/login", "/admin", "/odds", "/connect", "/day", "/day-card", "/spread",
              "/auth/github/callback", "/auth/google/callback"}
 PUBLIC_SPA_PATHS = {"/", "/odds", "/leaderboard", "/connect"}
 
@@ -247,8 +285,10 @@ async def spa(path: str, request: Request, lang: str | None = None):
  document = index.read_text(encoding='utf-8')
  document = re.sub(r'<html[^>]*>', f'<html lang="{HTML_LANGS[language]}">', document, count=1, flags=re.I)
  document = re.sub(r'<title>.*?</title>|<meta\b(?=[^>]*(?:name=["\'](?:description|twitter:[^"\']+)["\']|property=["\']og:[^"\']+["\']))[^>]*>|<link\b(?=[^>]*rel=["\'](?:canonical|alternate)["\'])[^>]*>', '', document, flags=re.I|re.S)
- if public_path == '/odds':
-  document = document.replace('<div id="root"></div>', f'<div id="root">{odds_body(language)}</div>', 1)
+ if public_path == '/':
+  document = document.replace('<div id="root"></div>', f'<div id="root">{chrome("", public_path, language)}</div>', 1)
+ elif public_path == '/odds':
+  document = document.replace('<div id="root"></div>', f'<div id="root">{chrome(odds_body(language), public_path, language, body_has_main=True)}</div>', 1)
  extra = page_metadata(public_path, language)
  if public_path not in PUBLIC_SPA_PATHS:
   extra += '<meta name="robots" content="noindex, nofollow">'

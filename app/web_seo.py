@@ -1,6 +1,7 @@
 """Shared public HTML metadata and navigation; no account data is rendered here."""
 import html
 import json
+from pathlib import Path
 from app.i18n import SUPPORTED_LANGS
 
 SITE_URL = 'https://tarot.maxime-she.site'
@@ -113,14 +114,48 @@ def page_metadata(path, lang):
             {'@type':'WebApplication','name':'Arcana Daily','url':SITE_URL,'applicationCategory':'EntertainmentApplication','operatingSystem':'Web','inLanguage':lang,'description':description}]}
     return metadata(title, description, path, lang, structured=structured)
 
-def chrome(body, path, lang):
-    labels = LABELS[lang]
-    link = lambda i: f'<a href="{PATHS[i]}?lang={lang}">{labels[i]}</a>'
-    names = {'zh':'中文','en':'English','ja':'日本語','ko':'한국어','es':'Español','fr':'Français','de':'Deutsch'}
-    options = ''.join(f'<option value="{code}"'+(' selected' if code == lang else '')+f'>{names[code]}</option>' for code in SUPPORTED_LANGS)
-    selector = f'<form action="{html.escape(path, quote=True)}" method="get"><label>{labels[11]} <select name="lang" aria-label="{labels[11]}" onchange="localStorage.setItem(\'lang\',this.value);this.form.submit()">{options}</select></label><noscript><button type="submit">OK</button></noscript></form>'
-    pricing = f'<a href="/pricing?lang={lang}">{labels[12]}</a>'
-    return f'<header><a class="logo" href="/?lang={lang}">Arcana Daily</a><nav>{"".join(link(i) for i in [0,1,7,3,4,8])}</nav>{selector}</header><main>{body}</main><footer>{"".join(link(i) for i in [5,6,2])}{pricing}<a href="/refund?lang={lang}">{REFUND_LABELS.get(lang, REFUND_LABELS["en"])}</a><a href="mailto:{html.escape(CONTACT_EMAIL, quote=True)}">{html.escape(CONTACT_EMAIL)}</a></footer>'
+_CHROME = json.loads((Path(__file__).resolve().parents[1] / 'frontend/src/site-chrome.json').read_text(encoding='utf-8'))
+
+
+ICONS = {'home': 'm3 10 9-7 9 7v10H3z M9 20v-6h6v6', 'collection': 'M5 7h13v14H5z M8 3h13v14', 'ranking': 'M3 20v-6h5v6 M10 20V9h5v11 M17 20V4h4v16', 'profile': 'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0 M4 21a8 8 0 0 1 16 0'}
+PROFILE_LABELS = ['个人信息', 'Profile', 'プロフィール', '프로필', 'Perfil', 'Profil', 'Profil']
+
+def chrome(body, path, lang, *, body_has_main=False):
+    index = SUPPORTED_LANGS.index(lang)
+    tr = lambda key: html.escape(_CHROME['copy'][key][index], quote=True)
+    def link(url, label, attrs=''):
+        return f'<a href="{url}?lang={lang}"{attrs}>{label}</a>'
+    active = ('/cards' if path.startswith('/cards/') else '/' if (path in ('/day', '/day-card', '/spread', '/today') or path.startswith('/today/')) else path)
+    nav = ''.join(link(url, tr(key), ' class="site-nav-link"' + (' aria-current="page"' if url == active else ''))
+                  for url, key in _CHROME['links'])
+    languages = ''.join(f'<li><a href="?lang={code}"' + (' aria-current="true"' if code == lang else '')
+                        + f'>{html.escape(name)}</a></li>' for code, name in _CHROME['languages'].items())
+    brand = link('/', f'<span>✦</span><b>Arcana Daily</b><small>{tr("logoSub")}</small>', ' class="logo"')
+    toggle = (f'<button class="menu-toggle" type="button" aria-expanded="false" aria-label="{tr("menu")}" '
+              'onclick="this.setAttribute(&quot;aria-expanded&quot;,this.nextElementSibling.classList.toggle(&quot;open&quot;))">☰</button>')
+    language = (f'<details class="site-language"><summary aria-label="{tr("language")}">'
+                f'{html.escape(_CHROME["languages"][lang])}</summary><ul>{languages}</ul></details>')
+    options = ''.join(f'<option value="{code}"' + (' selected' if code == lang else '')
+                      + f'>{html.escape(name)}</option>' for code, name in _CHROME['languages'].items())
+    language += (f'<noscript><form method="get"><label>{tr("language")} '
+                 f'<select name="lang">{options}</select></label><button type="submit">OK</button></form></noscript>')
+    upgrade = f'<a class="nav-upgrade" href="/login?lang={lang}&amp;next=%2Fprofile%23plan">{tr("upgradePro")}</a>'
+    account = link('/login', tr('signIn'), ' class="button small"')
+    header = (f'<header>{brand}{toggle}<nav>{nav}<div class="billing-nav-slot">{upgrade}</div>'
+              f'{language}<div class="auth-slot">{account}</div></nav></header>')
+    footer_links = ' · '.join((link('/pricing', html.escape(pricing_copy(lang)['title'])),
+                              *(link(url, tr(key)) for url, key in (('/odds','navOdds'),('/privacy','privacy'),('/terms','terms'),('/refund','refundPolicy'))),
+                              f'<a href="mailto:{CONTACT_EMAIL}">{tr("contact")}</a>'))
+    bottom_items = [('/', tr('navHome'), ICONS['home']), ('/mine', tr('navMine'), ICONS['collection']),
+                    ('/leaderboard', tr('navLeaderboard'), ICONS['ranking']), ('/profile', html.escape(PROFILE_LABELS[index]), ICONS['profile'])]
+    tabs = []
+    for url, label, icon in bottom_items:
+        current = ' aria-current="page"' if url == active else ''
+        svg = f'<svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="{icon}"/></svg>'
+        tabs.append(link(url, f'{svg}<span>{label}</span>', current))
+    bottom = f'<nav class="bottom-nav" aria-label="{tr("menu")}">{"".join(tabs)}</nav>'
+    main = body if body_has_main else f'<main class="public-content">{body}</main>'
+    return f'{header}{main}{bottom}<footer><span>{tr("footer")}</span><span> · {footer_links}</span></footer>'
 
 def rarity_badge(rarity, lang):
     kinds = ['common','uncommon','rare','epic','legendary','hidden']

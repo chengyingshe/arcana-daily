@@ -33,5 +33,5 @@ def odds_body(lang):
     return (f'<main class="page odds"><p class="eyebrow">TRANSPARENT ODDS</p><h1>{t("oddsTitle")}</h1>'
             f'<p>{t("oddsIntro")}</p><p class="concepts">{t("concepts")}</p>'
             f'<section class="surface"><h2>{t("baseOdds")}</h2><div class="odds-grid">{cards}</div></section>{sections}'
-            f'<section class="surface"><table><caption>{e(copy["stardust"].replace("{n}", "").strip(": ：·"))}</caption>{dust}</table></section>'
+            f'<section class="surface"><div class="table-wrap"><table><caption>{e(copy["stardust"].replace("{n}", "").strip(": ：·"))}</caption>{dust}</table></div></section>'
             f'<section class="surface"><h2>{t("verifyTitle")}</h2><p>{e(AUDIT[lang])}</p></section></main>')

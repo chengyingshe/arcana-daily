@@ -11,3 +11,68 @@
 .quota-line{display:block;margin:8px 0}.play-card .generation-progress button{margin-top:0}.benefit-comparison+button{margin-top:16px}.spread-cards figure .draw-meta{display:none}
 
 .public-pricing{max-width:1000px;margin:48px auto 0;scroll-margin-top:80px}.public-pricing-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.public-pricing-grid article+article{border-color:#d9b55d80}.public-pricing-price{font:clamp(22px,4vw,32px) Georgia,serif;color:#e6c36a}.public-pricing-links{line-height:1.8}@media(max-width:650px){.public-pricing-grid{grid-template-columns:1fr}}
+/* Unified navigation chrome: desktop centering and mobile bottom actions. */
+header .site-nav-link{white-space:nowrap;min-block-size:44px}
+.billing-nav-slot{flex:0 0 auto;display:flex;align-items:center}
+.nav-upgrade{background:linear-gradient(135deg,#f0d482,#c49737)!important;color:#17120a!important;border:0!important;border-radius:99px;padding:7px 14px;font-weight:700}
+.site-language{position:relative;inline-size:112px;flex:none}.site-language summary{list-style:none;min-block-size:44px;display:flex;align-items:center;justify-content:space-between;gap:5px;padding-inline:10px;border:1px solid var(--line);border-radius:8px;background:#101735;cursor:pointer}.site-language summary::-webkit-details-marker{display:none}.site-language summary:after{content:'⌄';color:var(--gold)}.site-language ul{position:absolute;z-index:30;inset-block-start:100%;inset-inline-end:0;min-inline-size:100%;margin:4px 0 0;padding:4px;list-style:none;border:1px solid var(--line);border-radius:8px;background:#101735}.site-language li button{display:flex;inline-size:100%;align-items:center;padding:0 10px;border:0;background:none;color:inherit;min-height:40px}.site-language li button:hover{color:var(--gold);background:#ffffff0b}.auth-slot{flex:0 0 178px;inline-size:178px;min-inline-size:0}.auth-slot .button,.auth-slot .user>button{display:flex;align-items:center;justify-content:center;inline-size:100%;block-size:44px;padding:0 8px;white-space:nowrap}.auth-slot .user-name{overflow:hidden;text-overflow:ellipsis}.bottom-nav{display:none}
+@media(max-width:940px){header{flex-wrap:wrap}header .menu-toggle{display:inline-flex;align-items:center}header nav{display:none;inline-size:100%}header nav.open{display:flex;flex-direction:column;align-items:stretch}header .billing-nav-slot,.site-language,header .auth-slot{inline-size:100%;flex:none}.site-language ul{position:static;inline-size:100%}}
+@media(max-width:760px){.bottom-nav{position:fixed;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));z-index:30;bottom:0;left:0;right:0;background:#0d172eed;backdrop-filter:blur(16px);border-top:1px solid #c9a45c33;padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:4px}.bottom-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;color:#959aaa;min-height:48px;border-radius:8px}.bottom-nav svg{width:22px;height:22px}.bottom-nav a.active,.bottom-nav a[aria-current=page]{color:#f0d482;background:#c9a45c0c}body:has(.bottom-nav){padding-bottom:calc(72px + env(safe-area-inset-bottom))}.nav-upgrade{width:100%;text-align:left;border-radius:8px!important;padding:10px 12px}.auth-slot{flex:none;inline-size:100%}}
+
+/* Keep the six desktop links and account controls on one centered line. */
+@media(min-width:941px){
+ header{padding-inline:clamp(16px,2.5vw,40px);gap:12px}
+ header nav{gap:clamp(6px,0.8vw,12px)}
+ header .auth-slot{flex:0 1 178px;min-inline-size:44px}
+ header .auth-slot .user>button{overflow:hidden;text-overflow:ellipsis}
+}
+@media(min-width:941px) and (max-width:1200px){
+ header .logo small{display:none}
+ header .auth-slot{flex-basis:104px}
+ header .site-language{inline-size:96px}
+}
+
+/* Interior pages use the established homepage container and heading scale. */
+#root > main:not(:has(> .hero)){max-width:1100px}
+#root > main:not(:has(> .hero)) h1:first-of-type{font-family:Georgia,serif;font-size:clamp(38px,5vw,60px);overflow-wrap:anywhere}
+#root > main .detail-art .reveal-card{width:100%;max-width:300px;margin-inline:auto}
+#root > main .detail-art .flip-inner img{height:100%;max-width:none;margin:0}
+#root > main .card-list{max-width:100%}
+header .site-language li a{display:flex;align-items:center;padding:0 10px;min-height:40px}
+header .billing-nav-slot .nav-upgrade{display:inline-flex;align-items:center;justify-content:center;min-height:44px}
+@media(max-width:760px){#root > main:not(:has(> .hero)) h1:first-of-type{font-size:40px}}
+#root > main.public-content{padding-block:36px 80px}
+@media(max-width:760px){#root > main.public-content{padding-bottom:80px}}
+
+/* The standalone ritual reserves the same space while result art loads. */
+.play-grid.ritual-stage{display:block;max-width:760px;margin:0 auto 32px;overflow-anchor:none}
+.play-grid.ritual-stage>.play-card{max-width:620px;margin:auto}
+.ritual-deck{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;padding:24px 0 12px}
+.ritual-deck button.ritual-card{flex:0 1 72px;min-width:44px;width:72px;aspect-ratio:2/3;margin:0;padding:0;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:var(--navy);transition:transform .2s}
+.ritual-deck img{display:block;width:100%;height:100%;object-fit:cover}
+.ritual-deck button[aria-pressed=true]{transform:translateY(-8px);border-color:var(--gold)}
+.ritual-status{min-height:76px}
+@media(max-width:760px){.ritual-deck button.ritual-card{flex-basis:48px}.ritual-status{min-height:104px}}
+.ritual-status{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;padding:12px 16px;overflow-wrap:anywhere}
+
+/* Explicit inheritance keeps SSR fallback typography out of the shared header. */
+header .site-nav-link{font:inherit;align-items:center}
+header nav{font:inherit}
+#root > header{font-family:Inter,system-ui,sans-serif}
+@media(max-width:760px){
+ header nav{font-size:16px}
+ header .site-nav-link{align-items:normal;white-space:normal;overflow-wrap:anywhere}
+ footer a{display:inline;overflow-wrap:anywhere}
+ .auth-slot .button{white-space:normal;text-align:center}
+}
+
+/* Shared desktop link boxes and long-language mobile containment. */
+@media(min-width:941px){header .site-nav-link{display:flex}}
+@media(max-width:760px){
+ .home .explore{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .home .explore>.feature{min-inline-size:0;overflow-wrap:anywhere}
+ .home .play-card :is(button,small),.home .public-pricing-grid article{max-inline-size:100%;overflow-wrap:anywhere}
+}
+
+/* Collapsed MCP setup controls must not occupy or report layout boxes. */
+.connect details:not([open]) > :not(summary){display:none}

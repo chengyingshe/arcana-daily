@@ -1,0 +1,192 @@
+{
+  "links": [
+    [
+      "/",
+      "navHome"
+    ],
+    [
+      "/cards",
+      "navMeanings"
+    ],
+    [
+      "/odds",
+      "navOdds"
+    ],
+    [
+      "/connect",
+      "navMcp"
+    ],
+    [
+      "/leaderboard",
+      "navLeaderboard"
+    ],
+    [
+      "/mine",
+      "navMine"
+    ]
+  ],
+  "copy": {
+    "navHome": [
+      "首页",
+      "Home",
+      "ホーム",
+      "홈",
+      "Inicio",
+      "Accueil",
+      "Startseite"
+    ],
+    "refundPolicy": [
+      "退款与取消政策",
+      "Refund & Cancellation Policy",
+      "返金・キャンセルポリシー",
+      "환불 및 취소 정책",
+      "Política de reembolso y cancelación",
+      "Politique de remboursement et d’annulation",
+      "Rückerstattungs- und Stornierungsrichtlinie"
+    ],
+    "logoSub": [
+      "每日一牌",
+      "Daily Tarot",
+      "デイリータロット",
+      "데일리 타로",
+      "Tarot diario",
+      "Tarot quotidien",
+      "Tägliches Tarot"
+    ],
+    "navMeanings": [
+      "牌义",
+      "Meanings",
+      "カードの意味",
+      "카드 의미",
+      "Significados",
+      "Significations",
+      "Kartenbedeutungen"
+    ],
+    "navMine": [
+      "我的塔罗",
+      "My Tarot",
+      "私のタロット",
+      "나의 타로",
+      "Mi tarot",
+      "Mon tarot",
+      "Mein Tarot"
+    ],
+    "signIn": [
+      "登录 / 注册",
+      "Sign in / Register",
+      "ログイン / 登録",
+      "로그인 / 가입",
+      "Iniciar sesión / Registrarse",
+      "Connexion / Inscription",
+      "Anmelden / Registrieren"
+    ],
+    "menu": [
+      "展开导航",
+      "Open navigation",
+      "ナビゲーションを開く",
+      "탐색 열기",
+      "Abrir navegación",
+      "Ouvrir la navigation",
+      "Navigation öffnen"
+    ],
+    "footer": [
+      "仅供娱乐与自我反思，并非预测。18+。",
+      "For entertainment and self-reflection only, not prediction. 18+.",
+      "娯楽と自己内省のみを目的とし、予言ではありません。18歳以上。",
+      "오락과 자기 성찰용이며 예측이 아닙니다. 만 18세 이상.",
+      "Solo para entretenimiento y reflexión personal; no es una predicción. 18+.",
+      "Réservé au divertissement et à l’introspection, sans prédiction. 18+.",
+      "Nur zur Unterhaltung und Selbstreflexion, keine Vorhersage. Ab 18."
+    ],
+    "privacy": [
+      "隐私",
+      "Privacy",
+      "プライバシー",
+      "개인정보",
+      "Privacidad",
+      "Confidentialité",
+      "Datenschutz"
+    ],
+    "terms": [
+      "条款",
+      "Terms",
+      "利用規約",
+      "약관",
+      "Términos",
+      "Conditions",
+      "Bedingungen"
+    ],
+    "navOdds": [
+      "概率公示",
+      "Odds",
+      "確率の開示",
+      "확률 공개",
+      "Probabilidades",
+      "Probabilités",
+      "Wahrscheinlichkeiten"
+    ],
+    "upgradePro": [
+      "升级 Pro",
+      "Upgrade to Pro",
+      "Proにアップグレード",
+      "Pro로 업그레이드",
+      "Mejorar a Pro",
+      "Passer à Pro",
+      "Auf Pro upgraden"
+    ],
+    "proActive": [
+      "已开通 Pro",
+      "Pro active",
+      "Pro 利用中",
+      "Pro 이용 중",
+      "Pro activo",
+      "Pro actif",
+      "Pro aktiv"
+    ],
+    "navLeaderboard": [
+      "排行榜",
+      "Leaderboard",
+      "ランキング",
+      "리더보드",
+      "Clasificación",
+      "Classement",
+      "Rangliste"
+    ],
+    "contact": [
+      "联系",
+      "Contact",
+      "お問い合わせ",
+      "연락처",
+      "Contacto",
+      "Contact",
+      "Kontakt"
+    ],
+    "language": [
+      "语言",
+      "Language",
+      "言語",
+      "언어",
+      "Idioma",
+      "Langue",
+      "Sprache"
+    ],
+    "navMcp": [
+      "MCP",
+      "MCP",
+      "MCP",
+      "MCP",
+      "MCP",
+      "MCP",
+      "MCP"
+    ]
+  },
+  "languages": {
+    "zh": "中文",
+    "en": "English",
+    "ja": "日本語",
+    "ko": "한국어",
+    "es": "Español",
+    "fr": "Français",
+    "de": "Deutsch"
+  }
+}

@@ -1,0 +1,4136 @@
+[
+  {
+    "source": "empty-back",
+    "class": "interaction",
+    "route": "/missing",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "wait": "main .empty-state img"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/card-back.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:56,57,61",
+    "ready": "main .empty-state img",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/cards",
+      "/cards/:slug",
+      "/leaderboard",
+      "/mine",
+      "/missing",
+      "任意未知路由"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1920-de",
+    "rowId": "sources-1920",
+    "width": 390,
+    "lang": "de",
+    "kind": null,
+    "pending": "main .empty-state img",
+    "image": true
+  },
+  {
+    "source": "empty-back",
+    "class": "interaction",
+    "route": "/missing",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "wait": "main .empty-state img"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/card-back.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:56,57,61",
+    "ready": "main .empty-state img",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/cards",
+      "/cards/:slug",
+      "/leaderboard",
+      "/mine",
+      "/missing",
+      "任意未知路由"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1924-zh",
+    "rowId": "sources-1924",
+    "width": 1440,
+    "lang": "zh",
+    "kind": null,
+    "pending": "main .empty-state img",
+    "image": true
+  },
+  {
+    "source": "empty-back",
+    "class": "interaction",
+    "route": "/missing",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "wait": "main .empty-state img"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/card-back.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:56,57,61",
+    "ready": "main .empty-state img",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/cards",
+      "/cards/:slug",
+      "/leaderboard",
+      "/mine",
+      "/missing",
+      "任意未知路由"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1924-en",
+    "rowId": "sources-1924",
+    "width": 1440,
+    "lang": "en",
+    "kind": null,
+    "pending": "main .empty-state img",
+    "image": true
+  },
+  {
+    "source": "empty-back",
+    "class": "interaction",
+    "route": "/missing",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "wait": "main .empty-state img"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/card-back.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:56,57,61",
+    "ready": "main .empty-state img",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/cards",
+      "/cards/:slug",
+      "/leaderboard",
+      "/mine",
+      "/missing",
+      "任意未知路由"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1924-ja",
+    "rowId": "sources-1924",
+    "width": 1440,
+    "lang": "ja",
+    "kind": null,
+    "pending": "main .empty-state img",
+    "image": true
+  },
+  {
+    "source": "empty-back",
+    "class": "interaction",
+    "route": "/missing",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "wait": "main .empty-state img"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/card-back.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:56,57,61",
+    "ready": "main .empty-state img",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/cards",
+      "/cards/:slug",
+      "/leaderboard",
+      "/mine",
+      "/missing",
+      "任意未知路由"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1924-ko",
+    "rowId": "sources-1924",
+    "width": 1440,
+    "lang": "ko",
+    "kind": null,
+    "pending": "main .empty-state img",
+    "image": true
+  },
+  {
+    "source": "empty-back",
+    "class": "interaction",
+    "route": "/missing",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "wait": "main .empty-state img"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/card-back.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:56,57,61",
+    "ready": "main .empty-state img",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/cards",
+      "/cards/:slug",
+      "/leaderboard",
+      "/mine",
+      "/missing",
+      "任意未知路由"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1924-es",
+    "rowId": "sources-1924",
+    "width": 1440,
+    "lang": "es",
+    "kind": null,
+    "pending": "main .empty-state img",
+    "image": true
+  },
+  {
+    "source": "empty-back",
+    "class": "interaction",
+    "route": "/missing",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "wait": "main .empty-state img"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/card-back.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:56,57,61",
+    "ready": "main .empty-state img",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/cards",
+      "/cards/:slug",
+      "/leaderboard",
+      "/mine",
+      "/missing",
+      "任意未知路由"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1924-fr",
+    "rowId": "sources-1924",
+    "width": 1440,
+    "lang": "fr",
+    "kind": null,
+    "pending": "main .empty-state img",
+    "image": true
+  },
+  {
+    "source": "empty-back",
+    "class": "interaction",
+    "route": "/missing",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "wait": "main .empty-state img"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/card-back.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:56,57,61",
+    "ready": "main .empty-state img",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/cards",
+      "/cards/:slug",
+      "/leaderboard",
+      "/mine",
+      "/missing",
+      "任意未知路由"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1924-de",
+    "rowId": "sources-1924",
+    "width": 1440,
+    "lang": "de",
+    "kind": null,
+    "pending": "main .empty-state img",
+    "image": true
+  },
+  {
+    "source": "reveal-face",
+    "class": "interaction",
+    "route": "/#daily-result",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "click": "#daily-entry button.gold"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-fool.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:49,73",
+    "ready": "#daily-result .flip-front",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/#daily-result",
+      "/cards/:slug",
+      "/day",
+      "/day-card",
+      "/spread"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1928-zh",
+    "rowId": "sources-1928",
+    "width": 390,
+    "lang": "zh",
+    "kind": null,
+    "pending": "#daily-result .flip-front",
+    "image": true
+  },
+  {
+    "source": "reveal-face",
+    "class": "interaction",
+    "route": "/#daily-result",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "click": "#daily-entry button.gold"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-fool.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:49,73",
+    "ready": "#daily-result .flip-front",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/#daily-result",
+      "/cards/:slug",
+      "/day",
+      "/day-card",
+      "/spread"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1928-en",
+    "rowId": "sources-1928",
+    "width": 390,
+    "lang": "en",
+    "kind": null,
+    "pending": "#daily-result .flip-front",
+    "image": true
+  },
+  {
+    "source": "reveal-face",
+    "class": "interaction",
+    "route": "/#daily-result",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "click": "#daily-entry button.gold"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-fool.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:49,73",
+    "ready": "#daily-result .flip-front",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/#daily-result",
+      "/cards/:slug",
+      "/day",
+      "/day-card",
+      "/spread"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1928-ja",
+    "rowId": "sources-1928",
+    "width": 390,
+    "lang": "ja",
+    "kind": null,
+    "pending": "#daily-result .flip-front",
+    "image": true
+  },
+  {
+    "source": "reveal-face",
+    "class": "interaction",
+    "route": "/#daily-result",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "click": "#daily-entry button.gold"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-fool.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:49,73",
+    "ready": "#daily-result .flip-front",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/#daily-result",
+      "/cards/:slug",
+      "/day",
+      "/day-card",
+      "/spread"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1928-ko",
+    "rowId": "sources-1928",
+    "width": 390,
+    "lang": "ko",
+    "kind": null,
+    "pending": "#daily-result .flip-front",
+    "image": true
+  },
+  {
+    "source": "reveal-face",
+    "class": "interaction",
+    "route": "/#daily-result",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "click": "#daily-entry button.gold"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-fool.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:49,73",
+    "ready": "#daily-result .flip-front",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/#daily-result",
+      "/cards/:slug",
+      "/day",
+      "/day-card",
+      "/spread"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1928-es",
+    "rowId": "sources-1928",
+    "width": 390,
+    "lang": "es",
+    "kind": null,
+    "pending": "#daily-result .flip-front",
+    "image": true
+  },
+  {
+    "source": "reveal-face",
+    "class": "interaction",
+    "route": "/#daily-result",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "click": "#daily-entry button.gold"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-fool.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:49,73",
+    "ready": "#daily-result .flip-front",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/#daily-result",
+      "/cards/:slug",
+      "/day",
+      "/day-card",
+      "/spread"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1928-fr",
+    "rowId": "sources-1928",
+    "width": 390,
+    "lang": "fr",
+    "kind": null,
+    "pending": "#daily-result .flip-front",
+    "image": true
+  },
+  {
+    "source": "reveal-face",
+    "class": "interaction",
+    "route": "/#daily-result",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "click": "#daily-entry button.gold"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-fool.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:49,73",
+    "ready": "#daily-result .flip-front",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/#daily-result",
+      "/cards/:slug",
+      "/day",
+      "/day-card",
+      "/spread"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1928-de",
+    "rowId": "sources-1928",
+    "width": 390,
+    "lang": "de",
+    "kind": null,
+    "pending": "#daily-result .flip-front",
+    "image": true
+  },
+  {
+    "source": "reveal-face",
+    "class": "interaction",
+    "route": "/#daily-result",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "click": "#daily-entry button.gold"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-fool.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:49,73",
+    "ready": "#daily-result .flip-front",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/#daily-result",
+      "/cards/:slug",
+      "/day",
+      "/day-card",
+      "/spread"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1932-zh",
+    "rowId": "sources-1932",
+    "width": 1440,
+    "lang": "zh",
+    "kind": null,
+    "pending": "#daily-result .flip-front",
+    "image": true
+  },
+  {
+    "source": "reveal-face",
+    "class": "interaction",
+    "route": "/#daily-result",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "click": "#daily-entry button.gold"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-fool.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:49,73",
+    "ready": "#daily-result .flip-front",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/#daily-result",
+      "/cards/:slug",
+      "/day",
+      "/day-card",
+      "/spread"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1932-en",
+    "rowId": "sources-1932",
+    "width": 1440,
+    "lang": "en",
+    "kind": null,
+    "pending": "#daily-result .flip-front",
+    "image": true
+  },
+  {
+    "source": "reveal-face",
+    "class": "interaction",
+    "route": "/#daily-result",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "click": "#daily-entry button.gold"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-fool.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:49,73",
+    "ready": "#daily-result .flip-front",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/#daily-result",
+      "/cards/:slug",
+      "/day",
+      "/day-card",
+      "/spread"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1932-ja",
+    "rowId": "sources-1932",
+    "width": 1440,
+    "lang": "ja",
+    "kind": null,
+    "pending": "#daily-result .flip-front",
+    "image": true
+  },
+  {
+    "source": "reveal-face",
+    "class": "interaction",
+    "route": "/#daily-result",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "click": "#daily-entry button.gold"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-fool.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:49,73",
+    "ready": "#daily-result .flip-front",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/#daily-result",
+      "/cards/:slug",
+      "/day",
+      "/day-card",
+      "/spread"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1932-ko",
+    "rowId": "sources-1932",
+    "width": 1440,
+    "lang": "ko",
+    "kind": null,
+    "pending": "#daily-result .flip-front",
+    "image": true
+  },
+  {
+    "source": "reveal-face",
+    "class": "interaction",
+    "route": "/#daily-result",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "click": "#daily-entry button.gold"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-fool.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:49,73",
+    "ready": "#daily-result .flip-front",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/#daily-result",
+      "/cards/:slug",
+      "/day",
+      "/day-card",
+      "/spread"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1932-es",
+    "rowId": "sources-1932",
+    "width": 1440,
+    "lang": "es",
+    "kind": null,
+    "pending": "#daily-result .flip-front",
+    "image": true
+  },
+  {
+    "source": "reveal-face",
+    "class": "interaction",
+    "route": "/#daily-result",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "click": "#daily-entry button.gold"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-fool.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:49,73",
+    "ready": "#daily-result .flip-front",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/#daily-result",
+      "/cards/:slug",
+      "/day",
+      "/day-card",
+      "/spread"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1932-fr",
+    "rowId": "sources-1932",
+    "width": 1440,
+    "lang": "fr",
+    "kind": null,
+    "pending": "#daily-result .flip-front",
+    "image": true
+  },
+  {
+    "source": "reveal-face",
+    "class": "interaction",
+    "route": "/#daily-result",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "click": "#daily-entry button.gold"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-fool.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:49,73",
+    "ready": "#daily-result .flip-front",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/#daily-result",
+      "/cards/:slug",
+      "/day",
+      "/day-card",
+      "/spread"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1932-de",
+    "rowId": "sources-1932",
+    "width": 1440,
+    "lang": "de",
+    "kind": null,
+    "pending": "#daily-result .flip-front",
+    "image": true
+  },
+  {
+    "source": "reveal-face",
+    "class": "interaction",
+    "route": "/spread",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "click": "#spread-entry button.gold"
+      },
+      {
+        "click": ".ritual-deck button:nth-child(1)",
+        "selected": true
+      },
+      {
+        "click": ".ritual-deck button:nth-child(2)",
+        "selected": true
+      },
+      {
+        "click": ".ritual-deck button:nth-child(3)",
+        "selected": true
+      },
+      {
+        "click": "#spread-entry button.gold"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-fool.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:49,73",
+    "ready": "#spread-result .flip-front",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/#daily-result",
+      "/cards/:slug",
+      "/day",
+      "/day-card",
+      "/spread"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1936-zh",
+    "rowId": "sources-1936",
+    "width": 390,
+    "lang": "zh",
+    "kind": null,
+    "pending": "#spread-result .flip-front",
+    "image": true
+  },
+  {
+    "source": "reveal-face",
+    "class": "interaction",
+    "route": "/spread",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "click": "#spread-entry button.gold"
+      },
+      {
+        "click": ".ritual-deck button:nth-child(1)",
+        "selected": true
+      },
+      {
+        "click": ".ritual-deck button:nth-child(2)",
+        "selected": true
+      },
+      {
+        "click": ".ritual-deck button:nth-child(3)",
+        "selected": true
+      },
+      {
+        "click": "#spread-entry button.gold"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-fool.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:49,73",
+    "ready": "#spread-result .flip-front",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/#daily-result",
+      "/cards/:slug",
+      "/day",
+      "/day-card",
+      "/spread"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1936-en",
+    "rowId": "sources-1936",
+    "width": 390,
+    "lang": "en",
+    "kind": null,
+    "pending": "#spread-result .flip-front",
+    "image": true
+  },
+  {
+    "source": "reveal-face",
+    "class": "interaction",
+    "route": "/spread",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "click": "#spread-entry button.gold"
+      },
+      {
+        "click": ".ritual-deck button:nth-child(1)",
+        "selected": true
+      },
+      {
+        "click": ".ritual-deck button:nth-child(2)",
+        "selected": true
+      },
+      {
+        "click": ".ritual-deck button:nth-child(3)",
+        "selected": true
+      },
+      {
+        "click": "#spread-entry button.gold"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-fool.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:49,73",
+    "ready": "#spread-result .flip-front",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/#daily-result",
+      "/cards/:slug",
+      "/day",
+      "/day-card",
+      "/spread"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1936-ja",
+    "rowId": "sources-1936",
+    "width": 390,
+    "lang": "ja",
+    "kind": null,
+    "pending": "#spread-result .flip-front",
+    "image": true
+  },
+  {
+    "source": "reveal-face",
+    "class": "interaction",
+    "route": "/spread",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "click": "#spread-entry button.gold"
+      },
+      {
+        "click": ".ritual-deck button:nth-child(1)",
+        "selected": true
+      },
+      {
+        "click": ".ritual-deck button:nth-child(2)",
+        "selected": true
+      },
+      {
+        "click": ".ritual-deck button:nth-child(3)",
+        "selected": true
+      },
+      {
+        "click": "#spread-entry button.gold"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-fool.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:49,73",
+    "ready": "#spread-result .flip-front",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/#daily-result",
+      "/cards/:slug",
+      "/day",
+      "/day-card",
+      "/spread"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1936-ko",
+    "rowId": "sources-1936",
+    "width": 390,
+    "lang": "ko",
+    "kind": null,
+    "pending": "#spread-result .flip-front",
+    "image": true
+  },
+  {
+    "source": "reveal-face",
+    "class": "interaction",
+    "route": "/spread",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "click": "#spread-entry button.gold"
+      },
+      {
+        "click": ".ritual-deck button:nth-child(1)",
+        "selected": true
+      },
+      {
+        "click": ".ritual-deck button:nth-child(2)",
+        "selected": true
+      },
+      {
+        "click": ".ritual-deck button:nth-child(3)",
+        "selected": true
+      },
+      {
+        "click": "#spread-entry button.gold"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-fool.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:49,73",
+    "ready": "#spread-result .flip-front",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/#daily-result",
+      "/cards/:slug",
+      "/day",
+      "/day-card",
+      "/spread"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1936-es",
+    "rowId": "sources-1936",
+    "width": 390,
+    "lang": "es",
+    "kind": null,
+    "pending": "#spread-result .flip-front",
+    "image": true
+  },
+  {
+    "source": "reveal-face",
+    "class": "interaction",
+    "route": "/spread",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "click": "#spread-entry button.gold"
+      },
+      {
+        "click": ".ritual-deck button:nth-child(1)",
+        "selected": true
+      },
+      {
+        "click": ".ritual-deck button:nth-child(2)",
+        "selected": true
+      },
+      {
+        "click": ".ritual-deck button:nth-child(3)",
+        "selected": true
+      },
+      {
+        "click": "#spread-entry button.gold"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-fool.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:49,73",
+    "ready": "#spread-result .flip-front",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/#daily-result",
+      "/cards/:slug",
+      "/day",
+      "/day-card",
+      "/spread"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1936-fr",
+    "rowId": "sources-1936",
+    "width": 390,
+    "lang": "fr",
+    "kind": null,
+    "pending": "#spread-result .flip-front",
+    "image": true
+  },
+  {
+    "source": "reveal-face",
+    "class": "interaction",
+    "route": "/spread",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "click": "#spread-entry button.gold"
+      },
+      {
+        "click": ".ritual-deck button:nth-child(1)",
+        "selected": true
+      },
+      {
+        "click": ".ritual-deck button:nth-child(2)",
+        "selected": true
+      },
+      {
+        "click": ".ritual-deck button:nth-child(3)",
+        "selected": true
+      },
+      {
+        "click": "#spread-entry button.gold"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-fool.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:49,73",
+    "ready": "#spread-result .flip-front",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/#daily-result",
+      "/cards/:slug",
+      "/day",
+      "/day-card",
+      "/spread"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1936-de",
+    "rowId": "sources-1936",
+    "width": 390,
+    "lang": "de",
+    "kind": null,
+    "pending": "#spread-result .flip-front",
+    "image": true
+  },
+  {
+    "source": "reveal-face",
+    "class": "interaction",
+    "route": "/spread",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "click": "#spread-entry button.gold"
+      },
+      {
+        "click": ".ritual-deck button:nth-child(1)",
+        "selected": true
+      },
+      {
+        "click": ".ritual-deck button:nth-child(2)",
+        "selected": true
+      },
+      {
+        "click": ".ritual-deck button:nth-child(3)",
+        "selected": true
+      },
+      {
+        "click": "#spread-entry button.gold"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-fool.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:49,73",
+    "ready": "#spread-result .flip-front",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/#daily-result",
+      "/cards/:slug",
+      "/day",
+      "/day-card",
+      "/spread"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1940-zh",
+    "rowId": "sources-1940",
+    "width": 1440,
+    "lang": "zh",
+    "kind": null,
+    "pending": "#spread-result .flip-front",
+    "image": true
+  },
+  {
+    "source": "reveal-face",
+    "class": "interaction",
+    "route": "/spread",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "click": "#spread-entry button.gold"
+      },
+      {
+        "click": ".ritual-deck button:nth-child(1)",
+        "selected": true
+      },
+      {
+        "click": ".ritual-deck button:nth-child(2)",
+        "selected": true
+      },
+      {
+        "click": ".ritual-deck button:nth-child(3)",
+        "selected": true
+      },
+      {
+        "click": "#spread-entry button.gold"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-fool.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:49,73",
+    "ready": "#spread-result .flip-front",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/#daily-result",
+      "/cards/:slug",
+      "/day",
+      "/day-card",
+      "/spread"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1940-en",
+    "rowId": "sources-1940",
+    "width": 1440,
+    "lang": "en",
+    "kind": null,
+    "pending": "#spread-result .flip-front",
+    "image": true
+  },
+  {
+    "source": "reveal-face",
+    "class": "interaction",
+    "route": "/spread",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "click": "#spread-entry button.gold"
+      },
+      {
+        "click": ".ritual-deck button:nth-child(1)",
+        "selected": true
+      },
+      {
+        "click": ".ritual-deck button:nth-child(2)",
+        "selected": true
+      },
+      {
+        "click": ".ritual-deck button:nth-child(3)",
+        "selected": true
+      },
+      {
+        "click": "#spread-entry button.gold"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-fool.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:49,73",
+    "ready": "#spread-result .flip-front",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/#daily-result",
+      "/cards/:slug",
+      "/day",
+      "/day-card",
+      "/spread"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1940-ja",
+    "rowId": "sources-1940",
+    "width": 1440,
+    "lang": "ja",
+    "kind": null,
+    "pending": "#spread-result .flip-front",
+    "image": true
+  },
+  {
+    "source": "reveal-face",
+    "class": "interaction",
+    "route": "/spread",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "click": "#spread-entry button.gold"
+      },
+      {
+        "click": ".ritual-deck button:nth-child(1)",
+        "selected": true
+      },
+      {
+        "click": ".ritual-deck button:nth-child(2)",
+        "selected": true
+      },
+      {
+        "click": ".ritual-deck button:nth-child(3)",
+        "selected": true
+      },
+      {
+        "click": "#spread-entry button.gold"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-fool.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:49,73",
+    "ready": "#spread-result .flip-front",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/#daily-result",
+      "/cards/:slug",
+      "/day",
+      "/day-card",
+      "/spread"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1940-ko",
+    "rowId": "sources-1940",
+    "width": 1440,
+    "lang": "ko",
+    "kind": null,
+    "pending": "#spread-result .flip-front",
+    "image": true
+  },
+  {
+    "source": "reveal-face",
+    "class": "interaction",
+    "route": "/spread",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "click": "#spread-entry button.gold"
+      },
+      {
+        "click": ".ritual-deck button:nth-child(1)",
+        "selected": true
+      },
+      {
+        "click": ".ritual-deck button:nth-child(2)",
+        "selected": true
+      },
+      {
+        "click": ".ritual-deck button:nth-child(3)",
+        "selected": true
+      },
+      {
+        "click": "#spread-entry button.gold"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-fool.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:49,73",
+    "ready": "#spread-result .flip-front",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/#daily-result",
+      "/cards/:slug",
+      "/day",
+      "/day-card",
+      "/spread"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1940-es",
+    "rowId": "sources-1940",
+    "width": 1440,
+    "lang": "es",
+    "kind": null,
+    "pending": "#spread-result .flip-front",
+    "image": true
+  },
+  {
+    "source": "reveal-face",
+    "class": "interaction",
+    "route": "/spread",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "click": "#spread-entry button.gold"
+      },
+      {
+        "click": ".ritual-deck button:nth-child(1)",
+        "selected": true
+      },
+      {
+        "click": ".ritual-deck button:nth-child(2)",
+        "selected": true
+      },
+      {
+        "click": ".ritual-deck button:nth-child(3)",
+        "selected": true
+      },
+      {
+        "click": "#spread-entry button.gold"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-fool.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:49,73",
+    "ready": "#spread-result .flip-front",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/#daily-result",
+      "/cards/:slug",
+      "/day",
+      "/day-card",
+      "/spread"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1940-fr",
+    "rowId": "sources-1940",
+    "width": 1440,
+    "lang": "fr",
+    "kind": null,
+    "pending": "#spread-result .flip-front",
+    "image": true
+  },
+  {
+    "source": "reveal-face",
+    "class": "interaction",
+    "route": "/spread",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "click": "#spread-entry button.gold"
+      },
+      {
+        "click": ".ritual-deck button:nth-child(1)",
+        "selected": true
+      },
+      {
+        "click": ".ritual-deck button:nth-child(2)",
+        "selected": true
+      },
+      {
+        "click": ".ritual-deck button:nth-child(3)",
+        "selected": true
+      },
+      {
+        "click": "#spread-entry button.gold"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-fool.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:49,73",
+    "ready": "#spread-result .flip-front",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/#daily-result",
+      "/cards/:slug",
+      "/day",
+      "/day-card",
+      "/spread"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1940-de",
+    "rowId": "sources-1940",
+    "width": 1440,
+    "lang": "de",
+    "kind": null,
+    "pending": "#spread-result .flip-front",
+    "image": true
+  },
+  {
+    "source": "reveal-face",
+    "class": "interaction",
+    "route": "/day",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "fill": "#day-summary",
+        "value": "A calm day at the library."
+      },
+      {
+        "click": "#day-entry button.gold"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-fool.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:49,73",
+    "ready": "#day-result .flip-front",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/#daily-result",
+      "/cards/:slug",
+      "/day",
+      "/day-card",
+      "/spread"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1944-zh",
+    "rowId": "sources-1944",
+    "width": 390,
+    "lang": "zh",
+    "kind": null,
+    "pending": "#day-result .flip-front",
+    "image": true
+  },
+  {
+    "source": "reveal-face",
+    "class": "interaction",
+    "route": "/day",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "fill": "#day-summary",
+        "value": "A calm day at the library."
+      },
+      {
+        "click": "#day-entry button.gold"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-fool.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:49,73",
+    "ready": "#day-result .flip-front",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/#daily-result",
+      "/cards/:slug",
+      "/day",
+      "/day-card",
+      "/spread"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1944-en",
+    "rowId": "sources-1944",
+    "width": 390,
+    "lang": "en",
+    "kind": null,
+    "pending": "#day-result .flip-front",
+    "image": true
+  },
+  {
+    "source": "reveal-face",
+    "class": "interaction",
+    "route": "/day",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "fill": "#day-summary",
+        "value": "A calm day at the library."
+      },
+      {
+        "click": "#day-entry button.gold"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-fool.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:49,73",
+    "ready": "#day-result .flip-front",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/#daily-result",
+      "/cards/:slug",
+      "/day",
+      "/day-card",
+      "/spread"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1944-ja",
+    "rowId": "sources-1944",
+    "width": 390,
+    "lang": "ja",
+    "kind": null,
+    "pending": "#day-result .flip-front",
+    "image": true
+  },
+  {
+    "source": "reveal-face",
+    "class": "interaction",
+    "route": "/day",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "fill": "#day-summary",
+        "value": "A calm day at the library."
+      },
+      {
+        "click": "#day-entry button.gold"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-fool.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:49,73",
+    "ready": "#day-result .flip-front",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/#daily-result",
+      "/cards/:slug",
+      "/day",
+      "/day-card",
+      "/spread"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1944-ko",
+    "rowId": "sources-1944",
+    "width": 390,
+    "lang": "ko",
+    "kind": null,
+    "pending": "#day-result .flip-front",
+    "image": true
+  },
+  {
+    "source": "reveal-face",
+    "class": "interaction",
+    "route": "/day",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "fill": "#day-summary",
+        "value": "A calm day at the library."
+      },
+      {
+        "click": "#day-entry button.gold"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-fool.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:49,73",
+    "ready": "#day-result .flip-front",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/#daily-result",
+      "/cards/:slug",
+      "/day",
+      "/day-card",
+      "/spread"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1944-es",
+    "rowId": "sources-1944",
+    "width": 390,
+    "lang": "es",
+    "kind": null,
+    "pending": "#day-result .flip-front",
+    "image": true
+  },
+  {
+    "source": "reveal-face",
+    "class": "interaction",
+    "route": "/day",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "fill": "#day-summary",
+        "value": "A calm day at the library."
+      },
+      {
+        "click": "#day-entry button.gold"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-fool.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:49,73",
+    "ready": "#day-result .flip-front",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/#daily-result",
+      "/cards/:slug",
+      "/day",
+      "/day-card",
+      "/spread"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1944-fr",
+    "rowId": "sources-1944",
+    "width": 390,
+    "lang": "fr",
+    "kind": null,
+    "pending": "#day-result .flip-front",
+    "image": true
+  },
+  {
+    "source": "reveal-face",
+    "class": "interaction",
+    "route": "/day",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "fill": "#day-summary",
+        "value": "A calm day at the library."
+      },
+      {
+        "click": "#day-entry button.gold"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-fool.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:49,73",
+    "ready": "#day-result .flip-front",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/#daily-result",
+      "/cards/:slug",
+      "/day",
+      "/day-card",
+      "/spread"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1944-de",
+    "rowId": "sources-1944",
+    "width": 390,
+    "lang": "de",
+    "kind": null,
+    "pending": "#day-result .flip-front",
+    "image": true
+  },
+  {
+    "source": "reveal-face",
+    "class": "interaction",
+    "route": "/day",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "fill": "#day-summary",
+        "value": "A calm day at the library."
+      },
+      {
+        "click": "#day-entry button.gold"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-fool.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:49,73",
+    "ready": "#day-result .flip-front",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/#daily-result",
+      "/cards/:slug",
+      "/day",
+      "/day-card",
+      "/spread"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1948-zh",
+    "rowId": "sources-1948",
+    "width": 1440,
+    "lang": "zh",
+    "kind": null,
+    "pending": "#day-result .flip-front",
+    "image": true
+  },
+  {
+    "source": "reveal-face",
+    "class": "interaction",
+    "route": "/day",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "fill": "#day-summary",
+        "value": "A calm day at the library."
+      },
+      {
+        "click": "#day-entry button.gold"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-fool.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:49,73",
+    "ready": "#day-result .flip-front",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/#daily-result",
+      "/cards/:slug",
+      "/day",
+      "/day-card",
+      "/spread"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1948-en",
+    "rowId": "sources-1948",
+    "width": 1440,
+    "lang": "en",
+    "kind": null,
+    "pending": "#day-result .flip-front",
+    "image": true
+  },
+  {
+    "source": "reveal-face",
+    "class": "interaction",
+    "route": "/day",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "fill": "#day-summary",
+        "value": "A calm day at the library."
+      },
+      {
+        "click": "#day-entry button.gold"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-fool.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:49,73",
+    "ready": "#day-result .flip-front",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/#daily-result",
+      "/cards/:slug",
+      "/day",
+      "/day-card",
+      "/spread"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1948-ja",
+    "rowId": "sources-1948",
+    "width": 1440,
+    "lang": "ja",
+    "kind": null,
+    "pending": "#day-result .flip-front",
+    "image": true
+  },
+  {
+    "source": "reveal-face",
+    "class": "interaction",
+    "route": "/day",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "fill": "#day-summary",
+        "value": "A calm day at the library."
+      },
+      {
+        "click": "#day-entry button.gold"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-fool.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:49,73",
+    "ready": "#day-result .flip-front",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/#daily-result",
+      "/cards/:slug",
+      "/day",
+      "/day-card",
+      "/spread"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1948-ko",
+    "rowId": "sources-1948",
+    "width": 1440,
+    "lang": "ko",
+    "kind": null,
+    "pending": "#day-result .flip-front",
+    "image": true
+  },
+  {
+    "source": "reveal-face",
+    "class": "interaction",
+    "route": "/day",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "fill": "#day-summary",
+        "value": "A calm day at the library."
+      },
+      {
+        "click": "#day-entry button.gold"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-fool.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:49,73",
+    "ready": "#day-result .flip-front",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/#daily-result",
+      "/cards/:slug",
+      "/day",
+      "/day-card",
+      "/spread"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1948-es",
+    "rowId": "sources-1948",
+    "width": 1440,
+    "lang": "es",
+    "kind": null,
+    "pending": "#day-result .flip-front",
+    "image": true
+  },
+  {
+    "source": "reveal-face",
+    "class": "interaction",
+    "route": "/day",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "fill": "#day-summary",
+        "value": "A calm day at the library."
+      },
+      {
+        "click": "#day-entry button.gold"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-fool.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:49,73",
+    "ready": "#day-result .flip-front",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/#daily-result",
+      "/cards/:slug",
+      "/day",
+      "/day-card",
+      "/spread"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1948-fr",
+    "rowId": "sources-1948",
+    "width": 1440,
+    "lang": "fr",
+    "kind": null,
+    "pending": "#day-result .flip-front",
+    "image": true
+  },
+  {
+    "source": "reveal-face",
+    "class": "interaction",
+    "route": "/day",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "fill": "#day-summary",
+        "value": "A calm day at the library."
+      },
+      {
+        "click": "#day-entry button.gold"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-fool.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:49,73",
+    "ready": "#day-result .flip-front",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/#daily-result",
+      "/cards/:slug",
+      "/day",
+      "/day-card",
+      "/spread"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1948-de",
+    "rowId": "sources-1948",
+    "width": 1440,
+    "lang": "de",
+    "kind": null,
+    "pending": "#day-result .flip-front",
+    "image": true
+  },
+  {
+    "source": "reveal-face",
+    "class": "interaction",
+    "route": "/cards/the-fool",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "wait": ".detail-art .flip-front"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-fool.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:49,73",
+    "ready": ".detail-art .flip-front",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/#daily-result",
+      "/cards/:slug",
+      "/day",
+      "/day-card",
+      "/spread"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1952-zh",
+    "rowId": "sources-1952",
+    "width": 390,
+    "lang": "zh",
+    "kind": null,
+    "pending": ".detail-art .flip-front",
+    "image": true
+  },
+  {
+    "source": "reveal-face",
+    "class": "interaction",
+    "route": "/cards/the-fool",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "wait": ".detail-art .flip-front"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-fool.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:49,73",
+    "ready": ".detail-art .flip-front",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/#daily-result",
+      "/cards/:slug",
+      "/day",
+      "/day-card",
+      "/spread"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1952-en",
+    "rowId": "sources-1952",
+    "width": 390,
+    "lang": "en",
+    "kind": null,
+    "pending": ".detail-art .flip-front",
+    "image": true
+  },
+  {
+    "source": "reveal-face",
+    "class": "interaction",
+    "route": "/cards/the-fool",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "wait": ".detail-art .flip-front"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-fool.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:49,73",
+    "ready": ".detail-art .flip-front",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/#daily-result",
+      "/cards/:slug",
+      "/day",
+      "/day-card",
+      "/spread"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1952-ja",
+    "rowId": "sources-1952",
+    "width": 390,
+    "lang": "ja",
+    "kind": null,
+    "pending": ".detail-art .flip-front",
+    "image": true
+  },
+  {
+    "source": "reveal-face",
+    "class": "interaction",
+    "route": "/cards/the-fool",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "wait": ".detail-art .flip-front"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-fool.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:49,73",
+    "ready": ".detail-art .flip-front",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/#daily-result",
+      "/cards/:slug",
+      "/day",
+      "/day-card",
+      "/spread"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1952-ko",
+    "rowId": "sources-1952",
+    "width": 390,
+    "lang": "ko",
+    "kind": null,
+    "pending": ".detail-art .flip-front",
+    "image": true
+  },
+  {
+    "source": "reveal-face",
+    "class": "interaction",
+    "route": "/cards/the-fool",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "wait": ".detail-art .flip-front"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-fool.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:49,73",
+    "ready": ".detail-art .flip-front",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/#daily-result",
+      "/cards/:slug",
+      "/day",
+      "/day-card",
+      "/spread"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1952-es",
+    "rowId": "sources-1952",
+    "width": 390,
+    "lang": "es",
+    "kind": null,
+    "pending": ".detail-art .flip-front",
+    "image": true
+  },
+  {
+    "source": "reveal-face",
+    "class": "interaction",
+    "route": "/cards/the-fool",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "wait": ".detail-art .flip-front"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-fool.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:49,73",
+    "ready": ".detail-art .flip-front",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/#daily-result",
+      "/cards/:slug",
+      "/day",
+      "/day-card",
+      "/spread"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1952-fr",
+    "rowId": "sources-1952",
+    "width": 390,
+    "lang": "fr",
+    "kind": null,
+    "pending": ".detail-art .flip-front",
+    "image": true
+  },
+  {
+    "source": "reveal-face",
+    "class": "interaction",
+    "route": "/cards/the-fool",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "wait": ".detail-art .flip-front"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-fool.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:49,73",
+    "ready": ".detail-art .flip-front",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/#daily-result",
+      "/cards/:slug",
+      "/day",
+      "/day-card",
+      "/spread"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1952-de",
+    "rowId": "sources-1952",
+    "width": 390,
+    "lang": "de",
+    "kind": null,
+    "pending": ".detail-art .flip-front",
+    "image": true
+  },
+  {
+    "source": "reveal-face",
+    "class": "interaction",
+    "route": "/cards/the-fool",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "wait": ".detail-art .flip-front"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-fool.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:49,73",
+    "ready": ".detail-art .flip-front",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/#daily-result",
+      "/cards/:slug",
+      "/day",
+      "/day-card",
+      "/spread"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1956-zh",
+    "rowId": "sources-1956",
+    "width": 1440,
+    "lang": "zh",
+    "kind": null,
+    "pending": ".detail-art .flip-front",
+    "image": true
+  },
+  {
+    "source": "reveal-face",
+    "class": "interaction",
+    "route": "/cards/the-fool",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "wait": ".detail-art .flip-front"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-fool.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:49,73",
+    "ready": ".detail-art .flip-front",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/#daily-result",
+      "/cards/:slug",
+      "/day",
+      "/day-card",
+      "/spread"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1956-en",
+    "rowId": "sources-1956",
+    "width": 1440,
+    "lang": "en",
+    "kind": null,
+    "pending": ".detail-art .flip-front",
+    "image": true
+  },
+  {
+    "source": "reveal-face",
+    "class": "interaction",
+    "route": "/cards/the-fool",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "wait": ".detail-art .flip-front"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-fool.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:49,73",
+    "ready": ".detail-art .flip-front",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/#daily-result",
+      "/cards/:slug",
+      "/day",
+      "/day-card",
+      "/spread"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1956-ja",
+    "rowId": "sources-1956",
+    "width": 1440,
+    "lang": "ja",
+    "kind": null,
+    "pending": ".detail-art .flip-front",
+    "image": true
+  },
+  {
+    "source": "reveal-face",
+    "class": "interaction",
+    "route": "/cards/the-fool",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "wait": ".detail-art .flip-front"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-fool.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:49,73",
+    "ready": ".detail-art .flip-front",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/#daily-result",
+      "/cards/:slug",
+      "/day",
+      "/day-card",
+      "/spread"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1956-ko",
+    "rowId": "sources-1956",
+    "width": 1440,
+    "lang": "ko",
+    "kind": null,
+    "pending": ".detail-art .flip-front",
+    "image": true
+  },
+  {
+    "source": "reveal-face",
+    "class": "interaction",
+    "route": "/cards/the-fool",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "wait": ".detail-art .flip-front"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-fool.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:49,73",
+    "ready": ".detail-art .flip-front",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/#daily-result",
+      "/cards/:slug",
+      "/day",
+      "/day-card",
+      "/spread"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1956-es",
+    "rowId": "sources-1956",
+    "width": 1440,
+    "lang": "es",
+    "kind": null,
+    "pending": ".detail-art .flip-front",
+    "image": true
+  },
+  {
+    "source": "reveal-face",
+    "class": "interaction",
+    "route": "/cards/the-fool",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "wait": ".detail-art .flip-front"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-fool.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:49,73",
+    "ready": ".detail-art .flip-front",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/#daily-result",
+      "/cards/:slug",
+      "/day",
+      "/day-card",
+      "/spread"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1956-fr",
+    "rowId": "sources-1956",
+    "width": 1440,
+    "lang": "fr",
+    "kind": null,
+    "pending": ".detail-art .flip-front",
+    "image": true
+  },
+  {
+    "source": "reveal-face",
+    "class": "interaction",
+    "route": "/cards/the-fool",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "wait": ".detail-art .flip-front"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-fool.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:49,73",
+    "ready": ".detail-art .flip-front",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/#daily-result",
+      "/cards/:slug",
+      "/day",
+      "/day-card",
+      "/spread"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1956-de",
+    "rowId": "sources-1956",
+    "width": 1440,
+    "lang": "de",
+    "kind": null,
+    "pending": ".detail-art .flip-front",
+    "image": true
+  },
+  {
+    "source": "grid-face",
+    "class": "interaction",
+    "route": "/cards",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "scroll": ".cardgrid a[href^=\"/cards/the-magician?\"] img"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-magician.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:60,61",
+    "ready": ".cardgrid a[href^=\"/cards/the-magician?\"] img",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/cards",
+      "/cards/:slug"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1960-zh",
+    "rowId": "sources-1960",
+    "width": 390,
+    "lang": "zh",
+    "kind": null,
+    "pending": ".cardgrid a[href^=\"/cards/the-magician?\"] img",
+    "image": true
+  },
+  {
+    "source": "grid-face",
+    "class": "interaction",
+    "route": "/cards",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "scroll": ".cardgrid a[href^=\"/cards/the-magician?\"] img"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-magician.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:60,61",
+    "ready": ".cardgrid a[href^=\"/cards/the-magician?\"] img",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/cards",
+      "/cards/:slug"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1960-en",
+    "rowId": "sources-1960",
+    "width": 390,
+    "lang": "en",
+    "kind": null,
+    "pending": ".cardgrid a[href^=\"/cards/the-magician?\"] img",
+    "image": true
+  },
+  {
+    "source": "grid-face",
+    "class": "interaction",
+    "route": "/cards",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "scroll": ".cardgrid a[href^=\"/cards/the-magician?\"] img"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-magician.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:60,61",
+    "ready": ".cardgrid a[href^=\"/cards/the-magician?\"] img",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/cards",
+      "/cards/:slug"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1960-ja",
+    "rowId": "sources-1960",
+    "width": 390,
+    "lang": "ja",
+    "kind": null,
+    "pending": ".cardgrid a[href^=\"/cards/the-magician?\"] img",
+    "image": true
+  },
+  {
+    "source": "grid-face",
+    "class": "interaction",
+    "route": "/cards",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "scroll": ".cardgrid a[href^=\"/cards/the-magician?\"] img"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-magician.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:60,61",
+    "ready": ".cardgrid a[href^=\"/cards/the-magician?\"] img",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/cards",
+      "/cards/:slug"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1960-ko",
+    "rowId": "sources-1960",
+    "width": 390,
+    "lang": "ko",
+    "kind": null,
+    "pending": ".cardgrid a[href^=\"/cards/the-magician?\"] img",
+    "image": true
+  },
+  {
+    "source": "grid-face",
+    "class": "interaction",
+    "route": "/cards",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "scroll": ".cardgrid a[href^=\"/cards/the-magician?\"] img"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-magician.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:60,61",
+    "ready": ".cardgrid a[href^=\"/cards/the-magician?\"] img",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/cards",
+      "/cards/:slug"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1960-es",
+    "rowId": "sources-1960",
+    "width": 390,
+    "lang": "es",
+    "kind": null,
+    "pending": ".cardgrid a[href^=\"/cards/the-magician?\"] img",
+    "image": true
+  },
+  {
+    "source": "grid-face",
+    "class": "interaction",
+    "route": "/cards",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "scroll": ".cardgrid a[href^=\"/cards/the-magician?\"] img"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-magician.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:60,61",
+    "ready": ".cardgrid a[href^=\"/cards/the-magician?\"] img",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/cards",
+      "/cards/:slug"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1960-fr",
+    "rowId": "sources-1960",
+    "width": 390,
+    "lang": "fr",
+    "kind": null,
+    "pending": ".cardgrid a[href^=\"/cards/the-magician?\"] img",
+    "image": true
+  },
+  {
+    "source": "grid-face",
+    "class": "interaction",
+    "route": "/cards",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "scroll": ".cardgrid a[href^=\"/cards/the-magician?\"] img"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-magician.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:60,61",
+    "ready": ".cardgrid a[href^=\"/cards/the-magician?\"] img",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/cards",
+      "/cards/:slug"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1960-de",
+    "rowId": "sources-1960",
+    "width": 390,
+    "lang": "de",
+    "kind": null,
+    "pending": ".cardgrid a[href^=\"/cards/the-magician?\"] img",
+    "image": true
+  },
+  {
+    "source": "grid-face",
+    "class": "interaction",
+    "route": "/cards",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "scroll": ".cardgrid a[href^=\"/cards/the-magician?\"] img"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-magician.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:60,61",
+    "ready": ".cardgrid a[href^=\"/cards/the-magician?\"] img",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/cards",
+      "/cards/:slug"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1964-zh",
+    "rowId": "sources-1964",
+    "width": 1440,
+    "lang": "zh",
+    "kind": null,
+    "pending": ".cardgrid a[href^=\"/cards/the-magician?\"] img",
+    "image": true
+  },
+  {
+    "source": "grid-face",
+    "class": "interaction",
+    "route": "/cards",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "scroll": ".cardgrid a[href^=\"/cards/the-magician?\"] img"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-magician.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:60,61",
+    "ready": ".cardgrid a[href^=\"/cards/the-magician?\"] img",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/cards",
+      "/cards/:slug"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1964-en",
+    "rowId": "sources-1964",
+    "width": 1440,
+    "lang": "en",
+    "kind": null,
+    "pending": ".cardgrid a[href^=\"/cards/the-magician?\"] img",
+    "image": true
+  },
+  {
+    "source": "grid-face",
+    "class": "interaction",
+    "route": "/cards",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "scroll": ".cardgrid a[href^=\"/cards/the-magician?\"] img"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-magician.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:60,61",
+    "ready": ".cardgrid a[href^=\"/cards/the-magician?\"] img",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/cards",
+      "/cards/:slug"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1964-ja",
+    "rowId": "sources-1964",
+    "width": 1440,
+    "lang": "ja",
+    "kind": null,
+    "pending": ".cardgrid a[href^=\"/cards/the-magician?\"] img",
+    "image": true
+  },
+  {
+    "source": "grid-face",
+    "class": "interaction",
+    "route": "/cards",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "scroll": ".cardgrid a[href^=\"/cards/the-magician?\"] img"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-magician.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:60,61",
+    "ready": ".cardgrid a[href^=\"/cards/the-magician?\"] img",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/cards",
+      "/cards/:slug"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1964-ko",
+    "rowId": "sources-1964",
+    "width": 1440,
+    "lang": "ko",
+    "kind": null,
+    "pending": ".cardgrid a[href^=\"/cards/the-magician?\"] img",
+    "image": true
+  },
+  {
+    "source": "grid-face",
+    "class": "interaction",
+    "route": "/cards",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "scroll": ".cardgrid a[href^=\"/cards/the-magician?\"] img"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-magician.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:60,61",
+    "ready": ".cardgrid a[href^=\"/cards/the-magician?\"] img",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/cards",
+      "/cards/:slug"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1964-es",
+    "rowId": "sources-1964",
+    "width": 1440,
+    "lang": "es",
+    "kind": null,
+    "pending": ".cardgrid a[href^=\"/cards/the-magician?\"] img",
+    "image": true
+  },
+  {
+    "source": "grid-face",
+    "class": "interaction",
+    "route": "/cards",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "scroll": ".cardgrid a[href^=\"/cards/the-magician?\"] img"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-magician.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:60,61",
+    "ready": ".cardgrid a[href^=\"/cards/the-magician?\"] img",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/cards",
+      "/cards/:slug"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1964-fr",
+    "rowId": "sources-1964",
+    "width": 1440,
+    "lang": "fr",
+    "kind": null,
+    "pending": ".cardgrid a[href^=\"/cards/the-magician?\"] img",
+    "image": true
+  },
+  {
+    "source": "grid-face",
+    "class": "interaction",
+    "route": "/cards",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "scroll": ".cardgrid a[href^=\"/cards/the-magician?\"] img"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-magician.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:60,61",
+    "ready": ".cardgrid a[href^=\"/cards/the-magician?\"] img",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/cards",
+      "/cards/:slug"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1964-de",
+    "rowId": "sources-1964",
+    "width": 1440,
+    "lang": "de",
+    "kind": null,
+    "pending": ".cardgrid a[href^=\"/cards/the-magician?\"] img",
+    "image": true
+  },
+  {
+    "source": "grid-face",
+    "class": "interaction",
+    "route": "/cards/the-fool",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "scroll": ".cardgrid a[href^=\"/cards/the-magician?\"] img"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-magician.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:60,61; related grid selects first same-rarity card different from current slug",
+    "ready": ".cardgrid a[href^=\"/cards/the-magician?\"] img",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/cards",
+      "/cards/:slug"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1968-zh",
+    "rowId": "sources-1968",
+    "width": 390,
+    "lang": "zh",
+    "kind": null,
+    "pending": ".cardgrid a[href^=\"/cards/the-magician?\"] img",
+    "image": true
+  },
+  {
+    "source": "grid-face",
+    "class": "interaction",
+    "route": "/cards/the-fool",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "scroll": ".cardgrid a[href^=\"/cards/the-magician?\"] img"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-magician.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:60,61; related grid selects first same-rarity card different from current slug",
+    "ready": ".cardgrid a[href^=\"/cards/the-magician?\"] img",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/cards",
+      "/cards/:slug"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1968-en",
+    "rowId": "sources-1968",
+    "width": 390,
+    "lang": "en",
+    "kind": null,
+    "pending": ".cardgrid a[href^=\"/cards/the-magician?\"] img",
+    "image": true
+  },
+  {
+    "source": "grid-face",
+    "class": "interaction",
+    "route": "/cards/the-fool",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "scroll": ".cardgrid a[href^=\"/cards/the-magician?\"] img"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-magician.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:60,61; related grid selects first same-rarity card different from current slug",
+    "ready": ".cardgrid a[href^=\"/cards/the-magician?\"] img",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/cards",
+      "/cards/:slug"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1968-ja",
+    "rowId": "sources-1968",
+    "width": 390,
+    "lang": "ja",
+    "kind": null,
+    "pending": ".cardgrid a[href^=\"/cards/the-magician?\"] img",
+    "image": true
+  },
+  {
+    "source": "grid-face",
+    "class": "interaction",
+    "route": "/cards/the-fool",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "scroll": ".cardgrid a[href^=\"/cards/the-magician?\"] img"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-magician.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:60,61; related grid selects first same-rarity card different from current slug",
+    "ready": ".cardgrid a[href^=\"/cards/the-magician?\"] img",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/cards",
+      "/cards/:slug"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1968-ko",
+    "rowId": "sources-1968",
+    "width": 390,
+    "lang": "ko",
+    "kind": null,
+    "pending": ".cardgrid a[href^=\"/cards/the-magician?\"] img",
+    "image": true
+  },
+  {
+    "source": "grid-face",
+    "class": "interaction",
+    "route": "/cards/the-fool",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "scroll": ".cardgrid a[href^=\"/cards/the-magician?\"] img"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-magician.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:60,61; related grid selects first same-rarity card different from current slug",
+    "ready": ".cardgrid a[href^=\"/cards/the-magician?\"] img",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/cards",
+      "/cards/:slug"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1968-es",
+    "rowId": "sources-1968",
+    "width": 390,
+    "lang": "es",
+    "kind": null,
+    "pending": ".cardgrid a[href^=\"/cards/the-magician?\"] img",
+    "image": true
+  },
+  {
+    "source": "grid-face",
+    "class": "interaction",
+    "route": "/cards/the-fool",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "scroll": ".cardgrid a[href^=\"/cards/the-magician?\"] img"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-magician.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:60,61; related grid selects first same-rarity card different from current slug",
+    "ready": ".cardgrid a[href^=\"/cards/the-magician?\"] img",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/cards",
+      "/cards/:slug"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1968-fr",
+    "rowId": "sources-1968",
+    "width": 390,
+    "lang": "fr",
+    "kind": null,
+    "pending": ".cardgrid a[href^=\"/cards/the-magician?\"] img",
+    "image": true
+  },
+  {
+    "source": "grid-face",
+    "class": "interaction",
+    "route": "/cards/the-fool",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "scroll": ".cardgrid a[href^=\"/cards/the-magician?\"] img"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-magician.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:60,61; related grid selects first same-rarity card different from current slug",
+    "ready": ".cardgrid a[href^=\"/cards/the-magician?\"] img",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/cards",
+      "/cards/:slug"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1968-de",
+    "rowId": "sources-1968",
+    "width": 390,
+    "lang": "de",
+    "kind": null,
+    "pending": ".cardgrid a[href^=\"/cards/the-magician?\"] img",
+    "image": true
+  },
+  {
+    "source": "grid-face",
+    "class": "interaction",
+    "route": "/cards/the-fool",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "scroll": ".cardgrid a[href^=\"/cards/the-magician?\"] img"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-magician.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:60,61; related grid selects first same-rarity card different from current slug",
+    "ready": ".cardgrid a[href^=\"/cards/the-magician?\"] img",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/cards",
+      "/cards/:slug"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1972-zh",
+    "rowId": "sources-1972",
+    "width": 1440,
+    "lang": "zh",
+    "kind": null,
+    "pending": ".cardgrid a[href^=\"/cards/the-magician?\"] img",
+    "image": true
+  },
+  {
+    "source": "grid-face",
+    "class": "interaction",
+    "route": "/cards/the-fool",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "scroll": ".cardgrid a[href^=\"/cards/the-magician?\"] img"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-magician.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:60,61; related grid selects first same-rarity card different from current slug",
+    "ready": ".cardgrid a[href^=\"/cards/the-magician?\"] img",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/cards",
+      "/cards/:slug"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1972-en",
+    "rowId": "sources-1972",
+    "width": 1440,
+    "lang": "en",
+    "kind": null,
+    "pending": ".cardgrid a[href^=\"/cards/the-magician?\"] img",
+    "image": true
+  },
+  {
+    "source": "grid-face",
+    "class": "interaction",
+    "route": "/cards/the-fool",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "scroll": ".cardgrid a[href^=\"/cards/the-magician?\"] img"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-magician.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:60,61; related grid selects first same-rarity card different from current slug",
+    "ready": ".cardgrid a[href^=\"/cards/the-magician?\"] img",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/cards",
+      "/cards/:slug"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1972-ja",
+    "rowId": "sources-1972",
+    "width": 1440,
+    "lang": "ja",
+    "kind": null,
+    "pending": ".cardgrid a[href^=\"/cards/the-magician?\"] img",
+    "image": true
+  },
+  {
+    "source": "grid-face",
+    "class": "interaction",
+    "route": "/cards/the-fool",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "scroll": ".cardgrid a[href^=\"/cards/the-magician?\"] img"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-magician.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:60,61; related grid selects first same-rarity card different from current slug",
+    "ready": ".cardgrid a[href^=\"/cards/the-magician?\"] img",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/cards",
+      "/cards/:slug"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1972-ko",
+    "rowId": "sources-1972",
+    "width": 1440,
+    "lang": "ko",
+    "kind": null,
+    "pending": ".cardgrid a[href^=\"/cards/the-magician?\"] img",
+    "image": true
+  },
+  {
+    "source": "grid-face",
+    "class": "interaction",
+    "route": "/cards/the-fool",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "scroll": ".cardgrid a[href^=\"/cards/the-magician?\"] img"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-magician.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:60,61; related grid selects first same-rarity card different from current slug",
+    "ready": ".cardgrid a[href^=\"/cards/the-magician?\"] img",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/cards",
+      "/cards/:slug"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1972-es",
+    "rowId": "sources-1972",
+    "width": 1440,
+    "lang": "es",
+    "kind": null,
+    "pending": ".cardgrid a[href^=\"/cards/the-magician?\"] img",
+    "image": true
+  },
+  {
+    "source": "grid-face",
+    "class": "interaction",
+    "route": "/cards/the-fool",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "scroll": ".cardgrid a[href^=\"/cards/the-magician?\"] img"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-magician.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:60,61; related grid selects first same-rarity card different from current slug",
+    "ready": ".cardgrid a[href^=\"/cards/the-magician?\"] img",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/cards",
+      "/cards/:slug"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1972-fr",
+    "rowId": "sources-1972",
+    "width": 1440,
+    "lang": "fr",
+    "kind": null,
+    "pending": ".cardgrid a[href^=\"/cards/the-magician?\"] img",
+    "image": true
+  },
+  {
+    "source": "grid-face",
+    "class": "interaction",
+    "route": "/cards/the-fool",
+    "state": "guest",
+    "localStorage": {
+      "age_ok": "1"
+    },
+    "sessionStorage": {},
+    "action": [
+      {
+        "scroll": ".cardgrid a[href^=\"/cards/the-magician?\"] img"
+      }
+    ],
+    "targetMatcher": {
+      "path": "/assets/cards/the-magician.webp",
+      "method": "GET",
+      "resourceType": "image"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:60,61; related grid selects first same-rarity card different from current slug",
+    "ready": ".cardgrid a[href^=\"/cards/the-magician?\"] img",
+    "note": "Per-route action/fixture still requires network verification; do not infer PASS or N/A from source name.",
+    "mappedRoutes": [
+      "/cards",
+      "/cards/:slug"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "UI action or explicit state observation precedes matching",
+    "id": "sources-1972-de",
+    "rowId": "sources-1972",
+    "width": 1440,
+    "lang": "de",
+    "kind": null,
+    "pending": ".cardgrid a[href^=\"/cards/the-magician?\"] img",
+    "image": true
+  },
+  {
+    "source": "home-recent",
+    "class": "load-api",
+    "route": "/",
+    "state": "user",
+    "localStorage": {
+      "age_ok": "1",
+      "access_token": "b-fixture-valid"
+    },
+    "sessionStorage": {},
+    "action": null,
+    "targetMatcher": {
+      "path": "/api/me/collection/cards",
+      "method": "GET",
+      "resourceType": "fetch"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:64,70",
+    "pending": ".ritual-status",
+    "ready": ".ritual-status",
+    "note": "Home preview fetches collection cards, not history records",
+    "mappedRoutes": [
+      "/"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "mount/load effect or document request",
+    "id": "sources-1976-zh",
+    "rowId": "sources-1976",
+    "width": 390,
+    "lang": "zh",
+    "kind": null,
+    "sameGeometrySlot": true
+  },
+  {
+    "source": "home-recent",
+    "class": "load-api",
+    "route": "/",
+    "state": "user",
+    "localStorage": {
+      "age_ok": "1",
+      "access_token": "b-fixture-valid"
+    },
+    "sessionStorage": {},
+    "action": null,
+    "targetMatcher": {
+      "path": "/api/me/collection/cards",
+      "method": "GET",
+      "resourceType": "fetch"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:64,70",
+    "pending": ".ritual-status",
+    "ready": ".ritual-status",
+    "note": "Home preview fetches collection cards, not history records",
+    "mappedRoutes": [
+      "/"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "mount/load effect or document request",
+    "id": "sources-1976-en",
+    "rowId": "sources-1976",
+    "width": 390,
+    "lang": "en",
+    "kind": null,
+    "sameGeometrySlot": true
+  },
+  {
+    "source": "home-recent",
+    "class": "load-api",
+    "route": "/",
+    "state": "user",
+    "localStorage": {
+      "age_ok": "1",
+      "access_token": "b-fixture-valid"
+    },
+    "sessionStorage": {},
+    "action": null,
+    "targetMatcher": {
+      "path": "/api/me/collection/cards",
+      "method": "GET",
+      "resourceType": "fetch"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:64,70",
+    "pending": ".ritual-status",
+    "ready": ".ritual-status",
+    "note": "Home preview fetches collection cards, not history records",
+    "mappedRoutes": [
+      "/"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "mount/load effect or document request",
+    "id": "sources-1976-ja",
+    "rowId": "sources-1976",
+    "width": 390,
+    "lang": "ja",
+    "kind": null,
+    "sameGeometrySlot": true
+  },
+  {
+    "source": "home-recent",
+    "class": "load-api",
+    "route": "/",
+    "state": "user",
+    "localStorage": {
+      "age_ok": "1",
+      "access_token": "b-fixture-valid"
+    },
+    "sessionStorage": {},
+    "action": null,
+    "targetMatcher": {
+      "path": "/api/me/collection/cards",
+      "method": "GET",
+      "resourceType": "fetch"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:64,70",
+    "pending": ".ritual-status",
+    "ready": ".ritual-status",
+    "note": "Home preview fetches collection cards, not history records",
+    "mappedRoutes": [
+      "/"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "mount/load effect or document request",
+    "id": "sources-1976-ko",
+    "rowId": "sources-1976",
+    "width": 390,
+    "lang": "ko",
+    "kind": null,
+    "sameGeometrySlot": true
+  },
+  {
+    "source": "home-recent",
+    "class": "load-api",
+    "route": "/",
+    "state": "user",
+    "localStorage": {
+      "age_ok": "1",
+      "access_token": "b-fixture-valid"
+    },
+    "sessionStorage": {},
+    "action": null,
+    "targetMatcher": {
+      "path": "/api/me/collection/cards",
+      "method": "GET",
+      "resourceType": "fetch"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:64,70",
+    "pending": ".ritual-status",
+    "ready": ".ritual-status",
+    "note": "Home preview fetches collection cards, not history records",
+    "mappedRoutes": [
+      "/"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "mount/load effect or document request",
+    "id": "sources-1976-es",
+    "rowId": "sources-1976",
+    "width": 390,
+    "lang": "es",
+    "kind": null,
+    "sameGeometrySlot": true
+  },
+  {
+    "source": "home-recent",
+    "class": "load-api",
+    "route": "/",
+    "state": "user",
+    "localStorage": {
+      "age_ok": "1",
+      "access_token": "b-fixture-valid"
+    },
+    "sessionStorage": {},
+    "action": null,
+    "targetMatcher": {
+      "path": "/api/me/collection/cards",
+      "method": "GET",
+      "resourceType": "fetch"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:64,70",
+    "pending": ".ritual-status",
+    "ready": ".ritual-status",
+    "note": "Home preview fetches collection cards, not history records",
+    "mappedRoutes": [
+      "/"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "mount/load effect or document request",
+    "id": "sources-1976-fr",
+    "rowId": "sources-1976",
+    "width": 390,
+    "lang": "fr",
+    "kind": null,
+    "sameGeometrySlot": true
+  },
+  {
+    "source": "home-recent",
+    "class": "load-api",
+    "route": "/",
+    "state": "user",
+    "localStorage": {
+      "age_ok": "1",
+      "access_token": "b-fixture-valid"
+    },
+    "sessionStorage": {},
+    "action": null,
+    "targetMatcher": {
+      "path": "/api/me/collection/cards",
+      "method": "GET",
+      "resourceType": "fetch"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:64,70",
+    "pending": ".ritual-status",
+    "ready": ".ritual-status",
+    "note": "Home preview fetches collection cards, not history records",
+    "mappedRoutes": [
+      "/"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "mount/load effect or document request",
+    "id": "sources-1976-de",
+    "rowId": "sources-1976",
+    "width": 390,
+    "lang": "de",
+    "kind": null,
+    "sameGeometrySlot": true
+  },
+  {
+    "source": "home-recent",
+    "class": "load-api",
+    "route": "/",
+    "state": "user",
+    "localStorage": {
+      "age_ok": "1",
+      "access_token": "b-fixture-valid"
+    },
+    "sessionStorage": {},
+    "action": null,
+    "targetMatcher": {
+      "path": "/api/me/collection/cards",
+      "method": "GET",
+      "resourceType": "fetch"
+    },
+    "delayMode": "hold-response",
+    "reference": "frontend/src/main.jsx:64,70",
+    "pending": ".ritual-status",
+    "ready": ".ritual-status",
+    "note": "Home preview fetches collection cards, not history records",
+    "mappedRoutes": [
+      "/"
+    ],
+    "validation": "ROUTE_EXECUTION_PENDING",
+    "triggerReason": "mount/load effect or document request",
+    "id": "sources-1980-zh",
+    "rowId": "sources-1980",
+    "width": 1440,
+    "lang": "zh",
+    "kind": null,
+    "sameGeometrySlot": true
+  }
+]
