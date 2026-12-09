@@ -1,0 +1,48 @@
+{
+  "titles": [
+    "Guía de significados del tarot",
+    "Guía del tarot diario",
+    "Cómo funciona",
+    "Acerca de Arcana Daily",
+    "Carta pública de hoy",
+    "Archivo público",
+    "Preguntas frecuentes",
+    "Probabilidades y metodología"
+  ],
+  "intro": [
+    "Explora 22 arcanos mayores y 56 menores. Los mayores abordan temas amplios; los cuatro palos, experiencias cotidianas. Las posiciones son perspectivas, no destinos fijos.",
+    "Busca un momento tranquilo y una pregunta sobre algo que puedas cambiar. Saca una carta, anota lo que encaja y elige una pequeña acción. No repitas buscando una respuesta preferida.",
+    "Elige una carta diaria, tres cartas o una carta personal del día. La IA puede equivocarse. La rareza es una mecánica de colección, no una medida de verdad. Consulta las probabilidades.",
+    "Arcana Daily ofrece una baraja pública y reflexión asistida por IA. El contenido público está separado del historial privado. No promete aciertos ni resultados médicos o financieros.",
+    "Bastos: iniciativa y creatividad. Copas: sentimientos y relaciones. Espadas: ideas y conflictos. Oros: recursos y trabajo práctico."
+  ],
+  "faq": [
+    {
+      "question": "¿El tarot predice el futuro?",
+      "answer": "No. Es entretenimiento y reflexión, no predicción ni sustituto del asesoramiento profesional."
+    },
+    {
+      "question": "¿Es mi lectura personal?",
+      "answer": "No. Solo utiliza la baraja pública y la fecha UTC, nunca preguntas privadas, lecturas ni cartas personales generadas."
+    }
+  ],
+  "labels": [
+    "Carta",
+    "Al derecho",
+    "Invertida",
+    "Rareza",
+    "Peso configurado",
+    "Probabilidad normalizada",
+    "Tirada base",
+    "Carta descubierta",
+    "Metodología",
+    "Intentos sin activación",
+    "Estándar",
+    "Pro",
+    "Foil"
+  ],
+  "method": [
+    "Los pesos se normalizan en el grupo elegible; los pesos base no suman uno. La garantía excluye niveles inferiores. Al completar las ocultas, su peso pasa a épica. La selección depende del conjunto y la afinidad temática, sin probabilidades fijas por carta.",
+    "Génesis es independiente y depende de los intentos sin activación. Los límites diarios y la elegibilidad pueden impedir la entrega. Foil también es independiente. Pagar no garantiza resultados."
+  ]
+}

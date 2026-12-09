@@ -1,0 +1,48 @@
+{
+  "titles": [
+    "Tarot-Bedeutungen im Überblick",
+    "Leitfaden zur Tageskarte",
+    "So funktioniert es",
+    "Über Arcana Daily",
+    "Öffentliche Tageskarte",
+    "Öffentliches Archiv",
+    "Häufige Fragen",
+    "Ziehchancen und Methode"
+  ],
+  "intro": [
+    "Entdecke 22 große und 56 kleine Arkana. Große Karten behandeln übergreifende Themen, die vier Farben den Alltag. Aufrecht und umgekehrt sind Blickwinkel, keine feststehenden Ergebnisse.",
+    "Wähle einen ruhigen Moment und eine Frage in deinem Einflussbereich. Ziehe eine Karte, notiere was passt und wähle einen kleinen Schritt. Ziehe nicht für eine gewünschte Antwort erneut.",
+    "Wähle Tageskarten, drei Karten oder eine persönliche Tageskarte. KI kann falschliegen. Seltenheit ist eine Sammelmechanik, kein Wahrheitsmaßstab. Lies vorher die Wahrscheinlichkeiten.",
+    "Arcana Daily bietet ein öffentliches Deck und KI-gestützte Reflexion. Öffentliche Inhalte und private Verläufe sind getrennt. Trefferquoten, Gesundheit und finanzielle Ergebnisse werden nicht zugesagt.",
+    "Stäbe: Initiative und Kreativität. Kelche: Gefühle und Beziehungen. Schwerter: Gedanken und Konflikte. Münzen: Ressourcen und praktische Arbeit."
+  ],
+  "faq": [
+    {
+      "question": "Sagt Tarot die Zukunft voraus?",
+      "answer": "Nein. Karten dienen Unterhaltung und Selbstreflexion, nicht Vorhersagen oder als Ersatz für fachlichen Rat."
+    },
+    {
+      "question": "Ist das meine persönliche Deutung?",
+      "answer": "Nein. Die Auswahl nutzt nur das öffentliche Deck und ein UTC-Datum, niemals private Fragen, Deutungen oder erzeugte persönliche Karten."
+    }
+  ],
+  "labels": [
+    "Karte",
+    "Aufrecht",
+    "Umgekehrt",
+    "Seltenheit",
+    "Konfiguriertes Gewicht",
+    "Normalisierte Chance",
+    "Basisziehung",
+    "Entdeckte Karte",
+    "Methode",
+    "Bisherige Fehlversuche",
+    "Standard",
+    "Pro",
+    "Foil"
+  ],
+  "method": [
+    "Gewichte werden im zulässigen Pool normalisiert; die Basis ergibt nicht eins. Die Garantie schließt niedrigere Stufen aus. Bei vollständiger verborgener Sammlung geht deren Gewicht an episch. Auswahl hängt auch vom Pool und Themen ab, nicht von festen Einzelkartenchancen.",
+    "Genesis ist separat und hängt von Fehlversuchen ab. Tageslimits und Berechtigung können die Vergabe verhindern. Foil ist ebenfalls separat. Zahlung garantiert kein Ergebnis."
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "titles": [
+    "Guide des significations du tarot",
+    "Guide du tarot quotidien",
+    "Fonctionnement",
+    "À propos d’Arcana Daily",
+    "Carte publique du jour",
+    "Archives publiques",
+    "Questions fréquentes",
+    "Probabilités et méthode"
+  ],
+  "intro": [
+    "Explorez 22 arcanes majeurs et 56 mineurs. Les majeurs abordent de grands thèmes, les quatre familles le quotidien. Endroit et envers sont des perspectives, pas des issues inévitables.",
+    "Choisissez un moment calme et une question sur laquelle agir. Tirez une carte, notez ce qui vous parle et retenez une petite action. Ne retirez pas pour obtenir la réponse souhaitée.",
+    "Choisissez une carte quotidienne, trois cartes ou une carte personnelle du jour. L’IA peut se tromper. La rareté relève de la collection, pas de la vérité. Consultez les probabilités.",
+    "Arcana Daily propose un jeu public et une réflexion assistée par IA. Les contenus publics sont distincts des historiques privés. Aucun taux de réussite ni résultat médical ou financier n’est promis.",
+    "Bâtons : initiative et créativité. Coupes : émotions et relations. Épées : idées et conflits. Deniers : ressources et travail concret."
+  ],
+  "faq": [
+    {
+      "question": "Le tarot prédit-il l’avenir ?",
+      "answer": "Non. Il invite au divertissement et à la réflexion, sans prédiction ni remplacement d’un conseil professionnel."
+    },
+    {
+      "question": "Est-ce mon tirage personnel ?",
+      "answer": "Non. La sélection utilise seulement le jeu public et la date UTC, jamais de question privée, de lecture ou de carte personnelle générée."
+    }
+  ],
+  "labels": [
+    "Carte",
+    "À l’endroit",
+    "À l’envers",
+    "Rareté",
+    "Poids configuré",
+    "Probabilité normalisée",
+    "Tirage de base",
+    "Carte découverte",
+    "Méthode",
+    "Échecs précédents",
+    "Standard",
+    "Pro",
+    "Foil"
+  ],
+  "method": [
+    "Les poids sont normalisés dans le groupe admissible ; les poids de base ne totalisent pas un. La garantie exclut les niveaux inférieurs. Une collection cachée complète transfère son poids vers épique. Le choix dépend du jeu et de la résonance, sans probabilité fixe par carte.",
+    "La genèse est distincte et dépend des échecs précédents. Les plafonds et conditions peuvent empêcher l’attribution. Le foil est aussi distinct. Payer ne garantit aucun résultat."
+  ]
+}

@@ -89,6 +89,7 @@ class Settings(BaseSettings):
 
     DODO_ENVIRONMENT: str = "test_mode"
     DODO_PRODUCT_ID: str = ""
+    DODO_TEST_RETURN_URL: str = ""
     BILLING_ENABLED: bool = False
 
     # v2.8 discovery and audit ledger. DISCOVERY_FORCE is test-only and must be false in production.

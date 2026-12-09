@@ -31,11 +31,17 @@ def test_privacy_schema_and_input():
 
 def test_frontend_guards_and_wiring():
     source = (Path(__file__).parents[1] / "frontend/src/main.jsx").read_text()
-    assert "if(!src||crisis||!localStorage.age_ok)return;shareEvent('share_click',crisis)" in source
-    assert source.count("shareEvent('share_image_download',crisis)") == 2
+    # v2.11 adds a duplicate-submit guard and loading feedback before telemetry.
+    share = source[source.index("async function share("):source.index("async function share(") + 700]
+    guard = "if(!src||crisis||!localStorage.age_ok||shareBusy)return;"
+    assert guard in share
+    assert share.index(guard) < share.index("shareEvent('share_click',crisis)")
+    # Daily/day/spread now share one export handler; one event per actual download.
+    assert "a.click();shareEvent('share_image_download',crisis)" in source
+    assert source.count("shareEvent('share_image_download',crisis)") == 1
     assert "{visitor_id:device,path:p,...landingUtm}" in source
     assert "if(crisis||!localStorage.age_ok)return" in source
-    mine = source[source.index("function Mine"):source.index("function Cards")]
+    mine = source[source.index("function Mine"):source.index("function Odds")]
     assert "if(!selected.image_url||!localStorage.age_ok)return;shareEvent('share_click',false)" in mine
     assert "a.click();shareEvent('share_image_download',false)" in mine
     copy = source[source.index("function CopyButton"):source.index("function Markdown")]

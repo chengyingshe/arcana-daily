@@ -52,5 +52,10 @@ class RedeemCodeOut(BaseModel):
     records: list[RedeemRecordOut] = []
 
 
+class UpdateRedeemCodeRequest(BaseModel):
+    credits: int = Field(..., gt=0, le=1000000)
+    max_uses: int = Field(..., gt=0, le=1000000)
+
+
 class SetCodeActiveRequest(BaseModel):
     is_active: bool

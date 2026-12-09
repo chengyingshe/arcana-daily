@@ -10,6 +10,14 @@ os.environ.setdefault("DATA_DIR", "/tmp/tarot-test-data")
 
 from app import tarot_api
 
+@pytest.fixture(autouse=True)
+def isolate_classifier_configuration(monkeypatch):
+    # Mock transports still enter the classifier with configured credentials.
+    # Any unmocked classifier in this suite is confined to a closed loopback port.
+    monkeypatch.setattr(tarot_api, "AI_KEY", "local-test-placeholder")
+    monkeypatch.setattr(tarot_api, "BASE", "http://127.0.0.1:1/v1")
+
+
 
 class Request:
     def __init__(self, authorization: str | None = None):

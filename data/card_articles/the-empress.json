@@ -1,0 +1,267 @@
+{
+  "schema_version": 1,
+  "slug": "the-empress",
+  "source_sha256": "abd5bb1b28788b680af350533d5643c42c2481ea7304e80b5963a9673c6c20a3",
+  "languages": {
+    "en": {
+      "title": "The Empress Meaning",
+      "sections": {
+        "overview": {
+          "heading": "The Empress Overview",
+          "body": "The Empress, Major Arcana III, represents the power that helps life, art, relationships, and practical plans develop. Unlike a Minor Arcana card focused on one everyday domain, she describes a broad creative principle: growth becomes possible when inspiration receives time, attention, and suitable conditions. Her abundance is not merely material excess. It may appear as emotional availability, physical comfort, artistic confidence, hospitality, or the patience to cultivate something gradually. The card asks what you are nourishing, whether your surroundings support that work, and whether you can receive care as readily as you offer it."
+        },
+        "upright": {
+          "heading": "The Empress Upright Meaning",
+          "body": "Upright, The Empress favors nurture, creativity, receptivity, and embodied enjoyment. She may describe a period when steady care produces visible development: a draft becomes a finished work, a household becomes more welcoming, or a tentative connection gains trust through consistent attention. Her approach is gentle but not passive. Gardening, cooking, designing, mentoring, and building restorative routines all express her active form of care. She also encourages pleasure without needless guilt, especially when comfort renews your capacity to create. Ask what needs warmth and patience rather than pressure, and what resources would let it flourish."
+        },
+        "reversed": {
+          "heading": "The Empress Reversed Meaning",
+          "body": "Reversed, The Empress does not automatically signify barrenness or the loss of everything good. More often, her nurturing energy is blocked, uneven, or exhausted. You may be giving attention to everyone else while postponing food, rest, privacy, or creative time, or you may find it difficult to accept help without feeling indebted. At another extreme, comfort can become avoidance, overprotection can restrict independence, and perfectionism can smother a project before it develops naturally. A useful response is modest replenishment: protect an hour, simplify one obligation, accept practical support, or revive a neglected creative practice without demanding immediate results."
+        },
+        "love": {
+          "heading": "The Empress in Love and Relationships",
+          "body": "For singles, The Empress emphasizes becoming available for connection through self-respect, warmth, and participation in environments that genuinely feel nourishing. It supports meeting people through creative, social, culinary, or nature-centered activities, but it cannot establish what another person feels. Notice whether attraction is accompanied by mutual effort rather than slipping into the role of caretaker. For partners, the card favors affection expressed concretely through touch, shared meals, attentive listening, and a comfortable home rhythm. Reversed, it can expose unequal emotional labor, possessiveness disguised as care, or neglected intimacy. Discuss needs directly and redistribute care instead of expecting one person to sustain the relationship alone."
+        },
+        "career": {
+          "heading": "The Empress in Career and Work",
+          "body": "At work, The Empress supports projects that require cultivation: developing a brand identity, shaping a welcoming customer experience, teaching, editing, designing, or helping a team grow into its abilities. Progress may come through improving conditions rather than demanding more output from depleted people. Her leadership style provides resources, useful feedback, and enough freedom for ideas to mature. Reversed, she can indicate creative stagnation, chronic overextension, or a workplace that praises dedication while relying on unpaid nurturing labor. Identify which task deserves patient development and which responsibility should be delegated, limited, or documented more clearly."
+        },
+        "money": {
+          "heading": "The Empress and Money",
+          "body": "Financially, The Empress draws attention to the relationship between resources and quality of life. Upright, she can support thoughtful spending on nourishing food, a functional home, creative materials, or tools that make sustained work easier. Abundance here means using what you have purposefully, not assuming that more will appear. Reversed, comfort spending may become a substitute for rest or affection, while generosity may exceed your actual capacity. Review recurring expenses, notice purchases made to soothe depletion, and set a realistic amount for pleasure. The card offers a prompt for reflection, not a promise of wealth or individualized financial guidance."
+        },
+        "yes_no": {
+          "heading": "The Empress Yes or No",
+          "body": "The Empress generally leans yes when the question concerns creating, nurturing, reconciling gently, improving a home, or allowing something worthwhile time to develop. Her answer is conditional: yes, if the situation has adequate care, resources, consent, and room for organic growth. If the question asks whether to keep giving despite exhaustion, the tendency shifts toward not yet. Replenishment and firmer boundaries should come first. Because The Empress works through cultivation rather than force, she favors choices that can be sustained and enjoyed, not rushed outcomes or guarantees."
+        },
+        "symbolism": {
+          "heading": "The Empress Symbolism",
+          "body": "In the Rider–Waite–Smith image, The Empress sits on cushioned seating in a richly fertile landscape. This is the visible depiction; interpretively, her relaxed posture and soft surroundings suggest receptivity, security, and creative power that does not need to appear severe. Her crown bears twelve stars, an actual feature often read as connection with larger natural or celestial cycles. Her robe is patterned with pomegranates, traditionally associated with fertility and generative potential, though the card is not evidence of pregnancy. At her feet stands a heart-shaped shield marked with the symbol of Venus, linking her with affection, beauty, pleasure, and values. Ripe wheat grows in the foreground, while trees and flowing water appear behind her. These visible signs of cultivated grain and living water reinforce nourishment, continuity, and growth. As card III, she follows the receptive High Priestess and turns inner possibility into expressive, tangible creation."
+        }
+      }
+    },
+    "zh": {
+      "title": "皇后牌义",
+      "sections": {
+        "overview": {
+          "heading": "皇后概览",
+          "body": "皇后是大阿尔卡纳III，象征使生命、艺术、关系与现实计划得以发展的力量。不同于聚焦某一日常领域的小阿尔卡纳，她呈现广义的创造原则：灵感得到时间、关注与合适条件，才会成长。她的丰盛不只指物质富余，也可表现为情感上的开放、身体舒适、艺术自信、热情待客，以及长期培育的耐心。此牌邀请你检视：自己正在滋养什么，周围环境是否支持它，你能否像照顾别人一样坦然接受照顾。"
+        },
+        "upright": {
+          "heading": "皇后正位含义",
+          "body": "正位皇后强调滋养、创造、接纳与身体感官的愉悦。持续照料可能带来可见进展：草稿成为完整作品，住处变得温馨，试探中的关系因稳定投入而建立信任。她温柔却不消极；园艺、烹饪、设计、指导他人和建立恢复精力的作息，都是主动的关怀。她也允许人不带无谓愧疚地享受舒适，尤其当休息能恢复创造力。与其施压，不如辨认什么需要温度、耐心和实际资源。"
+        },
+        "reversed": {
+          "heading": "皇后逆位含义",
+          "body": "逆位皇后并不自动代表贫瘠或失去一切美好，更常表示滋养能量受阻、失衡或耗尽。你可能总在照顾别人，却一再推迟进食、休息、独处与创作；也可能难以接受帮助，仿佛受助就必须偿还。另一端则是以舒适逃避问题，以过度保护限制独立，或用完美主义扼杀尚未自然成形的作品。可从小幅补给开始：保留一小时，简化一项义务，接受实际协助，或重拾被搁置的创作而不急求成果。"
+        },
+        "love": {
+          "heading": "皇后在爱情与关系中",
+          "body": "对单身者，皇后鼓励以自尊、温暖和真实参与，为连接留出空间；创作、社交、烹饪或亲近自然的活动可能提供相识环境，但牌面不能证明他人的感受。留意吸引是否伴随双向投入，别不知不觉成为单方面照料者。对伴侣，她重视具体表达：触碰、共餐、认真倾听与舒适的居家节奏。逆位可能揭示情绪劳动不均、以关心包装的占有，或亲密感被忽略。应直接讨论需求并重新分配照料，而非让一人独自维系关系。"
+        },
+        "career": {
+          "heading": "皇后在事业与工作中",
+          "body": "工作上，皇后支持需要培育的任务，例如发展品牌形象、营造友好的客户体验、教学、编辑、设计，或帮助团队发挥能力。进展往往来自改善条件，而非向精疲力竭的人索取更多产出。她的领导方式是提供资源、有效反馈和让想法成熟的自由。逆位可指创意停滞、长期过度承担，或职场赞美奉献却依赖无偿的照料劳动。找出值得耐心发展的任务，并把其他责任委派、限缩或清楚记录。"
+        },
+        "money": {
+          "heading": "皇后在金钱议题中",
+          "body": "财务层面，皇后关注资源如何服务生活品质。正位适合审视对营养食物、实用居所、创作材料或提高持续工作效率之工具的支出；这里的丰盛是有目的地使用现有资源，而非假定更多钱必然出现。逆位时，舒适型消费可能替代休息或情感满足，慷慨也可能超出承受范围。可检查固定开支，辨认因疲惫而产生的安抚性购买，并为享乐设定现实额度。此牌用于反思，不保证财富，也不构成个别财务建议。"
+        },
+        "yes_no": {
+          "heading": "皇后的是或否倾向",
+          "body": "若问题涉及创造、照料、温和和解、改善居所，或给值得发展的事物更多时间，皇后通常偏向“是”。但这是有条件的：需要足够的关怀、资源、同意与自然成长空间。若问题是自己已精疲力竭，是否仍该继续付出，答案更接近“暂缓”；应先补充精力并建立界限。皇后偏爱可持续、能被享受的选择，而非强推结果或作出保证。"
+        },
+        "symbolism": {
+          "heading": "皇后的象征图像",
+          "body": "在莱德—韦特—史密斯牌面中，皇后坐在带软垫的座席上，周围是肥沃景色；这是可见描绘，诠释上常指接纳、安全，以及无须以严厉姿态证明的创造力。她头戴十二星冠，通常被理解为与自然或天体周期相连。长袍饰有石榴纹样，传统上关联生育与生成潜能，但不能据此判断怀孕。脚边立着心形盾牌，上有金星符号，联系爱、美、愉悦与价值观。前景的成熟麦穗，以及后方的树木和流水，共同强化滋养、延续与生长。作为III号牌，她承接女祭司的内在可能，并使其成为可表达、可触及的创造。"
+        }
+      }
+    },
+    "es": {
+      "title": "Significado de La Emperatriz",
+      "sections": {
+        "overview": {
+          "heading": "Visión general de La Emperatriz",
+          "body": "La Emperatriz, arcano mayor III, representa el poder que permite desarrollar la vida, el arte, las relaciones y los planes prácticos. A diferencia de un arcano menor, centrado en un ámbito cotidiano concreto, expresa un principio creativo amplio: el crecimiento se vuelve posible cuando la inspiración recibe tiempo, atención y condiciones adecuadas. Su abundancia no equivale solo a exceso material; también puede manifestarse como disponibilidad emocional, bienestar físico, confianza artística, hospitalidad o paciencia para cultivar algo poco a poco. La carta pregunta qué estás nutriendo, si tu entorno favorece ese proceso y si sabes recibir cuidados con la misma disposición con que los ofreces."
+        },
+        "upright": {
+          "heading": "Significado de La Emperatriz al derecho",
+          "body": "Al derecho, La Emperatriz favorece el cuidado, la creatividad, la receptividad y el disfrute corporal. Puede señalar una etapa en la que la atención constante produce avances visibles: un borrador se convierte en una obra terminada, una casa resulta más acogedora o un vínculo incipiente gana confianza. Su actitud es amable, pero no pasiva. Cultivar un jardín, cocinar, diseñar, orientar a otra persona y establecer rutinas reparadoras son expresiones activas de su energía. También invita a disfrutar sin culpa innecesaria, sobre todo cuando el bienestar renueva la capacidad de crear. Conviene preguntarse qué necesita calidez y paciencia en vez de presión, y qué recursos le permitirían prosperar."
+        },
+        "reversed": {
+          "heading": "Significado de La Emperatriz invertida",
+          "body": "Invertida, La Emperatriz no anuncia automáticamente esterilidad ni la pérdida de todo lo bueno. Con mayor frecuencia, su energía nutricia está bloqueada, desequilibrada o agotada. Tal vez atiendas a todo el mundo mientras pospones la comida, el descanso, la intimidad o el tiempo creativo; quizá también te cueste aceptar ayuda sin sentirte en deuda. En el otro extremo, la comodidad puede convertirse en evasión, la sobreprotección puede limitar la autonomía y el perfeccionismo puede asfixiar un proyecto antes de que madure. La respuesta útil es una reposición modesta: reservar una hora, simplificar una obligación, aceptar apoyo práctico o retomar una actividad creativa sin exigir resultados inmediatos."
+        },
+        "love": {
+          "heading": "La Emperatriz en el amor y las relaciones",
+          "body": "Para quienes están solteros, La Emperatriz aconseja abrirse a la conexión desde el respeto propio, la calidez y la participación en ambientes realmente nutritivos. Favorece conocer personas mediante actividades creativas, sociales, culinarias o vinculadas con la naturaleza, pero no demuestra lo que alguien siente. Observa si la atracción viene acompañada de esfuerzo mutuo o si acabas adoptando el papel de cuidador. En pareja, promueve el afecto expresado de forma concreta: contacto consentido, comidas compartidas, escucha atenta y un ritmo doméstico agradable. Invertida, puede revelar trabajo emocional desigual, posesividad disfrazada de protección o intimidad descuidada. Es preferible hablar claramente de las necesidades y repartir los cuidados, sin dejar que una sola persona sostenga todo el vínculo."
+        },
+        "career": {
+          "heading": "La Emperatriz en el trabajo y la profesión",
+          "body": "En el trabajo, La Emperatriz respalda proyectos que requieren cultivo: desarrollar una identidad de marca, crear una experiencia acogedora para clientes, enseñar, editar, diseñar o ayudar a un equipo a desplegar sus capacidades. El progreso puede surgir de mejorar las condiciones, no de exigir más rendimiento a personas exhaustas. Su forma de liderazgo aporta recursos, comentarios útiles y libertad suficiente para que las ideas maduren. Invertida, puede señalar estancamiento creativo, sobrecarga crónica o un entorno que elogia la entrega mientras depende de tareas de cuidado no reconocidas ni pagadas. Identifica qué labor merece un desarrollo paciente y qué responsabilidad conviene delegar, limitar o documentar con mayor claridad."
+        },
+        "money": {
+          "heading": "La Emperatriz y el dinero",
+          "body": "En asuntos económicos, La Emperatriz dirige la atención hacia la relación entre los recursos y la calidad de vida. Al derecho, favorece gastos meditados en alimentos nutritivos, un hogar funcional, materiales creativos o herramientas que faciliten un trabajo sostenido. Aquí la abundancia significa utilizar lo disponible con propósito, no suponer que siempre llegará más. Invertida, las compras reconfortantes pueden sustituir al descanso o al afecto, mientras que la generosidad puede superar la capacidad real. Revisa los gastos recurrentes, reconoce qué compras intentan aliviar el agotamiento y fija una cantidad realista para el placer. La carta ofrece una pauta de reflexión, no una promesa de riqueza ni asesoramiento financiero personalizado."
+        },
+        "yes_no": {
+          "heading": "La Emperatriz: sí o no",
+          "body": "La Emperatriz suele inclinarse hacia el sí cuando la pregunta trata de crear, cuidar, reconciliarse con delicadeza, mejorar el hogar o conceder tiempo a algo valioso para que se desarrolle. Su respuesta es condicional: sí, siempre que existan atención suficiente, recursos, consentimiento y espacio para un crecimiento orgánico. Si la cuestión es si debes seguir dando a pesar del agotamiento, la tendencia cambia a «todavía no». Primero hacen falta reposición y límites más firmes. Como actúa mediante el cultivo y no por la fuerza, favorece decisiones sostenibles y disfrutables, no resultados apresurados ni garantías."
+        },
+        "symbolism": {
+          "heading": "Simbolismo de La Emperatriz",
+          "body": "En la imagen Rider–Waite–Smith, La Emperatriz aparece sentada sobre un asiento acolchado en un paisaje fértil. Esa es la representación visible; en términos interpretativos, su postura relajada y el entorno mullido sugieren receptividad, seguridad y un poder creativo que no necesita mostrarse severo. Su corona lleva doce estrellas, rasgo real de la ilustración que suele asociarse con ciclos naturales o celestes. El vestido está decorado con granadas, vinculadas tradicionalmente con la fertilidad y el potencial generador, aunque la carta no constituye evidencia de embarazo. A sus pies hay un escudo con forma de corazón y el símbolo de Venus, relacionado con el afecto, la belleza, el placer y los valores. En primer plano crece trigo maduro; detrás aparecen árboles y agua corriente. Estos elementos visibles refuerzan las ideas de alimento, continuidad y crecimiento. Como arcano III, sigue a la receptiva Sacerdotisa y transforma la posibilidad interior en creación expresiva y tangible."
+        }
+      }
+    },
+    "fr": {
+      "title": "L’Impératrice : signification",
+      "sections": {
+        "overview": {
+          "heading": "Vue d’ensemble de L’Impératrice",
+          "body": "L’Impératrice, arcane majeur III, représente la puissance qui favorise le développement de la vie, de l’art, des relations et des projets concrets. Contrairement à un arcane mineur circonscrit à un domaine quotidien, elle incarne un principe créateur général : l’inspiration porte ses fruits lorsqu’elle reçoit du temps, de l’attention et un environnement propice. Son abondance ne se réduit pas à l’aisance matérielle. Elle peut prendre la forme d’une disponibilité affective, d’un confort physique, d’une assurance artistique, de l’hospitalité ou d’une culture patiente. La carte demande ce que vous nourrissez, si votre cadre soutient cette croissance et si vous savez recevoir autant que donner."
+        },
+        "upright": {
+          "heading": "Signification de L’Impératrice à l’endroit",
+          "body": "À l’endroit, L’Impératrice favorise la bienveillance, la créativité, la réceptivité et les plaisirs incarnés. Des soins réguliers peuvent produire un résultat visible : un brouillon devient une œuvre achevée, une maison gagne en convivialité ou un lien hésitant acquiert de la confiance. Sa douceur n’est pas de la passivité. Jardiner, cuisiner, concevoir, transmettre ou instaurer des habitudes réparatrices exprime son attention active. Elle encourage aussi à goûter le plaisir sans culpabilité inutile, surtout lorsque le confort restaure l’élan créatif. Demandez-vous ce qui réclame chaleur et patience plutôt que pression, puis identifiez les ressources concrètes qui permettraient à cette possibilité de s’épanouir."
+        },
+        "reversed": {
+          "heading": "Signification de L’Impératrice renversée",
+          "body": "Renversée, L’Impératrice n’annonce pas automatiquement la stérilité ni la disparition de tout bienfait. Son énergie nourricière est plutôt bloquée, déséquilibrée ou épuisée. Vous pouvez prendre soin de tous en reportant vos repas, votre repos, votre intimité ou votre temps créatif, ou refuser de l’aide par crainte de vous sentir redevable. À l’autre extrême, le confort devient évitement, la surprotection entrave l’autonomie et le perfectionnisme étouffe un projet avant sa maturation. La réponse utile reste modeste : préserver une heure, simplifier une obligation, accepter un soutien pratique ou reprendre une activité créative délaissée sans exiger de résultat immédiat."
+        },
+        "love": {
+          "heading": "L’Impératrice en amour et dans les relations",
+          "body": "Pour une personne célibataire, L’Impératrice invite à devenir disponible à la rencontre par le respect de soi, la chaleur humaine et la fréquentation de lieux réellement ressourçants. Les activités créatives, conviviales, culinaires ou liées à la nature peuvent faciliter les échanges, sans révéler ce qu’une autre personne ressent. Vérifiez que l’attirance s’accompagne d’efforts réciproques et ne vous enferme pas dans un rôle de sauveur. En couple, l’affection s’exprime concrètement par le toucher consenti, les repas partagés, l’écoute et un rythme domestique agréable. Renversée, la carte peut montrer une charge émotionnelle inégale, une possessivité déguisée en sollicitude ou une intimité négligée. Mieux vaut nommer les besoins et redistribuer les soins que laisser une seule personne porter le lien."
+        },
+        "career": {
+          "heading": "L’Impératrice dans le travail et la carrière",
+          "body": "Au travail, L’Impératrice soutient les projets à cultiver dans la durée : développer une identité de marque, créer un accueil chaleureux, enseigner, corriger, concevoir ou aider une équipe à déployer ses aptitudes. Le progrès vient parfois de meilleures conditions plutôt que d’une pression accrue sur des personnes épuisées. Son leadership fournit des ressources, des retours utiles et assez de liberté pour laisser mûrir les idées. Renversée, elle peut signaler une stagnation créative, une surcharge chronique ou un milieu qui valorise le dévouement tout en exploitant un travail relationnel non rémunéré. Choisissez la tâche à développer patiemment et la responsabilité à déléguer, limiter ou documenter."
+        },
+        "money": {
+          "heading": "L’Impératrice et l’argent",
+          "body": "Sur le plan financier, L’Impératrice éclaire le rapport entre ressources et qualité de vie. À l’endroit, elle favorise des dépenses réfléchies pour une nourriture nourrissante, un logement fonctionnel, du matériel créatif ou des outils facilitant un travail durable. L’abondance consiste ici à employer utilement l’existant, non à présumer que davantage apparaîtra. Renversée, les achats réconfortants peuvent remplacer le repos ou l’affection, tandis que la générosité dépasse les moyens disponibles. Examinez les dépenses récurrentes, repérez celles qui apaisent momentanément l’épuisement et fixez une somme réaliste pour le plaisir. Cette carte nourrit une réflexion sur les habitudes; elle ne garantit aucune richesse et ne remplace pas un conseil financier adapté."
+        },
+        "yes_no": {
+          "heading": "L’Impératrice : oui ou non",
+          "body": "L’Impératrice penche généralement vers le oui lorsqu’il s’agit de créer, prendre soin, se réconcilier avec douceur, améliorer un foyer ou laisser mûrir une entreprise valable. Ce oui reste conditionnel : la situation doit disposer d’attention, de ressources, de consentement et d’espace pour croître naturellement. Si la question consiste à continuer de donner malgré l’épuisement, la tendance devient plutôt « pas encore ». Le ressourcement et des limites plus fermes passent d’abord. L’Impératrice privilégie ce qui peut être entretenu et apprécié dans la durée, non les résultats forcés ou garantis."
+        },
+        "symbolism": {
+          "heading": "Symbolisme de L’Impératrice",
+          "body": "Dans l’image Rider–Waite–Smith, L’Impératrice est assise sur des coussins au cœur d’un paysage fertile. Voilà ce qui est représenté; sur le plan interprétatif, sa posture détendue et son cadre moelleux évoquent la réceptivité, la sécurité et une puissance créatrice sans sévérité. Sa couronne porte douze étoiles, détail visible souvent associé aux grands cycles naturels ou célestes. Sa robe ornée de grenades renvoie traditionnellement à la fécondité et au potentiel générateur, mais ne constitue aucune preuve de grossesse. À ses pieds, un bouclier en forme de cœur porte le symbole de Vénus, reliant la carte à l’affection, à la beauté, au plaisir et aux valeurs. Du blé mûr occupe le premier plan; derrière elle apparaissent des arbres et une eau vive. Ces motifs concrets renforcent les idées de nourriture, de continuité et de croissance. Arcane III, elle succède à la Papesse réceptive et transforme la possibilité intérieure en création expressive et tangible."
+        }
+      }
+    },
+    "de": {
+      "title": "Die Herrscherin – Bedeutung",
+      "sections": {
+        "overview": {
+          "heading": "Überblick über die Herrscherin",
+          "body": "Die Herrscherin, Karte III der Großen Arkana, verkörpert jene Kraft, durch die sich Leben, Kunst, Beziehungen und praktische Vorhaben entfalten. Anders als eine Karte der Kleinen Arkana, die häufig einen bestimmten Alltagsbereich beleuchtet, beschreibt sie ein umfassendes schöpferisches Prinzip: Wachstum wird möglich, wenn Inspiration genügend Zeit, Aufmerksamkeit und geeignete Bedingungen erhält. Ihre Fülle bedeutet nicht bloß materiellen Überfluss. Sie kann sich als emotionale Verfügbarkeit, körperliches Wohlgefühl, künstlerisches Selbstvertrauen, Gastfreundschaft oder geduldige Aufbauarbeit zeigen. Die Herrscherin fragt, was du gerade nährst, ob dein Umfeld dieses Wachstum unterstützt und ob du Fürsorge ebenso bereitwillig annehmen kannst, wie du sie anderen schenkst."
+        },
+        "upright": {
+          "heading": "Die Herrscherin – aufrechte Bedeutung",
+          "body": "Aufrecht steht die Herrscherin für Fürsorge, Kreativität, Empfänglichkeit und sinnlichen Genuss. Sie kann eine Phase anzeigen, in der beständige Zuwendung sichtbare Entwicklung ermöglicht: Ein Entwurf wird zum fertigen Werk, ein Zuhause einladender oder eine vorsichtige Verbindung durch verlässliche Aufmerksamkeit vertrauensvoller. Ihr sanfter Ansatz ist keineswegs passiv. Gärtnern, Kochen, Gestalten, Unterrichten, Mentoring und erholsame Routinen sind aktive Ausdrucksformen ihrer Energie. Sie erlaubt außerdem Genuss ohne unnötige Schuldgefühle, besonders wenn Komfort neue Schaffenskraft verleiht. Frage dich, was Wärme und Geduld statt zusätzlichen Drucks benötigt und welche konkreten Mittel, Räume oder Gewohnheiten ein gesundes Gedeihen fördern würden."
+        },
+        "reversed": {
+          "heading": "Die Herrscherin – umgekehrte Bedeutung",
+          "body": "Umgekehrt bedeutet die Herrscherin nicht automatisch Unfruchtbarkeit oder den Verlust alles Guten. Häufiger ist ihre nährende Energie blockiert, ungleich verteilt oder erschöpft. Vielleicht kümmerst du dich um alle anderen, während Essen, Ruhe, Privatsphäre oder kreative Zeit immer wieder warten müssen. Möglicherweise fällt es dir auch schwer, Hilfe anzunehmen, ohne dich sofort verpflichtet zu fühlen. Im anderen Extrem kann Bequemlichkeit zur Vermeidung werden, übertriebener Schutz die Selbstständigkeit einschränken oder Perfektionismus ein Projekt ersticken, bevor es natürlich reifen darf. Hilfreich ist maßvolle Regeneration: eine Stunde konsequent freihalten, eine Verpflichtung vereinfachen, praktische Unterstützung annehmen oder eine vernachlässigte kreative Tätigkeit ohne sofortigen Erfolgsanspruch wieder aufnehmen."
+        },
+        "love": {
+          "heading": "Die Herrscherin in Liebe und Beziehungen",
+          "body": "Für Singles betont die Herrscherin eine offene Haltung, die aus Selbstachtung, Wärme und der Teilnahme an wirklich wohltuenden Lebensbereichen entsteht. Kreative, gesellige, kulinarische oder naturbezogene Aktivitäten können Begegnungen begünstigen; die Karte belegt jedoch nicht, was eine andere Person empfindet. Achte darauf, ob Anziehung von gegenseitigem Einsatz begleitet wird, statt dich vorschnell in der Rolle der ständig versorgenden Person wiederzufinden. In Partnerschaften fördert sie Zuneigung, die durch Berührung, gemeinsame Mahlzeiten, aufmerksames Zuhören und einen angenehmen häuslichen Rhythmus konkret wird. Umgekehrt kann sie ungleich verteilte Beziehungsarbeit, als Fürsorge getarnte Besitzansprüche oder vernachlässigte Intimität sichtbar machen. Bedürfnisse sollten direkt besprochen und Aufgaben neu verteilt werden, damit nicht eine Person allein das emotionale Klima tragen muss."
+        },
+        "career": {
+          "heading": "Die Herrscherin in Beruf und Arbeit",
+          "body": "Im Beruf unterstützt die Herrscherin Vorhaben, die sorgfältige Kultivierung verlangen: eine Markenidentität entwickeln, ein einladendes Kundenerlebnis schaffen, unterrichten, redigieren, gestalten oder ein Team beim Ausbau seiner Fähigkeiten begleiten. Fortschritt entsteht hier oft durch bessere Bedingungen und nicht dadurch, erschöpften Menschen noch mehr Leistung abzuverlangen. Ihr Führungsstil stellt Ressourcen, hilfreiches Feedback und genügend Freiheit bereit, damit Ideen reifen können. Umgekehrt weist sie auf kreative Stagnation, chronische Überlastung oder ein Arbeitsumfeld hin, das Einsatz lobt, aber unbezahlte Fürsorge selbstverständlich voraussetzt. Bestimme, welche Aufgabe geduldige Entwicklung verdient und welche Verantwortung delegiert, begrenzt oder klarer dokumentiert werden sollte."
+        },
+        "money": {
+          "heading": "Die Herrscherin und Finanzen",
+          "body": "Finanziell lenkt die Herrscherin den Blick auf die Verbindung zwischen vorhandenen Mitteln und Lebensqualität. Aufrecht unterstützt sie wohlüberlegte Ausgaben für nahrhaftes Essen, ein funktionales Zuhause, Kreativmaterialien oder Werkzeuge, die dauerhaftes Arbeiten erleichtern. Fülle bedeutet hier, das Vorhandene sinnvoll zu nutzen, nicht darauf zu vertrauen, dass automatisch mehr nachkommt. Umgekehrt kann Komfortkonsum fehlende Ruhe oder Zuwendung ersetzen, während Großzügigkeit die eigenen Möglichkeiten übersteigt. Prüfe laufende Kosten, erkenne Käufe, mit denen du Erschöpfung besänftigen möchtest, und lege einen realistischen Betrag für Genuss fest. Die Karte ist ein Reflexionsimpuls, kein Versprechen von Reichtum und keine individuelle Finanzberatung."
+        },
+        "yes_no": {
+          "heading": "Die Herrscherin als Ja-oder-Nein-Karte",
+          "body": "Die Herrscherin neigt zu einem Ja, wenn es um schöpferische Vorhaben, Fürsorge, behutsame Versöhnung, die Verbesserung des Zuhauses oder ausreichend Entwicklungszeit für etwas Wertvolles geht. Dieses Ja ist an Bedingungen geknüpft: Die Situation braucht Zuwendung, Ressourcen, Einvernehmen und Raum für organisches Wachstum. Lautet die Frage hingegen, ob du trotz Erschöpfung immer weitergeben solltest, verschiebt sich die Tendenz zu einem Noch nicht. Regeneration und klarere Grenzen haben dann Vorrang. Da die Herrscherin durch Kultivierung statt durch Zwang wirkt, bevorzugt sie tragfähige, erfreuliche Entscheidungen gegenüber überstürzten Ergebnissen; eine Garantie liefert sie nicht."
+        },
+        "symbolism": {
+          "heading": "Symbolik der Herrscherin",
+          "body": "Im Rider-Waite-Smith-Tarot sitzt die Herrscherin auf einer gepolsterten Sitzgelegenheit in einer üppigen, fruchtbaren Landschaft. Das ist die sichtbare Darstellung; in der Deutung lassen ihre entspannte Haltung und die weiche Umgebung an Empfänglichkeit, Geborgenheit und schöpferische Macht ohne demonstrative Härte denken. Ihre tatsächlich abgebildete Krone trägt zwölf Sterne, die häufig als Verbindung zu größeren natürlichen oder himmlischen Zyklen gelesen werden. Das Gewand ist mit Granatäpfeln gemustert. Diese gelten traditionell als Sinnbilder von Fruchtbarkeit und Zeugungskraft, doch die Karte ist kein Nachweis für eine Schwangerschaft. Zu ihren Füßen steht ein herzförmiger Schild mit dem Venussymbol, das Liebe, Schönheit, Genuss und persönliche Werte anspricht. Im Vordergrund wächst reifer Weizen; hinter ihr sind Bäume und fließendes Wasser zu sehen. Diese sichtbaren Motive von kultiviertem Getreide und lebendigem Wasser verstärken Themen wie Ernährung, Kontinuität und Wachstum. Als Karte III folgt sie auf die empfängliche Hohepriesterin und überführt inneres Potenzial in greifbaren, ausdrucksstarken Schöpfungswillen."
+        }
+      }
+    },
+    "ja": {
+      "title": "女帝の意味",
+      "sections": {
+        "overview": {
+          "heading": "女帝の基本的な意味",
+          "body": "女帝は大アルカナの3番であり、生命、芸術、人間関係、現実的な計画を育て、形あるものへ発展させる力を表します。日常の特定分野を扱う小アルカナとは異なり、このカードが示すのは広範な創造の原理です。ひらめきに時間と注意を注ぎ、適切な環境を整えることで、成長の可能性が開かれます。ここでいう豊かさは、物質的な多さだけではありません。心を向ける余裕、身体的な心地よさ、創作への自信、温かなもてなし、成果を急がず育てる忍耐としても現れます。女帝は、今の自分が何を養っているのか、その営みに周囲の環境が適しているかを問いかけます。また、他者を世話するのと同じ自然さで、自分も配慮や助けを受け取れているかを振り返らせるカードです。"
+        },
+        "upright": {
+          "heading": "女帝の正位置",
+          "body": "正位置の女帝は、養育、創造性、受容性、五感を通じた喜びを強調します。継続的な手入れによって、目に見える発展が生まれる時です。草稿が完成作品に近づく、家がくつろげる場所になる、まだ不確かな関係に一貫した交流を重ねて信頼が育つ、といった形で表れるでしょう。その優しさは受け身ではありません。植物を育てる、料理を作る、デザインする、後進を指導する、疲れを回復できる生活習慣を築くことは、いずれも女帝の能動的なケアです。創造する力を回復させる心地よさなら、必要以上の罪悪感を抱かず楽しむことも勧めています。圧力を加えるより温かさと忍耐を向けるべきものは何か、それを伸ばすために時間、場所、道具、協力のどれが必要かを具体的に確かめてください。"
+        },
+        "reversed": {
+          "heading": "女帝の逆位置",
+          "body": "逆位置は、不毛さや良いものをすべて失うことを自動的に意味しません。むしろ、育む力が滞っている、配分に偏りがある、あるいは消耗している状態を示します。周囲の人には注意を払いながら、自分の食事、睡眠、私的な時間、創作の機会を後回しにしているのかもしれません。援助を受けると借りを作ったように感じ、素直に頼れない場合もあります。別の側面では、快適さが問題から目をそらす手段になったり、保護のしすぎが相手の自立を狭めたり、完璧主義が芽生えたばかりの作品を押しつぶしたりします。対処の鍵は、大がかりな立て直しより小さな補給です。自分のために一時間を確保する、義務を一つ簡略化する、実務的な助けを受け入れる、結果を急がず中断していた創作を再開するなど、続けられる形で余白を取り戻しましょう。"
+        },
+        "love": {
+          "heading": "恋愛と人間関係における女帝",
+          "body": "独身の人にとって女帝は、自尊心と温かさを保ち、自分が本当に満たされる場へ参加することで、つながりを受け入れやすくするカードです。創作、交流、料理、自然に関わる活動は出会いの接点になり得ますが、このカードから特定の相手の気持ちを断定することはできません。惹かれる気持ちだけでなく、連絡や配慮が相互に行われているか、自分ばかりが世話役になっていないかを観察してください。交際中の二人には、触れ合い、一緒に取る食事、丁寧に話を聞くこと、落ち着ける家庭のリズムなど、具体的な愛情表現が大切だと伝えます。逆位置では、感情面の負担の偏り、ケアを装った独占欲、後回しにされた親密さが見えやすくなります。一人が関係全体を支えるのではなく、必要なことを言葉で確認し、家事や気遣いを現実的に分担することが重要です。"
+        },
+        "career": {
+          "heading": "仕事とキャリアにおける女帝",
+          "body": "仕事では、時間をかけて培う必要のある計画を後押しします。ブランドの個性を育てる、利用者が安心できる体験を設計する、教える、編集する、デザインする、チームが能力を発揮できるよう支援するといった仕事に、女帝の性質がよく現れます。消耗した人にさらなる成果を要求するのではなく、作業環境や情報共有、必要な道具を整えることが進展につながります。そのリーダーシップは、資源と有益なフィードバックを与えつつ、アイデアが成熟するための自由も残すものです。逆位置では、創造性の停滞、慢性的な抱え込み、献身を称賛しながら無償の世話役を当てにする職場構造を示すことがあります。どの仕事には忍耐強い育成が必要で、どの責任は委任、制限、明文化すべきなのかを分けて考えましょう。成果だけでなく、それを生み続けられる条件に目を向けることが実践的な課題です。"
+        },
+        "money": {
+          "heading": "金運とお金における女帝",
+          "body": "金銭面の女帝は、資源と生活の質との関係に注意を向けます。正位置では、滋養のある食事、機能的で落ち着ける住環境、創作用の材料、継続的な仕事を楽にする道具などへの意識的な支出と相性があります。ここでの豊かさとは、今あるものを目的に沿って生かすことであり、今後も無条件に増えるという意味ではありません。逆位置では、休息や愛情の不足を埋めるための買い物が増えたり、寛大さが実際の余力を超えたりしやすくなります。定期的な支出を見直し、疲れを慰めるために買っているものがないか確かめ、楽しみのための現実的な予算を決めるとよいでしょう。女帝は富を約束するものでも、個別の金融判断を代行するものでもなく、お金を自分や周囲の健やかな成長にどう結びつけるかを考える手がかりです。"
+        },
+        "yes_no": {
+          "heading": "女帝のイエス・ノー",
+          "body": "女帝は、創作する、育てる、穏やかに和解する、住まいを整える、価値あるものに発展の時間を与えるといった問いでは、基本的に「イエス」寄りです。ただし、その肯定には条件があります。十分な配慮と資源があり、関係者の同意が尊重され、無理なく自然に成長できる余地があることが必要です。すでに疲れ切っているのに与え続けるべきかという問いなら、傾向は「今はまだ」に変わります。まず補給と明確な境界線が必要です。女帝は力ずくの達成ではなく、丁寧な栽培によって結果へ近づくカードです。急いだ結論や保証よりも、長く続けられ、過程にも喜びを感じられる選択を支持します。"
+        },
+        "symbolism": {
+          "heading": "女帝の象徴と図像",
+          "body": "ライダー・ウェイト・スミス版では、女帝がクッションのある座に腰かけ、豊かに実った風景に囲まれている姿が実際に描かれています。これは図像上の事実であり、解釈としては、くつろいだ姿勢と柔らかな環境が、受容性、安心感、威圧を必要としない創造力を示します。頭上の冠には十二の星があり、一般に自然や天体の大きな周期との結びつきとして読まれます。衣にはザクロの模様が描かれ、伝統的に豊穣や生成の可能性と関連づけられますが、このカード自体は妊娠を示す証拠ではありません。足元には金星記号の付いたハート形の盾があり、愛情、美、喜び、価値観とのつながりを表します。前景には熟した小麦が広がり、背後には木々と流れる水が見えます。栽培された穀物と生きた水という実際の要素が、滋養、継続、成長という解釈を補強しています。3番の女帝は、2番の女教皇が抱える内的で受容的な可能性を受け継ぎ、それを表現可能な作品や暮らし、関係といった具体的な形へ育てる段階を象徴します。"
+        }
+      }
+    },
+    "ko": {
+      "title": "여제의 의미",
+      "sections": {
+        "overview": {
+          "heading": "여제 개요",
+          "body": "여제는 메이저 아르카나 3번으로, 생명과 예술, 관계와 현실적인 계획이 자라도록 돕는 창조의 힘을 나타낸다. 하나의 일상 영역을 집중적으로 다루는 마이너 아르카나와 달리, 여제는 삶 전반에 작용하는 폭넓은 성장 원리를 보여 준다. 영감만으로는 충분하지 않으며 시간과 관심, 알맞은 환경이 갖춰질 때 가능성이 구체적인 형태를 얻는다는 뜻이다. 이 카드의 풍요는 물질적 과잉에 한정되지 않는다. 정서적으로 곁을 내어 주는 태도, 몸이 편안한 공간, 예술적 자신감, 따뜻한 환대, 서두르지 않고 무언가를 가꾸는 인내로도 나타난다. 지금 무엇에 영양을 공급하고 있는지, 주변 환경이 그 성장을 돕는지, 타인을 보살피는 만큼 자신도 돌봄을 받을 수 있는지 살펴보라는 초대다."
+        },
+        "upright": {
+          "heading": "정방향 여제의 의미",
+          "body": "정방향의 여제는 양육과 창조성, 수용성, 몸으로 누리는 즐거움을 지지한다. 꾸준한 돌봄이 눈에 보이는 발전으로 이어지는 시기를 가리킬 수 있다. 초고가 완성된 작품으로 다듬어지고, 집이 머물기 좋은 공간으로 바뀌며, 조심스럽게 시작된 관계가 한결같은 관심을 통해 신뢰를 쌓는 식이다. 여제의 방식은 부드럽지만 수동적이지 않다. 정원을 돌보고 음식을 만들며 디자인하고, 누군가를 지도하거나 회복을 돕는 생활 리듬을 세우는 일은 모두 적극적인 돌봄이다. 또한 편안함이 다시 창작하고 일할 힘을 채워 준다면 불필요한 죄책감 없이 기쁨을 누리라고 말한다. 압박보다 온기와 인내가 필요한 대상이 무엇인지, 그것이 잘 자라려면 시간·공간·도구·협력 가운데 어떤 자원이 필요한지 구체적으로 확인해 볼 때다."
+        },
+        "reversed": {
+          "heading": "역방향 여제의 의미",
+          "body": "역방향의 여제가 곧 결실의 부재나 좋은 것의 완전한 상실을 뜻하는 것은 아니다. 여제의 양육 에너지가 막혀 있거나 한쪽으로 치우치고, 지나친 소모로 고갈된 상태에 더 가깝다. 다른 사람의 요구를 먼저 챙기느라 식사와 수면, 사생활, 창작 시간을 계속 미룰 수 있고, 도움을 받으면 반드시 빚을 갚아야 한다고 느껴 호의를 받아들이지 못할 수도 있다. 반대 극단에서는 안락함이 회피로 변하고, 보호가 상대의 자립을 제한하며, 완벽주의가 아직 자라는 중인 작업을 질식시킨다. 해결 역시 거창할 필요는 없다. 방해받지 않을 한 시간을 확보하고, 의무 하나를 단순화하며, 실질적인 지원을 받아들이거나 방치했던 창작을 즉각적인 성과 요구 없이 다시 시작해 볼 수 있다. 돌봄이 누구에게 얼마나 흘러가는지 점검하는 것이 회복의 출발점이다."
+        },
+        "love": {
+          "heading": "사랑과 관계에서의 여제",
+          "body": "싱글에게 여제는 자존감과 따뜻함을 바탕으로 관계를 받아들일 여지를 만드는 데 초점을 둔다. 창작 모임이나 사교 활동, 요리와 식사, 자연을 가까이하는 자리처럼 실제로 자신을 풍요롭게 하는 환경에서 만남의 폭을 넓힐 수 있다. 다만 이 카드는 특정 상대의 감정을 증명하지 않는다. 호감과 함께 상호적인 관심과 노력이 존재하는지, 자신이 자연스럽게 상대의 보호자나 해결사 역할만 맡고 있지는 않은지 관찰하는 편이 중요하다. 연인이나 부부에게는 스킨십, 함께하는 식사, 세심한 경청, 편안한 생활 리듬처럼 애정을 구체적으로 표현하라고 권한다. 역방향이라면 한 사람에게 몰린 감정 노동, 돌봄으로 포장된 소유욕, 미뤄 둔 친밀감이 드러날 수 있다. 사랑한다는 이유로 한 사람이 관계 전체를 떠받치게 두지 말고 필요한 도움과 휴식, 가사와 정서적 책임을 직접 말해 공정하게 나눌 필요가 있다."
+        },
+        "career": {
+          "heading": "직업과 업무에서의 여제",
+          "body": "일에서 여제는 단번에 밀어붙이기보다 꾸준히 육성해야 하는 프로젝트와 잘 어울린다. 브랜드의 정체성을 발전시키고, 고객이 편안함을 느끼는 경험을 설계하며, 가르치고 편집하고 디자인하거나 팀이 역량을 펼치도록 돕는 일에서 강점이 나타난다. 성과가 막혔다면 지친 사람에게 생산량을 더 요구하기보다 업무 환경과 자원, 피드백 방식을 개선하는 것이 효과적일 수 있다. 여제식 리더십은 필요한 도구와 유용한 조언을 제공하면서 아이디어가 성숙할 자유도 남겨 둔다. 역방향은 창작 정체, 만성적인 과로, 헌신을 칭찬하면서도 보이지 않는 돌봄과 조율 노동을 무상으로 기대하는 조직 문화를 비출 수 있다. 어떤 과제에는 인내심을 들여 키울 가치가 있고, 어떤 책임은 위임하거나 범위를 제한하고 문서로 명확히 해야 하는지 구분해 보라. 좋은 결과를 기르는 일과 모든 부담을 떠안는 일은 같지 않다."
+        },
+        "money": {
+          "heading": "금전에서의 여제",
+          "body": "금전 문제에서 여제는 자원과 삶의 질이 어떤 관계를 맺는지 돌아보게 한다. 정방향에서는 몸을 살리는 음식, 기능적인 주거 환경, 창작 재료, 지속적인 작업을 편하게 해 주는 도구 등에 목적 있게 돈을 사용하는 태도를 지지한다. 여기서 풍요란 앞으로 더 많은 돈이 저절로 생긴다고 전제하는 것이 아니라, 현재 가진 자원을 생활과 창조를 실제로 북돋우는 방향으로 쓰는 능력이다. 역방향에서는 휴식이나 애정의 부족을 달래기 위한 소비가 반복되거나, 넉넉하게 베풀고 싶은 마음이 실제 감당 범위를 넘어설 수 있다. 정기 지출을 검토하고, 유난히 지친 날 위안 삼아 한 구매를 따로 살펴보며, 죄책감 없이 즐길 수 있는 현실적인 금액을 정해 보라. 여제는 돈을 무조건 아끼라고 하지 않지만 편안함을 얻는 방식이 지속 가능한지는 묻는다. 이는 재정 습관을 성찰하는 기준이지 부를 보장하거나 개인별 금융 판단을 대신하는 신호는 아니다."
+        },
+        "yes_no": {
+          "heading": "여제의 예·아니요",
+          "body": "여제는 창작과 양육, 부드러운 화해, 주거 환경의 개선, 가치 있는 일을 서서히 발전시키는 질문에서 대체로 ‘예’ 쪽으로 기운다. 그러나 그 답은 조건부다. 충분한 돌봄과 자원, 당사자의 동의, 억지로 재촉하지 않고 자연스럽게 자랄 공간이 있을 때 진행해도 좋다는 뜻이다. 이미 탈진했는데도 계속 더 주어야 하는지를 묻는다면 경향은 ‘아직 아니다’로 바뀐다. 먼저 에너지를 보충하고 경계를 분명히 해야 한다. 여제는 힘으로 결과를 압박하기보다 지속적으로 가꾸는 카드이므로, 급히 결론을 얻는 선택보다 오래 유지하면서 만족할 수 있는 방식을 선호한다. 확답을 기대하기보다는 이 선택을 실제로 키울 시간과 여유가 있는지 확인하는 판단 보조로 활용하는 편이 적절하다."
+        },
+        "symbolism": {
+          "heading": "여제의 상징",
+          "body": "라이더–웨이트–스미스 그림에서 여제는 비옥한 풍경 속 푹신한 자리에 앉아 있다. 이것이 화면에 실제로 묘사된 모습이며, 해석상 느긋한 자세와 부드러운 주변 환경은 엄격함을 과시하지 않아도 발휘되는 수용성과 안정감, 창조력을 암시한다. 머리에는 열두 개의 별이 달린 관을 쓰고 있는데, 이 실제 요소는 흔히 자연과 천체의 큰 주기와 연결해 읽는다. 석류 무늬가 있는 옷은 전통적으로 생식력과 무언가를 생성하는 잠재력을 연상시키지만, 이 카드 자체가 임신의 증거가 되는 것은 아니다. 발치에는 비너스 기호가 새겨진 하트 모양 방패가 놓여 있어 애정과 아름다움, 즐거움, 개인이 소중히 여기는 가치를 연결한다. 전경에는 익은 밀이 자라고, 뒤편에는 나무와 흐르는 물이 보인다. 재배된 곡식과 살아 움직이는 물이라는 눈에 보이는 요소는 영양 공급과 지속성, 성장을 강화한다. 메이저 아르카나 3번인 여제는 앞선 2번 여사제의 내면적이고 수용적인 가능성을 감각적으로 표현되는 현실의 창조물로 전환한다."
+        }
+      }
+    }
+  },
+  "updated_at": "2026-12-02T19:52:31+00:00"
+}

@@ -1,0 +1,401 @@
+{
+  "version": 1,
+  "pages": {
+    "/": {
+      "sha256": "6380184f1ef7dbc4efe3649bd8d53f586bf74ab2fa06b98251aec4c0b605b259",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards": {
+      "sha256": "18feda4a9ed2153eddb7401877fa24a7c294b4e8ea8d2ffa843330a3b0ae464e",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/odds": {
+      "sha256": "c873b4fdaffc118e62632ca184e4469e54b4c1905e1dc30dfb4f0a6c7d8734c2",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/leaderboard": {
+      "sha256": "6380184f1ef7dbc4efe3649bd8d53f586bf74ab2fa06b98251aec4c0b605b259",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/connect": {
+      "sha256": "6380184f1ef7dbc4efe3649bd8d53f586bf74ab2fa06b98251aec4c0b605b259",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/privacy": {
+      "sha256": "534b8ee7c815465124af13ac07f03267b40c6d184f6d389b990963db8eb7d09c",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/terms": {
+      "sha256": "534b8ee7c815465124af13ac07f03267b40c6d184f6d389b990963db8eb7d09c",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/tarot-meanings": {
+      "sha256": "18feda4a9ed2153eddb7401877fa24a7c294b4e8ea8d2ffa843330a3b0ae464e",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/daily-tarot": {
+      "sha256": "6380184f1ef7dbc4efe3649bd8d53f586bf74ab2fa06b98251aec4c0b605b259",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/how-it-works": {
+      "sha256": "6380184f1ef7dbc4efe3649bd8d53f586bf74ab2fa06b98251aec4c0b605b259",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/about": {
+      "sha256": "6380184f1ef7dbc4efe3649bd8d53f586bf74ab2fa06b98251aec4c0b605b259",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/today": {
+      "sha256": "18feda4a9ed2153eddb7401877fa24a7c294b4e8ea8d2ffa843330a3b0ae464e",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/today/archive": {
+      "sha256": "18feda4a9ed2153eddb7401877fa24a7c294b4e8ea8d2ffa843330a3b0ae464e",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/the-fool": {
+      "sha256": "ef5b2a6698a7a54f53d844760098998028f6f424ef4a8c88be5317aeb7d93613",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/the-magician": {
+      "sha256": "52c882e19186e8d38f8f461d0a89a081343820150325c67cb04c10f0f59d5229",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/the-high-priestess": {
+      "sha256": "e23864d9e9387edd9a4c78c6b459f58393de314f33c3e9effa507f49e816246c",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/the-empress": {
+      "sha256": "5daf1e93b41d0b2e929982f5f0e597b0db04a3acebce5b4b40529080653135ee",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/the-emperor": {
+      "sha256": "ee5a5ab0995c9972a72ba15ec9f04d57f0c1c41fa4ea9a11b341976245d3a9c2",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/the-hierophant": {
+      "sha256": "22bf7b954997ccd6c6c04f27ea974907cbe838d1ec5566034b7b60214e878622",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/the-lovers": {
+      "sha256": "3f9b185cd5a2b4b75b824d9951c6c2cb4fbb46d618785abaa8980c0d3a623a7d",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/the-chariot": {
+      "sha256": "c0390af7892ab666c4ab933a6ea09d4e1ce56405c39b4ff24cd958f525a0926c",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/strength": {
+      "sha256": "e41acce6e35cdde950d04c5598c890efb269c728de61677b76f789f97fa9da99",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/the-hermit": {
+      "sha256": "3ff2182b40bf576069038783394f931df6115fdd10f40685fc8fbd818827d171",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/wheel-of-fortune": {
+      "sha256": "5391bc25be518d0221f43b29516cdd92f4b5d44e90a513ea7242b2e702a58a18",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/justice": {
+      "sha256": "f94f7007837bd5e064fe88c11332a8d91a743fa3651789bfd2cfe44ea62626c8",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/the-hanged-man": {
+      "sha256": "258d1073ee1a5056de6dc18d177445f4b5036bfd1e5c97979ed54a457621dffe",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/death": {
+      "sha256": "59675f06ef9042d51f105d777ffbcabccf03a5c7ae04caea5e0d4c99c240d13c",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/temperance": {
+      "sha256": "9d31fe7a6336838f6de206bd8cef566d48195f19871f866b26757da7b5d06fae",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/the-devil": {
+      "sha256": "cc7e6cb007cf433be1156194307d9cbdcd3d6a288eb1e08a3335195d39d52bb9",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/the-tower": {
+      "sha256": "fd8ce46e5f805ee822dd72c716a840336a2047d44d4e7b94811080c474621d3f",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/the-star": {
+      "sha256": "bf6f6b12b519796d10a7bcd593a483950940bcbe1f4ca29fe196757c96f5f591",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/the-moon": {
+      "sha256": "5a4ac34b62b7e9263b3018ae12ff2766866d958f1dc3fbe355d301f8dfbe6d7d",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/the-sun": {
+      "sha256": "3f95ed7be41ff8bbea09f42c826da800f5bf052d3a0b38a2b5c38b0fd0fa8384",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/judgement": {
+      "sha256": "0a8aac983410033d5c476d7a4ad8a130358bfdd3a21bd0961491c3c8a6cd622e",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/the-world": {
+      "sha256": "4840671342f5df3751105411b8810371cc5914b647d1e6b9827a8aebb32d9179",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/ace-of-wands": {
+      "sha256": "7a4d3e1bf0db0a54f7dd5511606e25d5365dc0d1aa507eef7b6cc1b488b81b5c",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/two-of-wands": {
+      "sha256": "47377d4914eac5a2a399bc9c1b6e7eda9c3908a9bee26197c175f087d182ef50",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/three-of-wands": {
+      "sha256": "8b13581deedba7f04a6b80430d1db80d9bd0388847739050477ed6d512cf268f",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/four-of-wands": {
+      "sha256": "e38948611df186c0775e6281f86064ff57ed492705f62f5d243302d3f1796968",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/five-of-wands": {
+      "sha256": "e654621b36dab6c101e2fb4027805c674df71d39d5d491436d3573857bc1ddb7",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/six-of-wands": {
+      "sha256": "6e038e825af778caf296eaa74db704b35cb948aa17a25098ee2c2a597bd34d08",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/seven-of-wands": {
+      "sha256": "5a1aef3b01084db7ac2d6f66a2b29b77a55c8fc453e8df41ab645ff802fc6414",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/eight-of-wands": {
+      "sha256": "0652c1436ed8e4b1723c6e1406a6083d0c6dbec64bcbd530deb75a0677c7832d",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/nine-of-wands": {
+      "sha256": "54c50a96cd8078be3078ae2e75914d55feaabfa93bfaddda80ffeef656fff2b2",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/ten-of-wands": {
+      "sha256": "bbc3bd3823dcec484f3482b2a8bb9ef3f27b88ca9cf72268ac7ce09cea3ba4ef",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/page-of-wands": {
+      "sha256": "d612d7bb46891a5420e26918e37c36fdccfd8325ecefb38245b8c5e55b5fe202",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/knight-of-wands": {
+      "sha256": "040c8156463a796a0c1822dcf74136e5a5b9ce294fe1451d924be7de3cad0972",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/queen-of-wands": {
+      "sha256": "2ed895881200fcc4333db13f9ca327ffc1ba2191bf5658862b0116dd40480e40",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/king-of-wands": {
+      "sha256": "459ef10ae2c3ff8522c1b1ea864853a7cd428f63acc792b4be49fb096a583419",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/ace-of-cups": {
+      "sha256": "c1869d005b55bf705da21a9d3fb349cff27cae2a2568c12f25b6cb522b13c178",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/two-of-cups": {
+      "sha256": "cea623bfeb9c86f7c19bc533a9e0cd0f19c783785fba7f59d174c97c4588ba48",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/three-of-cups": {
+      "sha256": "bb491b426be6b7b76f8a62747466812af17cd980c4b1633d5da4c8cbeb283dcb",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/four-of-cups": {
+      "sha256": "79c73e9814ac587a8f601dcec06c3c5d474c4ceddfab0e4100d77b4efd149b78",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/five-of-cups": {
+      "sha256": "a50fdeb97caca276a7c675f6eafcdb5c412ff3f67ebb943fe8c12ab0f87f3374",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/six-of-cups": {
+      "sha256": "658ce541b1c89e7992ce5569318fbc10b352a914dbdbe93a0c90eb5a0deef78c",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/seven-of-cups": {
+      "sha256": "bb25548f60eb3b0839ed60459f8fa8983f8d4836a365762ff7c8592db403f60b",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/eight-of-cups": {
+      "sha256": "febb5bc91f08c6e360593a8b099cb6f5946ba0ea69a984ba842ba1a5add86cd2",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/nine-of-cups": {
+      "sha256": "1ea3c9acdc98a4ba472e00bd6a61378b3a0927f591aeabfad55ba4de88def097",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/ten-of-cups": {
+      "sha256": "4d642e84ce3f0d51407f1169848ee89db6f30e307a0c37aa8119223a54f21eb8",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/page-of-cups": {
+      "sha256": "f414b39a6010657cf88fd45ef2ad563fbbb983a06db3bef62fb7faa8c9e97032",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/knight-of-cups": {
+      "sha256": "bd51cf51ddf157b579fe104f9ee5e3b497fd3b954fb861db3d3459cf1e078f75",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/queen-of-cups": {
+      "sha256": "e7722b70a637899a00000bf6866a8e4ebdf86e58dc4c9551290dcc1f0594e4b5",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/king-of-cups": {
+      "sha256": "11b007a17a1a708b61b2c7fdb1d2639c51041f33b4bdc89f968ce9b9a8d2ceff",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/ace-of-swords": {
+      "sha256": "541613036eca19cbb583f116fb7e6c4c7364a21a53ea7ecf2a3182f30153a48b",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/two-of-swords": {
+      "sha256": "1734265ad1b52d8f07f2e99a49265fe4f45745ec2414bd490e2a2626d5654463",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/three-of-swords": {
+      "sha256": "1ebd4fcfb6f1c7a4a3ecd86e1a6dfc92ebbb467f983127f03ff1ad2144678a4f",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/four-of-swords": {
+      "sha256": "66a028db15429fd58144156fabcfaedbba715cde219c341cdad7ebc80417015f",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/five-of-swords": {
+      "sha256": "491f1c7bd7722c83a39eabc4f6595271526d49e9d33913f798eb7961a0fab312",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/six-of-swords": {
+      "sha256": "3deaf36fcb6c9418ffc35e5d2f9c81a8d76b8afa1514a4d0a129ba67c722c041",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/seven-of-swords": {
+      "sha256": "e8482e0f07f9e34ae6d5c2c5b5817dd72d46f5b41d93811d2a40eb204b99dc51",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/eight-of-swords": {
+      "sha256": "63f32ad5eb80d5b9c01048cb74636be8c8b78d05ab6e88a9edad3365df56b47a",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/nine-of-swords": {
+      "sha256": "8ff73ea381b44a5249d25242f5a53d4913d19346c36f57d4043d980cc48946cd",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/ten-of-swords": {
+      "sha256": "2c2f4e886486387c5fe8c8b7d34bd6ff6cad18f859249ffd7ed114bada5b4fbb",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/page-of-swords": {
+      "sha256": "dde705824f78d592c485d249e25751368eb1fd4fa7ba88f04b81ea937db64919",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/knight-of-swords": {
+      "sha256": "a107f013df44738a9f14eb6654e246064b8f7b300e08f5e00e8867fe0371a6b8",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/queen-of-swords": {
+      "sha256": "485db7b81ce061bd832765cd360b0b0fec43b91f2ae3d2a0ccf1d666a353bdb2",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/king-of-swords": {
+      "sha256": "1a6e9fa88e0d72f853ff700daa755bd308b40e10c2cf84cb90642a8862e7f8e9",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/ace-of-pentacles": {
+      "sha256": "fb787efc6d3374cc919192321601332e97539337d8a4baabf310b74625d374a8",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/two-of-pentacles": {
+      "sha256": "5e8f3aaf45035693adc85a68876c62a5041df2a781b83edc2548ea2928bc57b7",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/three-of-pentacles": {
+      "sha256": "f283a8627e3d8f5769287115f5fd2da15162fff418611c0d2a35ec9c02df42e1",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/four-of-pentacles": {
+      "sha256": "abaabf74e9d7a653c373d78eef1af5b86d932b7df3029eec967c35e10c13ff97",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/five-of-pentacles": {
+      "sha256": "0ac32d0d94738cf0c44cc9692b8797031fd8fb35bc54821465d28fd87949732a",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/six-of-pentacles": {
+      "sha256": "c2cf8c4775cd48ce607beb07fe0e0ab289219641da4744fc40fa03eacba8b790",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/seven-of-pentacles": {
+      "sha256": "97cad489aeda31c87a058ec3152e96fd8173b304dbb9baa0c0cbd16cfcd51324",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/eight-of-pentacles": {
+      "sha256": "65b7d3c72b05e75edb88737f067186917dd22fbf2b8905d292d76414f50a1c05",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/nine-of-pentacles": {
+      "sha256": "8584897d63f210d2f161e4033a757c3a5e40e4ef4402cc24246b0bff781bf246",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/ten-of-pentacles": {
+      "sha256": "1c5df182a770924ff4ab7b659376b698e392f98e8b4b7caa79475cb0ade3315f",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/page-of-pentacles": {
+      "sha256": "33da48cd1444f24bc24e3a6ff1995587098a9137d5d4e1fec361424fec80efb1",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/knight-of-pentacles": {
+      "sha256": "d1329596063eaed6b940b0254f52e4520bdb11820b27e2b03da04c8957959797",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/queen-of-pentacles": {
+      "sha256": "3ded532c7695894d9a82552e48cd1e184e01d0100659818903914406da88c4b3",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/cards/king-of-pentacles": {
+      "sha256": "e9f23a749d8eb0d51fc40bb6b54f3c128278b3953e7dc69583b826421fc926bf",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/today/2026-12-02": {
+      "sha256": "18feda4a9ed2153eddb7401877fa24a7c294b4e8ea8d2ffa843330a3b0ae464e",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/today/2026-12-03": {
+      "sha256": "18feda4a9ed2153eddb7401877fa24a7c294b4e8ea8d2ffa843330a3b0ae464e",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/today/2026-12-04": {
+      "sha256": "18feda4a9ed2153eddb7401877fa24a7c294b4e8ea8d2ffa843330a3b0ae464e",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/today/2026-12-05": {
+      "sha256": "18feda4a9ed2153eddb7401877fa24a7c294b4e8ea8d2ffa843330a3b0ae464e",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/today/2026-12-06": {
+      "sha256": "18feda4a9ed2153eddb7401877fa24a7c294b4e8ea8d2ffa843330a3b0ae464e",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/pricing": {
+      "sha256": "6380184f1ef7dbc4efe3649bd8d53f586bf74ab2fa06b98251aec4c0b605b259",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/today/2026-12-07": {
+      "sha256": "18feda4a9ed2153eddb7401877fa24a7c294b4e8ea8d2ffa843330a3b0ae464e",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    },
+    "/today/2026-12-08": {
+      "sha256": "18feda4a9ed2153eddb7401877fa24a7c294b4e8ea8d2ffa843330a3b0ae464e",
+      "updated_at": "2026-12-08T09:05:30+00:00"
+    }
+  }
+}

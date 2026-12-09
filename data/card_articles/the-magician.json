@@ -1,0 +1,267 @@
+{
+  "schema_version": 1,
+  "slug": "the-magician",
+  "source_sha256": "bb8c96937ac3a5a5cebd946b49c96bbbbcc369586a0ab0ce140f5a8877de2c4e",
+  "languages": {
+    "en": {
+      "title": "The Magician: Focus, Skill, and Intentional Action",
+      "sections": {
+        "overview": {
+          "heading": "The Magician Overview",
+          "body": "The Magician, numbered I in the Major Arcana, represents the moment when possibility becomes purposeful action. Unlike a Minor Arcana card describing one practical sphere, it addresses the broader relationship between will, skill, attention, and agency. Inspiration alone is not enough; the card asks how an idea can be given form through tools already at hand. It often appears when resourcefulness matters more than waiting for perfect conditions. Its central reflection is simple but demanding: What are you prepared to concentrate on, and how can you connect intention with disciplined execution?"
+        },
+        "upright": {
+          "heading": "Upright Meaning",
+          "body": "Upright, The Magician emphasizes focused initiative, capable communication, and the satisfaction of making something tangible. You may already possess more useful knowledge, time, access, or experience than you recognize. The task is to combine those resources deliberately rather than collecting more without applying them. This card favors a clear objective, a workable first step, and active participation. Confidence here does not mean pretending to master everything; it means trusting your ability to learn, adapt, and use your present skills effectively. Choose one aim, name the tools it requires, and begin creating evidence of progress."
+        },
+        "reversed": {
+          "heading": "Reversed Meaning",
+          "body": "Reversed, The Magician is not simply powerlessness. Its focused energy may be scattered, delayed, poorly directed, or separated from honest purpose. You might be juggling too many beginnings, polishing an image instead of developing competence, or leaving useful abilities dormant because no priority has been chosen. In some situations, it can flag persuasive language unsupported by action, including your own promises to yourself. Return to alignment: clarify what you intend, what you can realistically do, and whether your methods match your values. One completed task may restore momentum more effectively than several impressive plans."
+        },
+        "love": {
+          "heading": "Love and Relationships",
+          "body": "For singles, The Magician encourages active, authentic participation in meeting people rather than waiting passively for connection. This might mean communicating interest clearly, improving how you introduce yourself, or choosing settings where your genuine strengths can be seen. Attraction benefits from confidence, but performance should not replace sincerity. For partners, the card highlights what can be created through shared intention: a repaired routine, a planned experience, or a more direct style of conversation. Reversed, it may point to mixed signals, charm without follow-through, or competing priorities. Judge the relationship by observable communication and conduct, not assumptions about another person's private thoughts."
+        },
+        "career": {
+          "heading": "Career and Work",
+          "body": "At work, The Magician supports roles requiring initiative, presentation, technical ability, coordination, or turning concepts into deliverables. It can describe a productive stage for drafting a proposal, demonstrating a skill, leading a defined project, or combining abilities that are usually kept separate. Because this is Major Arcana I, the emphasis is on authorship and conscious direction rather than routine productivity alone. Reversed, it asks whether multitasking is weakening your results or whether you are overselling what can be completed. Inventory your actual resources, define the outcome, and let a finished example speak more clearly than ambition by itself."
+        },
+        "money": {
+          "heading": "Money and Resources",
+          "body": "Financially, The Magician concerns resourcefulness and intentional handling of what is available. It may encourage using a neglected skill, organizing accounts, comparing recurring costs, or assigning money to a clearly named purpose. The upright card favors informed action over vague optimism. Reversed, it can reflect scattered spending, clever rationalizations, forgotten subscriptions, or plans that depend on unrealistic follow-through. Avoid treating confidence as proof. Review the facts, separate needs from persuasive wants, and choose a manageable system you will actually maintain. The card offers a prompt for awareness, not a guarantee of profit or a substitute for professional financial guidance."
+        },
+        "yes_no": {
+          "heading": "Yes or No",
+          "body": "The Magician leans toward yes when the question concerns beginning, communicating, applying a skill, or using resources already within reach. Its answer is conditional: favorable potential still requires concentration, preparation, and ethical action. If reversed, the tendency becomes “not yet” rather than an absolute no, especially when the goal is unclear or effort is divided. Before proceeding, ask whether you can state the intended result in one sentence and identify the first concrete action. If not, refine the plan before seeking momentum."
+        },
+        "symbolism": {
+          "heading": "Rider–Waite–Smith Symbolism",
+          "body": "In the Rider–Waite–Smith image, the figure raises a wand toward the sky while pointing the other hand toward the earth. This is the visible pose; interpretively, it suggests directing inspiration into material form and connecting intention with action. Above his head appears an infinity sign, commonly read as continuing potential and the disciplined circulation of energy rather than limitless automatic power. On the table lie a wand, cup, sword, and pentacle, the four suit emblems. Their actual presence shows a complete set of elemental tools; symbolically, they indicate access to desire, feeling, thought, and practical resources. Red roses and white lilies grow around him, visually framing the scene; they are often interpreted as passion shaped by clarity or purity of purpose. His white garment and red outer robe reinforce that meeting of clear intention and active will. The imagery therefore asks not whether tools exist, but whether they are being consciously coordinated."
+        }
+      }
+    },
+    "zh": {
+      "title": "魔术师：专注、技能与有意识的行动",
+      "sections": {
+        "overview": {
+          "heading": "魔术师概述",
+          "body": "魔术师是大阿尔卡那一号，象征可能性转化为有目的行动的时刻。不同于聚焦某一生活领域的小阿尔卡那，它讨论的是意志、技能、注意力与自主行动之间更广泛的关系。灵感本身并不足够；这张牌追问你如何运用手边已有的工具，让想法获得具体形态。它常提醒人，与其等待完美条件，不如发挥现有资源。核心问题是：你准备把精力集中在哪里，又将怎样以自律执行连接意图与成果？"
+        },
+        "upright": {
+          "heading": "正位含义",
+          "body": "正位魔术师强调主动聚焦、有效沟通，以及把构想做成实物或成果的满足感。你拥有的知识、时间、渠道或经验，可能比自己意识到的更多；重点不是继续囤积方法，而是有意识地组合并应用资源。这张牌支持明确目标、设计可行的第一步并亲自参与。此处的自信并非假装无所不能，而是相信自己能够学习、调整，并妥善使用当前技能。选定一个目标，列清所需工具，再用可见进展验证能力。"
+        },
+        "reversed": {
+          "heading": "逆位含义",
+          "body": "逆位魔术师不等于毫无力量，更可能表示能量分散、行动拖延、方向失准，或手段与真实目的脱节。你也许同时开启太多事情，只顾经营形象而没有磨炼本领，或因迟迟未定优先级而闲置了有用能力。它有时也提示言辞动听却缺少行动，包括你对自己许下却未落实的承诺。重新校准意图、现实能力与价值原则；完成一项小而明确的任务，往往比保留数个漂亮计划更能恢复动力。"
+        },
+        "love": {
+          "heading": "爱情与关系",
+          "body": "对单身者而言，魔术师鼓励主动而真诚地参与相识过程，而非被动等待连接发生。你可以清楚表达兴趣、改善自我介绍方式，或选择能自然展现长处的场合。自信有助于吸引，但表演感不应取代诚意。对伴侣而言，它强调双方凭共同意图创造改变，例如修复日常相处节奏、策划一次共同体验，或建立更直接的沟通方式。逆位可能对应信号混杂、魅力多于兑现，或各自优先事项冲突。应依据可观察的言行与沟通评估关系，不把牌当作他人内心想法的证据。"
+        },
+        "career": {
+          "heading": "事业与工作",
+          "body": "在工作中，魔术师支持需要主动性、表达展示、技术能力、统筹协调，或把概念转化为交付成果的任务。它适合起草提案、现场展示技能、带领边界清楚的项目，或整合平时分开使用的多种能力。作为大阿尔卡那一号，它强调对方向的主动书写，而不只是维持例行效率。逆位则要求检查：多任务是否正在削弱质量，承诺是否超过实际产能。盘点现有资源，定义完成标准，让成品比雄心更有说服力。"
+        },
+        "money": {
+          "heading": "金钱与资源",
+          "body": "在金钱议题上，魔术师关注如何机敏而有目的地管理现有资源。它可能提示重新使用被忽略的技能、整理账户、比较持续性支出，或为每笔钱设定清楚用途。正位偏向基于信息采取行动，而非依赖模糊乐观。逆位可能反映零散消费、聪明的自我合理化、遗忘的订阅，或建立在不切实际执行力上的计划。不要把自信当成事实证明；核对数据、区分需要与被包装得诱人的欲望，并采用自己确实能维持的管理方式。"
+        },
+        "yes_no": {
+          "heading": "是或否",
+          "body": "当问题涉及开始行动、进行沟通、应用技能或调用手边资源时，魔术师倾向于“是”，但这是有条件的肯定：潜力仍需专注、准备与合乎原则的行动才能落实。逆位更接近“暂时不宜”，而非绝对否定，尤其是在目标含糊或精力分散时。若你尚不能用一句话说清预期结果，也无法指出第一个具体动作，应先收束计划再推进。"
+        },
+        "symbolism": {
+          "heading": "莱德—韦特—史密斯牌面象征",
+          "body": "在莱德—韦特—史密斯牌面中，人物一手举杖指向天空，另一手指向地面；这是可见姿势，解释上常象征把灵感导入现实，使意图连接行动。他头顶确实画有无限符号，通常被理解为持续潜能与受纪律引导的能量循环，而非自动获得无穷力量。桌上摆着权杖、圣杯、宝剑与星币四种花色标志；画面展示的是一套完整工具，象征层面则对应欲望、情感、思想与现实资源。周围可见红玫瑰和白百合，常被解读为热情受到清晰或纯粹目的的塑造；白色内衣与红色外袍也呼应清明意图和积极意志。整幅图真正追问的不是工具是否存在，而是你能否有意识地协调它们。"
+        }
+      }
+    },
+    "ko": {
+      "title": "마법사: 집중, 기술, 의도적 행동의 의미",
+      "sections": {
+        "overview": {
+          "heading": "마법사 개요",
+          "body": "메이저 아르카나 1번인 마법사는 가능성이 의도적인 행동으로 전환되는 순간을 상징한다. 특정 생활 영역의 사건을 다루는 마이너 아르카나와 달리, 이 카드는 의지와 기술, 주의력, 주도권을 어떻게 연결하는지 묻는다. 영감이나 좋은 아이디어만으로는 충분하지 않으며, 이미 손에 들어온 도구를 사용해 생각에 구체적인 형태를 부여해야 한다. 완벽한 조건이 갖춰질 때까지 기다리기보다 현재의 지식, 경험, 시간과 기회를 창의적으로 조합하는 태도가 중요하다. 마법사의 핵심 질문은 단순하지만 까다롭다. 지금 무엇에 온전히 집중할 준비가 되어 있으며, 의도를 꾸준한 실행으로 이어 줄 방법은 무엇인가? 이 카드는 모든 것을 통제할 수 있다고 주장하기보다, 자신이 실제로 움직일 수 있는 범위를 분명히 하라고 권한다."
+        },
+        "upright": {
+          "heading": "정방향 의미",
+          "body": "정방향의 마법사는 집중된 주도성, 능숙한 의사소통, 아이디어를 눈에 보이는 결과물로 만드는 만족감을 강조한다. 필요한 지식이나 시간, 접근 권한, 경험을 이미 갖고 있으면서도 그 가치를 과소평가하고 있을 수 있다. 지금 필요한 것은 새로운 도구를 끝없이 모으는 일이 아니라 가진 자원을 하나의 목적 아래 의식적으로 결합하는 것이다. 명확한 목표를 정하고, 실행 가능한 첫 단계를 선택하며, 결과가 생기는 과정에 직접 참여할 때 이 카드의 힘이 살아난다. 여기서 자신감은 모든 것을 안다고 과장하는 태도가 아니다. 배우고 조정하며 현재의 기술을 효과적으로 활용할 수 있다는 신뢰에 가깝다. 이루고 싶은 목표를 하나 고른 뒤 필요한 도구를 구체적으로 적어 보고, 작은 초안이나 시제품처럼 진전을 확인할 수 있는 증거부터 만들어 보는 것이 좋다."
+        },
+        "reversed": {
+          "heading": "역방향 의미",
+          "body": "역방향의 마법사는 단순한 무능력이나 힘의 상실을 뜻하지 않는다. 본래 강한 집중력이 여러 방향으로 흩어졌거나, 실행이 지연되거나, 능력이 정직한 목적과 분리된 상태를 비출 수 있다. 여러 일을 동시에 시작한 채 어느 것도 마무리하지 못하거나, 실제 역량을 기르기보다 유능해 보이는 인상을 다듬는 데 힘을 쓰고 있을 가능성도 점검할 만하다. 쓸 만한 재능이 있어도 우선순위를 정하지 않아 방치될 수 있으며, 행동으로 뒷받침되지 않는 설득력 있는 말이나 스스로에게 한 공허한 약속을 가리키기도 한다. 해결책은 더 큰 선언이 아니라 의도와 능력, 방법을 다시 일치시키는 것이다. 현실적으로 무엇을 할 수 있는지, 그 방식이 자신의 가치와 맞는지 확인하자. 인상적인 계획 여러 개보다 완료된 과업 하나가 흐름을 되살리는 데 더 효과적이다."
+        },
+        "love": {
+          "heading": "사랑과 관계",
+          "body": "싱글에게 마법사는 인연이 나타나기만을 기다리기보다 만남의 과정에 능동적이고 진솔하게 참여하라고 권한다. 관심이 있다면 알아볼 수 있게 표현하고, 자신을 소개하는 방식을 다듬거나, 실제 장점이 자연스럽게 드러나는 모임과 환경을 선택할 수 있다. 자신감은 매력을 돋보이게 하지만 상대에게 잘 보이기 위한 연기가 진정성을 대신해서는 안 된다. 연인이 있는 경우에는 두 사람이 공유한 의도로 무엇을 새롭게 만들 수 있는지가 중요하다. 흐트러진 생활 리듬을 함께 고치거나, 구체적인 경험을 계획하거나, 에둘러 말하던 습관을 더 직접적인 대화로 바꾸는 식이다. 역방향이라면 엇갈린 신호, 말뿐인 매력, 약속을 따르지 않는 행동, 서로 충돌하는 우선순위를 살펴야 한다. 상대의 속마음을 추측하기보다 실제 대화와 반복되는 행동을 기준으로 관계를 평가하고, 원하는 변화를 함께 실행할 수 있는 문장으로 합의하는 편이 유익하다."
+        },
+        "career": {
+          "heading": "직업과 업무",
+          "body": "업무에서 마법사는 주도성, 발표력, 기술적 숙련, 조율 능력, 개념을 납품 가능한 결과물로 바꾸는 역량이 필요한 상황과 잘 맞는다. 제안서의 첫 초안을 작성하거나, 보유 기술을 시연하거나, 범위가 분명한 프로젝트를 이끌거나, 평소 따로 사용하던 능력들을 하나의 작업에 결합하는 단계일 수 있다. 메이저 아르카나 1번이라는 점에서 단순히 반복 업무를 많이 처리하는 것보다 자신의 방향을 의식적으로 정하고 결과에 저자로서 책임지는 태도가 강조된다. 역방향은 과도한 멀티태스킹이 완성도를 떨어뜨리는지, 실제로 끝낼 수 있는 범위보다 성과를 과장해 말하는지 묻는다. 사용할 수 있는 시간, 인력, 기술, 권한을 정확히 파악하고 완성 기준을 먼저 정하자. 막연한 포부를 설명하는 것보다 작더라도 끝낸 사례 하나를 제시하는 편이 능력을 더 선명하게 보여 준다."
+        },
+        "money": {
+          "heading": "돈과 자원",
+          "body": "금전 영역의 마법사는 큰 행운보다 현재 자원을 기민하고 의도적으로 다루는 태도에 초점을 둔다. 방치한 기술을 생활에 유용하게 활용하고, 계좌와 지출 항목을 정리하며, 반복 비용을 비교하거나, 돈마다 분명한 용도를 배정하는 행동이 이 카드와 연결된다. 정방향은 막연한 낙관보다 확인된 정보에 근거한 실행을 지지한다. 역방향은 여러 곳으로 새는 지출, 그럴듯한 자기합리화, 잊고 있던 정기 결제, 꾸준히 실천하기 어려운 계획을 비출 수 있다. 자신감이 있다는 사실을 객관적인 근거로 착각하지 않는 것이 중요하다. 실제 수입과 비용을 검토하고 필요와 설득력 있게 포장된 욕구를 구분한 뒤, 계속 유지할 수 있을 만큼 단순한 관리 방식을 선택하자. 마법사는 자원에 대한 인식을 높이는 성찰의 계기이지, 수익을 보장하거나 전문적인 재정 조언을 대신하는 근거는 아니다."
+        },
+        "yes_no": {
+          "heading": "예 또는 아니요",
+          "body": "마법사는 새로운 일을 시작하거나, 의사를 분명히 전달하거나, 기술을 적용하거나, 이미 닿을 수 있는 자원을 활용하는 질문에서 대체로 ‘예’ 쪽으로 기운다. 다만 이 긍정은 자동으로 이루어지는 결과가 아니라 조건부 가능성이다. 집중과 준비가 필요하며, 목적을 위해 사용하는 수단도 정직하고 책임 있는 것이어야 한다. 역방향이라면 절대적인 ‘아니요’보다는 ‘아직은 아니다’에 가깝다. 목표가 흐리거나 노력이 여러 갈래로 나뉜 상태라면 먼저 방향을 정돈해야 한다. 진행하기 전에 원하는 결과를 한 문장으로 말할 수 있는지, 그리고 지금 당장 취할 첫 행동을 하나 지목할 수 있는지 확인해 보자. 둘 중 하나라도 답하기 어렵다면 추진력을 억지로 만들기보다 계획을 구체화하고 자원을 다시 배치하는 편이 낫다."
+        },
+        "symbolism": {
+          "heading": "라이더–웨이트–스미스 상징",
+          "body": "라이더–웨이트–스미스 카드에서 마법사는 한 손으로 완드를 하늘 높이 들고, 다른 손은 땅을 향해 가리킨다. 이것이 화면에 실제로 묘사된 자세이며, 해석상으로는 영감과 의지를 현실의 행동으로 내려보내고 위와 아래를 연결하는 몸짓으로 읽힌다. 머리 위에는 무한대 기호가 보인다. 이는 저절로 주어지는 무제한의 권능이라기보다, 지속되는 잠재력과 에너지를 절제 있게 순환시키는 능력을 상징한다고 흔히 해석된다. 탁자 위에는 완드, 컵, 소드, 펜타클이 모두 놓여 있다. 실제로 네 슈트의 상징물이 완전한 한 벌을 이루며, 상징적으로는 욕망과 창조성, 감정, 사고와 판단, 물질적 자원에 모두 접근할 수 있음을 나타낸다. 주변의 붉은 장미와 흰 백합은 장면을 둘러싸고 자란다. 이 꽃들은 열정이 명료함 또는 순수한 목적에 의해 다듬어지는 모습으로 해석되곤 한다. 인물의 흰옷과 붉은 겉옷 역시 깨끗한 의도와 능동적인 의지의 결합을 강화한다. 따라서 이 그림의 질문은 도구가 있는지가 아니라, 서로 다른 도구를 한 목적 아래 의식적으로 조율하고 있는지에 있다."
+        }
+      }
+    },
+    "es": {
+      "title": "El Mago: concentración, habilidad y acción intencional",
+      "sections": {
+        "overview": {
+          "heading": "Panorama general de El Mago",
+          "body": "El Mago, número I de los Arcanos Mayores, representa el instante en que una posibilidad se convierte en acción deliberada. A diferencia de los Arcanos Menores, que suelen situarse en ámbitos concretos de la experiencia, esta carta aborda una cuestión más amplia: la relación entre voluntad, destreza, atención y capacidad de actuar. La inspiración no basta; hace falta darle forma mediante las herramientas disponibles. El Mago suele cobrar relevancia cuando el ingenio importa más que esperar condiciones perfectas. Su pregunta central es sencilla, aunque exigente: ¿en qué estás dispuesto a concentrarte y cómo puedes unir intención y ejecución disciplinada?"
+        },
+        "upright": {
+          "heading": "Significado de El Mago al derecho",
+          "body": "Al derecho, El Mago subraya la iniciativa enfocada, la comunicación hábil y la satisfacción de volver tangible una idea. Quizá ya dispongas de más conocimientos, tiempo, contactos o experiencia de lo que reconoces. La tarea consiste en combinar esos recursos con intención, no en seguir acumulándolos sin aplicarlos. La carta favorece un objetivo claro, un primer paso viable y la participación activa. Aquí, la confianza no implica fingir que dominas todo, sino reconocer que puedes aprender, adaptarte y emplear eficazmente tus capacidades actuales. Escoge una meta, identifica las herramientas necesarias y produce una primera prueba concreta de avance."
+        },
+        "reversed": {
+          "heading": "Significado de El Mago invertido",
+          "body": "Invertido, El Mago no equivale simplemente a impotencia. Su energía concentrada puede hallarse dispersa, demorada, mal orientada o separada de un propósito honesto. Tal vez estés iniciando demasiadas cosas, cuidando más la imagen que la competencia real o dejando capacidades útiles sin emplear porque no has establecido prioridades. También puede señalar un discurso persuasivo sin acciones que lo respalden, incluidas las promesas que te haces. Conviene recuperar la coherencia: aclara qué pretendes, qué puedes realizar de manera realista y si tus métodos concuerdan con tus valores. Una tarea terminada puede restaurar más impulso que varios planes deslumbrantes."
+        },
+        "love": {
+          "heading": "El Mago en el amor y las relaciones",
+          "body": "Para quien está soltero, El Mago aconseja participar de forma activa y auténtica en la búsqueda de conexión, en lugar de limitarse a esperar. Puede traducirse en expresar interés con claridad, mejorar la manera de presentarte o frecuentar entornos donde tus cualidades genuinas resulten visibles. La seguridad favorece la atracción, pero actuar un personaje no sustituye la sinceridad. En pareja, destaca lo que puede crearse mediante una intención compartida: reparar una rutina, planear una experiencia o conversar de forma más directa. Invertido, puede reflejar señales contradictorias, encanto sin continuidad o prioridades enfrentadas. Evalúa la relación según conductas y comunicaciones observables, no mediante suposiciones sobre pensamientos ajenos."
+        },
+        "career": {
+          "heading": "El Mago en el trabajo y la carrera",
+          "body": "En el ámbito laboral, El Mago favorece funciones que exigen iniciativa, presentación, capacidad técnica, coordinación o transformación de conceptos en resultados concretos. Puede describir una etapa propicia para redactar una propuesta, demostrar una habilidad, dirigir un proyecto definido o integrar competencias que normalmente utilizas por separado. Como Arcano Mayor I, enfatiza la autoría consciente y la dirección personal, no solo la productividad rutinaria. Invertido, pregunta si la multitarea está debilitando tus resultados o si prometes más de lo que puedes entregar. Haz inventario de los recursos reales, define el resultado y permite que un ejemplo terminado hable con mayor claridad que la ambición aislada."
+        },
+        "money": {
+          "heading": "El Mago en el dinero y los recursos",
+          "body": "En cuestiones económicas, El Mago se relaciona con el ingenio y el uso intencional de lo disponible. Puede sugerir aprovechar una habilidad olvidada, ordenar cuentas, comparar gastos recurrentes o asignar dinero a un propósito específico. Al derecho, favorece la acción informada frente al optimismo impreciso. Invertido, puede mostrar gastos dispersos, justificaciones ingeniosas, suscripciones olvidadas o planes dependientes de una constancia poco realista. No confundas seguridad con evidencia: revisa los datos, distingue necesidades de deseos presentados de forma persuasiva y adopta un sistema sencillo que puedas mantener. Es una invitación a la conciencia financiera, no una garantía de ganancias ni asesoramiento profesional."
+        },
+        "yes_no": {
+          "heading": "El Mago: respuesta de sí o no",
+          "body": "El Mago se inclina hacia el sí cuando la pregunta trata de comenzar, comunicar, aplicar una habilidad o utilizar recursos que ya están al alcance. Sin embargo, es un sí condicionado: el potencial favorable requiere concentración, preparación y una conducta ética. Invertido, la tendencia se acerca más a «todavía no» que a una negativa absoluta, sobre todo si la meta es confusa o el esfuerzo está dividido. Antes de avanzar, comprueba si puedes expresar el resultado deseado en una frase e identificar la primera acción concreta. Si no puedes, afina el plan antes de buscar impulso."
+        },
+        "symbolism": {
+          "heading": "Simbolismo de El Mago en Rider–Waite–Smith",
+          "body": "En la imagen Rider–Waite–Smith, la figura alza una vara hacia el cielo mientras señala la tierra con la otra mano. Esa es la postura visible; en el plano interpretativo, sugiere conducir la inspiración hacia una forma material y conectar intención con acción. Sobre su cabeza aparece el signo del infinito, generalmente asociado con el potencial continuo y la circulación disciplinada de la energía, no con un poder automático e ilimitado. En la mesa se ven una vara, una copa, una espada y un pentáculo, emblemas de los cuatro palos. Su presencia constituye visualmente un juego completo de herramientas; simbólicamente, indica acceso al deseo, la emoción, el pensamiento y los recursos prácticos. Rosas rojas y lirios blancos rodean al personaje: en la escena aportan color y vegetación, mientras que su lectura tradicional vincula la pasión con la claridad de propósito. La túnica blanca y el manto rojo refuerzan esa unión entre intención nítida y voluntad activa. La imagen, por tanto, no pregunta si existen herramientas, sino si están siendo coordinadas conscientemente."
+        }
+      }
+    },
+    "fr": {
+      "title": "Le Bateleur : concentration, savoir-faire et action intentionnelle",
+      "sections": {
+        "overview": {
+          "heading": "Vue d’ensemble du Bateleur",
+          "body": "Le Bateleur, arcane majeur numéro I, représente l’instant où une possibilité devient une action délibérée. Contrairement à un arcane mineur associé à un domaine particulier de l’expérience, il interroge plus largement les rapports entre volonté, savoir-faire, attention et pouvoir d’agir. L’inspiration seule ne suffit pas : comment donner corps à une idée avec les moyens déjà disponibles ? Cette carte apparaît volontiers lorsque l’ingéniosité importe davantage que l’attente de conditions parfaites. Sa question centrale est simple, mais exigeante : sur quoi êtes-vous prêt à concentrer vos efforts, et comment unir intention claire et exécution disciplinée ?"
+        },
+        "upright": {
+          "heading": "Signification à l’endroit",
+          "body": "À l’endroit, Le Bateleur met l’accent sur l’initiative ciblée, l’habileté à communiquer et la satisfaction de produire quelque chose de tangible. Vous disposez peut-être déjà de plus de connaissances, de temps, d’accès ou d’expérience que vous ne le pensez. Il s’agit de combiner délibérément ces ressources, plutôt que d’en accumuler de nouvelles sans les employer. La carte favorise un objectif précis, une première étape réalisable et une participation active. Ici, avoir confiance ne signifie pas prétendre tout maîtriser, mais se savoir capable d’apprendre, de s’adapter et d’utiliser efficacement ses compétences présentes. Choisissez un but, nommez les outils nécessaires, puis créez une première preuve concrète d’avancement."
+        },
+        "reversed": {
+          "heading": "Signification à l’envers",
+          "body": "À l’envers, Le Bateleur ne signifie pas simplement l’impuissance. Son énergie concentrée peut être dispersée, retardée, mal orientée ou séparée d’une intention honnête. Vous jonglez peut-être avec trop de commencements, soignez votre image au lieu de développer votre compétence, ou laissez des aptitudes utiles en sommeil faute d’avoir défini une priorité. Dans certains contextes, la carte signale aussi des paroles persuasives que les actes ne soutiennent pas, y compris les promesses que vous vous faites. Revenez à l’alignement : précisez votre intention, vos capacités réalistes et l’accord entre vos méthodes et vos valeurs. Une tâche achevée rétablira parfois mieux l’élan que plusieurs projets impressionnants."
+        },
+        "love": {
+          "heading": "Amour et relations",
+          "body": "Pour une personne célibataire, Le Bateleur encourage une participation active et authentique aux rencontres, plutôt qu’une attente passive. Cela peut consister à exprimer clairement son intérêt, à mieux se présenter ou à fréquenter des lieux où ses qualités réelles peuvent apparaître. L’assurance nourrit l’attirance, mais la mise en scène ne doit pas remplacer la sincérité. En couple, la carte souligne ce qui peut être créé grâce à une intention commune : restaurer une routine, organiser une expérience ou adopter une communication plus directe. À l’envers, elle peut évoquer des signaux contradictoires, du charme sans suite ou des priorités concurrentes. Évaluez la relation d’après les échanges et les comportements observables, non selon des suppositions sur les pensées privées de l’autre."
+        },
+        "career": {
+          "heading": "Travail et carrière",
+          "body": "Dans le travail, Le Bateleur soutient les fonctions qui demandent de l’initiative, de la présentation, une capacité technique, de la coordination ou la transformation d’un concept en résultat livrable. Il peut marquer une phase productive pour rédiger une proposition, démontrer un savoir-faire, diriger un projet bien défini ou réunir des compétences habituellement séparées. Puisqu’il s’agit de l’arcane majeur I, l’accent porte sur la prise en main et l’orientation consciente, au-delà de la productivité routinière. À l’envers, demandez-vous si le multitâche affaiblit vos résultats ou si vous promettez davantage que vous ne pouvez accomplir. Inventoriez vos ressources, définissez le résultat attendu et laissez un exemple terminé parler plus clairement que l’ambition seule."
+        },
+        "money": {
+          "heading": "Argent et ressources",
+          "body": "Sur le plan financier, Le Bateleur concerne l’ingéniosité et la gestion intentionnelle de ce qui est disponible. Il peut inviter à exploiter une compétence négligée, organiser ses comptes, comparer les frais récurrents ou affecter une somme à un objectif explicitement nommé. À l’endroit, il privilégie l’action informée plutôt qu’un optimisme vague. À l’envers, il peut refléter des dépenses dispersées, des justifications habiles, des abonnements oubliés ou des plans reposant sur une discipline irréaliste. Ne prenez pas l’assurance pour une preuve. Examinez les faits, distinguez les besoins des envies rendues séduisantes par le discours, puis choisissez un système simple que vous pourrez maintenir. Cette carte favorise la prise de conscience ; elle ne garantit aucun profit et ne remplace pas un conseil financier professionnel."
+        },
+        "yes_no": {
+          "heading": "Réponse par oui ou non",
+          "body": "Le Bateleur penche vers le oui lorsque la question porte sur un commencement, une communication, l’application d’une compétence ou l’emploi de ressources déjà accessibles. Ce oui reste conditionnel : un potentiel favorable demande encore concentration, préparation et conduite éthique. À l’envers, la tendance devient plutôt « pas encore » qu’un non absolu, surtout si l’objectif manque de clarté ou si les efforts se dispersent. Avant d’agir, vérifiez si vous pouvez formuler le résultat souhaité en une phrase et nommer la première action concrète. Sinon, affinez le plan avant de chercher l’élan."
+        },
+        "symbolism": {
+          "heading": "Symbolisme Rider–Waite–Smith",
+          "body": "Dans l’image Rider–Waite–Smith, le personnage lève une baguette vers le ciel tandis que son autre main désigne la terre. Telle est la posture visible ; sur le plan interprétatif, elle suggère le passage de l’inspiration à la forme matérielle et l’union de l’intention avec l’action. Au-dessus de sa tête figure un signe d’infini, souvent lu comme un potentiel continu et une circulation disciplinée de l’énergie, non comme un pouvoir automatiquement illimité. Sur la table reposent une baguette, une coupe, une épée et un pentacle, emblèmes réels des quatre couleurs. Leur présence forme un ensemble complet d’outils élémentaires ; symboliquement, ceux-ci évoquent le désir, le sentiment, la pensée et les ressources pratiques. Des roses rouges et des lys blancs encadrent visiblement la scène : ils sont couramment interprétés comme la passion structurée par la clarté ou la pureté d’intention. Le vêtement blanc et la robe extérieure rouge renforcent cette rencontre entre dessein lucide et volonté active. L’image demande donc moins si les outils existent que s’ils sont consciemment coordonnés."
+        }
+      }
+    },
+    "de": {
+      "title": "Der Magier: Fokus, Können und bewusstes Handeln",
+      "sections": {
+        "overview": {
+          "heading": "Der Magier im Überblick",
+          "body": "Der Magier, die Nummer I der Großen Arkana, verkörpert den Augenblick, in dem aus einer Möglichkeit zielgerichtetes Handeln wird. Anders als eine Karte der Kleinen Arkana, die einen bestimmten Lebensbereich betont, behandelt er das umfassendere Zusammenspiel von Willen, Können, Aufmerksamkeit und Selbstwirksamkeit. Inspiration allein genügt nicht: Eine Idee soll mithilfe der bereits verfügbaren Werkzeuge Gestalt annehmen. Der Magier erscheint häufig als Impuls, wenn Einfallsreichtum wichtiger ist als das Warten auf ideale Bedingungen. Seine zentrale Frage ist ebenso einfach wie anspruchsvoll: Worauf bist du bereit, dich zu konzentrieren, und wie kannst du deine Absicht mit disziplinierter Ausführung verbinden?"
+        },
+        "upright": {
+          "heading": "Aufrechte Bedeutung",
+          "body": "Aufrecht steht der Magier für fokussierte Initiative, geschickte Kommunikation und die Befriedigung, etwas Greifbares hervorzubringen. Vielleicht verfügst du bereits über mehr brauchbares Wissen, Zeit, Kontakte oder Erfahrung, als dir bewusst ist. Nun gilt es, diese Mittel gezielt zu verbinden, statt weitere anzusammeln, ohne sie einzusetzen. Die Karte begünstigt ein klares Ziel, einen machbaren ersten Schritt und aktive Beteiligung. Selbstvertrauen bedeutet hier nicht, jede Fähigkeit vorzutäuschen, sondern auf die eigene Lern- und Anpassungsfähigkeit zu bauen. Wähle ein Vorhaben, benenne die dafür nötigen Werkzeuge und schaffe einen ersten sichtbaren Beleg für Fortschritt."
+        },
+        "reversed": {
+          "heading": "Umgekehrte Bedeutung",
+          "body": "Umgekehrt bedeutet der Magier nicht automatisch Machtlosigkeit. Seine konzentrierte Energie kann zerstreut, verzögert, fehlgeleitet oder von einem aufrichtigen Zweck getrennt sein. Vielleicht beginnst du zu vieles gleichzeitig, pflegst dein Auftreten stärker als deine Kompetenz oder lässt vorhandene Fähigkeiten ungenutzt, weil keine Priorität feststeht. Mitunter weist die Karte auf überzeugende Worte ohne entsprechende Taten hin – auch bei Versprechen, die du dir selbst gibst. Stelle die Ausrichtung wieder her: Kläre, was du wirklich erreichen kannst, welche Mittel realistisch verfügbar sind und ob dein Vorgehen zu deinen Werten passt. Eine abgeschlossene Aufgabe erzeugt oft mehr Schwung als mehrere eindrucksvolle Pläne."
+        },
+        "love": {
+          "heading": "Liebe und Beziehungen",
+          "body": "Für Singles ermutigt der Magier dazu, sich aktiv und authentisch an Begegnungen zu beteiligen, statt passiv auf Verbindung zu warten. Das kann heißen, Interesse deutlich auszudrücken, die eigene Vorstellung zu verbessern oder Umfelder zu wählen, in denen echte Stärken sichtbar werden. Selbstsicherheit kann Anziehung fördern, doch eine einstudierte Wirkung sollte Aufrichtigkeit nicht ersetzen. In Partnerschaften betont die Karte, was durch eine gemeinsame Absicht entstehen kann: eine erneuerte Alltagsroutine, ein geplantes Erlebnis oder eine direktere Gesprächskultur. Umgekehrt können widersprüchliche Signale, Charme ohne Verbindlichkeit oder konkurrierende Prioritäten Thema sein. Beurteile die Beziehung anhand beobachtbarer Kommunikation und konkreten Verhaltens, nicht anhand von Vermutungen über unausgesprochene Gedanken."
+        },
+        "career": {
+          "heading": "Beruf und Arbeit",
+          "body": "Im Beruf unterstützt der Magier Aufgaben, die Eigeninitiative, Präsentationsstärke, technisches Können, Koordination oder die Umsetzung von Konzepten in konkrete Ergebnisse verlangen. Er kann eine produktive Phase für einen Entwurf, eine Präsentation, die Leitung eines klar umrissenen Projekts oder die Verbindung sonst getrennt eingesetzter Fähigkeiten anzeigen. Als Große Arkana I legt er den Akzent auf Urheberschaft und bewusste Richtung, nicht bloß auf routinierte Produktivität. Umgekehrt fragt er, ob Multitasking die Qualität schwächt oder ob du mehr versprichst, als sich zuverlässig liefern lässt. Erfasse deine tatsächlichen Ressourcen, definiere das gewünschte Ergebnis und lasse ein fertiggestelltes Beispiel deutlicher sprechen als bloßen Ehrgeiz."
+        },
+        "money": {
+          "heading": "Geld und Ressourcen",
+          "body": "In Geldfragen handelt der Magier von Einfallsreichtum und einem bewussten Umgang mit dem Vorhandenen. Er kann dazu anregen, eine vernachlässigte Fähigkeit sinnvoll einzusetzen, Konten zu ordnen, wiederkehrende Kosten zu vergleichen oder Geld einem klar benannten Zweck zuzuweisen. Aufrecht bevorzugt die Karte sachkundige Handlung gegenüber vagem Optimismus. Umgekehrt kann sie zerstreute Ausgaben, raffinierte Selbstrechtfertigungen, vergessene Abonnements oder Pläne spiegeln, deren Umsetzung unrealistisch ist. Verwechsle Zuversicht nicht mit einem Beleg. Prüfe Zahlen und Verpflichtungen, unterscheide Bedürfnisse von überzeugend präsentierten Wünschen und wähle ein überschaubares System, das du tatsächlich pflegen kannst. Der Magier bietet einen Reflexionsimpuls, keine Gewinngarantie und keinen Ersatz für professionelle Finanzberatung."
+        },
+        "yes_no": {
+          "heading": "Ja oder Nein",
+          "body": "Der Magier tendiert zu einem Ja, wenn es um einen Anfang, ein wichtiges Gespräch, die Anwendung einer Fähigkeit oder den Einsatz bereits erreichbarer Ressourcen geht. Dieses Ja bleibt jedoch an Bedingungen geknüpft: Günstiges Potenzial verlangt Konzentration, Vorbereitung und ein ethisch stimmiges Vorgehen. Umgekehrt wird die Tendenz eher zu einem „noch nicht“ als zu einem endgültigen Nein, besonders wenn das Ziel unklar oder die Energie auf zu viele Vorhaben verteilt ist. Formuliere das gewünschte Ergebnis in einem Satz und bestimme die erste konkrete Handlung. Gelingt beides nicht, sollte zunächst der Plan geschärft werden, bevor du weiteren Schwung erwartest."
+        },
+        "symbolism": {
+          "heading": "Symbolik im Rider–Waite–Smith-Tarot",
+          "body": "Auf der Rider–Waite–Smith-Karte hebt die Figur einen Stab zum Himmel, während die andere Hand zur Erde weist. Das ist die sichtbare Haltung; in der Deutung steht sie häufig dafür, Inspiration in materielle Form zu lenken und Absicht mit Handlung zu verbinden. Über dem Kopf erscheint ein Unendlichkeitszeichen. Bildlich ist es klar erkennbar, symbolisch wird es als fortdauerndes Potenzial und als disziplinierter Energiefluss verstanden – nicht als automatisch grenzenlose Macht. Auf dem Tisch liegen Stab, Kelch, Schwert und Münze, also die Zeichen aller vier Farben. Ihre tatsächliche Anwesenheit zeigt einen vollständigen Werkzeugsatz; interpretativ verweisen sie auf Antrieb, Gefühl, Denken und praktische Mittel. Rote Rosen und weiße Lilien rahmen die Szene. Sie werden oft als Verbindung von Leidenschaft mit Klarheit oder reiner Absicht gelesen. Auch das weiße Gewand und der rote Überwurf vereinen sinnbildlich klare Ausrichtung und tätigen Willen. Die Darstellung fragt daher nicht, ob Werkzeuge vorhanden sind, sondern ob sie bewusst koordiniert werden."
+        }
+      }
+    },
+    "ja": {
+      "title": "魔術師：集中力、技術、意図ある行動",
+      "sections": {
+        "overview": {
+          "heading": "魔術師の概要",
+          "body": "大アルカナのIを冠する魔術師は、可能性が意図を伴う行動へ変わる瞬間を表します。特定の生活領域を扱う小アルカナとは異なり、このカードが問うのは、意志、技術、注意力、そして自ら働きかける力の関係です。ひらめきを抱くだけでは、まだ何も形になっていません。すでに手元にある道具や経験をどう組み合わせ、発想に具体的な姿を与えるかが焦点となります。完璧な条件が整うまで待つより、今ある資源を工夫して用いることに意味がある時です。「何に集中する準備ができているか」「意図と着実な実行をどう結びつけるか」という、簡潔でありながら厳しい問いを投げかけます。"
+        },
+        "upright": {
+          "heading": "正位置の意味",
+          "body": "正位置の魔術師は、焦点の定まった着手、的確なコミュニケーション、そして考えを目に見える成果へ変える充実感を強調します。自覚している以上に、役立つ知識、時間、利用できる環境、人との接点、過去の経験がそろっている可能性があります。大切なのは、新しい道具を集め続けることではなく、すでにあるものを目的に沿って組み合わせることです。このカードは、明確な目標、実行可能な第一歩、主体的な参加を後押しします。ここでいう自信は、何でも習得しているふりをすることではありません。学び、調整し、現在の技術を有効に使えると信頼する姿勢です。目標を一つ選び、必要な道具を具体的に挙げ、小さくても進展の証拠となるものを作り始めてください。"
+        },
+        "reversed": {
+          "heading": "逆位置の意味",
+          "body": "逆位置の魔術師は、単純な無力さを意味するわけではありません。本来一点に集まるはずの力が分散している、開始が先延ばしになっている、方向を誤っている、あるいは行動が誠実な目的から離れている状態を映します。複数の企画を同時に始めてどれも育たない、実力を磨くより印象づくりに時間を使う、優先順位を決められず有用な能力を眠らせる、といった形で表れます。また、自分自身への約束も含め、説得力のある言葉に実行が伴っていないことへの注意にもなります。意図は何か、現実に何ができるか、その方法は自分の価値観に合うかを整理しましょう。見栄えのする計画をいくつも並べるより、一つの作業を完了させるほうが勢いを取り戻せます。"
+        },
+        "love": {
+          "heading": "恋愛と人間関係",
+          "body": "シングルの人には、縁を受け身で待つのではなく、出会いの場へ誠実に参加することを促します。関心を曖昧にせず伝える、自分らしさが伝わる自己紹介を工夫する、本来の長所が自然に見える環境を選ぶ、といった行動が具体例です。自信は魅力を支えますが、巧みな演出で誠実さを置き換えないことが重要です。パートナーがいる場合は、共通の意図によって何を作り直せるかに注目します。乱れた生活習慣の立て直し、二人で楽しむ予定、率直に話せる方法などを、言葉だけでなく実行へ移す時です。逆位置では、曖昧な合図、口のうまさに反して続かない行動、互いに競合する優先事項が課題になります。相手の胸中を推測せず、実際に交わされた言葉、約束への対応、継続的な振る舞いを判断材料にしてください。"
+        },
+        "career": {
+          "heading": "仕事とキャリア",
+          "body": "仕事では、主体性、プレゼンテーション、専門技術、調整力、構想を納品可能な成果へ変える能力を求められる場面と好相性です。企画書の草案を作る、技術を実演する、範囲の明確なプロジェクトを率いる、普段は別々に使っている能力を組み合わせる、といった取り組みを示します。大アルカナIであるため、単に日々の作業量を増やすより、「自分が何を生み出すのか」を意識して方向を定めることが主題です。逆位置では、マルチタスクが成果の質を落としていないか、実行可能な範囲を実際以上に大きく見せていないかを点検します。使える時間、技能、権限、協力者を棚卸しし、完成条件を定義しましょう。野心を語るだけでなく、一つの完成例に実力を語らせることが有効です。"
+        },
+        "money": {
+          "heading": "お金と資源",
+          "body": "金銭面の魔術師は、使える資源を工夫し、明確な意図を持って管理する姿勢に関係します。眠らせている技能を活用する、口座や支払いを整理する、継続費を比較する、用途を具体的に名づけてお金を配分する、といった行動がカードの性質に合います。正位置は、根拠のない楽観より、情報を確認したうえでの実行を重視します。逆位置では、まとまりのない出費、都合のよい理屈、忘れたままの定期契約、継続できそうにない計画が表れやすくなります。自信があることを、正しさの証明にしないでください。事実を見直し、必要なものと巧みに欲望を刺激するものを分け、無理なく続けられる管理方法を一つ選びましょう。これは収益を保証するカードでも、専門的な助言に代わるものでもなく、資源の扱い方を見直すための手がかりです。"
+        },
+        "yes_no": {
+          "heading": "イエス／ノー",
+          "body": "魔術師は、何かを始める、意思を伝える、技能を応用する、手の届く資源を使うという問いには、イエス寄りです。ただし、その可能性は集中、準備、誠実な行動を条件とし、結果を保証するものではありません。逆位置なら、絶対的なノーというより「まだ準備が整っていない」傾向です。特に、目標が曖昧な場合や、努力が複数方向へ分散している場合は急がないほうがよいでしょう。進む前に、望む結果を一文で説明できるか、最初の具体的行動を一つ示せるかを確認してください。できなければ、勢いを求める前に計画の焦点を絞る必要があります。"
+        },
+        "symbolism": {
+          "heading": "ライダー・ウェイト・スミス版の象徴",
+          "body": "ライダー・ウェイト・スミス版では、人物が片手のワンドを空へ掲げ、もう片方の手で地上を指しています。これは絵に実際に描かれた姿勢であり、解釈上は、着想を現実の形へ導き、意図と行動を結ぶ働きを示します。頭上には無限大記号が描かれています。一般には、無条件で無限の力が与えられるというより、持続する可能性と、力を統制し循環させる集中力の象徴として読まれます。机の上にはワンド、カップ、ソード、ペンタクルという四スートの象徴がそろっています。完全な一組の道具が置かれていることが描写上の事実であり、象徴的には、情熱、感情、思考、実務的資源のすべてに働きかけられる状態です。周囲には赤い薔薇と白い百合が咲き、画面を縁取っています。これらは、明晰さや純粋な目的によって情熱を形づくることの比喩とされます。白い衣と赤い外衣も、澄んだ意図と能動的な意志の組み合わせを強めています。この図像が問うのは、道具の有無ではなく、それらを自覚的に連携させているかどうかです。"
+        }
+      }
+    }
+  },
+  "updated_at": "2026-12-02T19:51:45+00:00"
+}

@@ -3,7 +3,7 @@ import html
 import json
 from pathlib import Path
 
-from app.services.draw_engine import RARITIES as TIERS, RARITY_PROBABILITIES
+from app.services.draw_engine import RARITIES as TIERS
 from app.services.v28_service import STARDUST
 from app.web_seo import RARITIES
 
@@ -19,19 +19,14 @@ AUDIT = {
 }
 
 
-def odds_body(lang):
+def odds_rules(lang):
     copy = COPY[lang]
     e = html.escape
     t = lambda key: e(copy[key])
     pairs = list(zip(TIERS, RARITIES[lang]))
-    cards = ''.join(f'<div><span class="rarity {tier}">{e(label)}</span><b>{RARITY_PROBABILITIES[tier] * 100:g}%</b></div>'
-                    for tier, label in pairs)
     sections = ''.join(f'<section class="surface"><h2>{t(title)}</h2><p>{t(body)}</p></section>' for title, body in (
         ('pityRules', 'pityBody'), ('resonanceRules', 'resonanceBody'), ('hiddenRules', 'hiddenBody'), ('foilRules', 'foilBody'),
     ))
     dust = ''.join(f'<tr><th scope="row">{e(label)}</th><td>{STARDUST[tier]}</td></tr>' for tier, label in pairs)
-    return (f'<main class="page odds"><p class="eyebrow">TRANSPARENT ODDS</p><h1>{t("oddsTitle")}</h1>'
-            f'<p>{t("oddsIntro")}</p><p class="concepts">{t("concepts")}</p>'
-            f'<section class="surface"><h2>{t("baseOdds")}</h2><div class="odds-grid">{cards}</div></section>{sections}'
-            f'<section class="surface"><div class="table-wrap"><table><caption>{e(copy["stardust"].replace("{n}", "").strip(": ：·"))}</caption>{dust}</table></div></section>'
-            f'<section class="surface"><h2>{t("verifyTitle")}</h2><p>{e(AUDIT[lang])}</p></section></main>')
+    return (sections + f'<section class="surface"><div class="table-scroll"><table><caption>{e(copy["stardust"].replace("{n}", "").strip(": ：·"))}</caption>{dust}</table></div></section>'
+            f'<section class="surface"><h2>{t("verifyTitle")}</h2><p>{e(AUDIT[lang])}</p></section>')

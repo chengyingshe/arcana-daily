@@ -85,7 +85,7 @@ async def achievement_status(db: AsyncSession, user: User, base_cards: list[dict
             "completion": completion, "next_collection_milestone": next_threshold}
 
 
-async def leaderboard(db: AsyncSession, board_type: str, current_user: User | None, base_cards: list[dict]) -> dict:
+async def leaderboard(db: AsyncSession, board_type: str, current_user: User | None, base_cards: list[dict], lang: str = "en") -> dict:
     users = list((await db.execute(select(User).where(User.is_active.is_(True)))).scalars())
     cards = list((await db.execute(select(UserCard))).scalars())
     discovered = list((await db.execute(select(DiscoveredCard).where(DiscoveredCard.status == "active"))).scalars())
@@ -116,8 +116,8 @@ async def leaderboard(db: AsyncSession, board_type: str, current_user: User | No
             first = min((x.first_obtained_at for x in mine), default=datetime.max.replace(tzinfo=timezone.utc))
             tie = -first.timestamp() if mine else float("-inf")
         if score > 0:
-            public_name = public_nickname(user, user_seq[user.id])
-            entries.append({"user_id": str(user.id), "name": public_name or f"星尘旅人 #{user_seq[user.id]}", "score": score, "tie": tie})
+            public_name = public_nickname(user, user_seq[user.id], lang)
+            entries.append({"user_id": str(user.id), "name": public_name, "score": score, "tie": tie})
     entries.sort(key=lambda x: (-x["score"], -x["tie"], x["user_id"]))
     for rank, item in enumerate(entries, 1): item["rank"] = rank
     mine = next((dict(x) for x in entries if current_user and x["user_id"] == str(current_user.id)), None)

@@ -31,6 +31,8 @@ class Reading(Base):
     cards: Mapped[list]=mapped_column(JSONB,nullable=False)
     question: Mapped[str|None]=mapped_column(String(500))
     content: Mapped[str]=mapped_column(Text,nullable=False)
+    # Historical records remain NULL: do not invent their generation language.
+    lang: Mapped[str|None]=mapped_column(String(8),nullable=True)
     source: Mapped[str]=mapped_column(String(10),default="web")
     created_at: Mapped[datetime]=mapped_column(DateTime(timezone=True),server_default=func.now())
 

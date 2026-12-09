@@ -1,0 +1,48 @@
+{
+  "titles": [
+    "Tarot meanings",
+    "Daily tarot guide",
+    "How it works",
+    "About Arcana Daily",
+    "Public card of the day",
+    "Archive",
+    "Frequently asked questions",
+    "Draw odds and methodology"
+  ],
+  "intro": [
+    "Explore 22 major arcana and 56 minor arcana. Major cards describe broad themes; the four suits explore everyday experience. Upright and reversed meanings are perspectives, not fixed outcomes.",
+    "Choose a quiet moment and a question within your control. Draw one card, note what fits and what does not, and choose a small action to review later. Avoid repeated draws to obtain a preferred answer.",
+    "Choose daily cards, three-card reflection or personal day cards. AI can make mistakes. Collection rarity is a game mechanic, not a measure of truth. Consult the odds before drawing.",
+    "Arcana Daily offers a public reference deck and AI-assisted reflection. Public content is separate from private account history. No accuracy, health or financial outcome is promised.",
+    "Wands: initiative and creativity. Cups: feelings and relationships. Swords: ideas and conflict. Pentacles: resources and practical work."
+  ],
+  "faq": [
+    {
+      "question": "Is tarot a prediction?",
+      "answer": "No. Cards are for entertainment and self-reflection, not factual predictions or professional advice."
+    },
+    {
+      "question": "Is this my personal reading?",
+      "answer": "No. This calendar selection uses only the public deck and a UTC date. Private questions, readings and generated personal cards are never included."
+    }
+  ],
+  "labels": [
+    "Card",
+    "Upright",
+    "Reversed",
+    "Rarity",
+    "Configured weight",
+    "Normalized chance",
+    "Base draw",
+    "Discovered card",
+    "Methodology",
+    "Prior misses",
+    "Standard",
+    "Pro",
+    "Foil"
+  ],
+  "method": [
+    "Weights are normalized within the eligible pool; base weights do not sum to one. Pity excludes lower tiers first. Completed hidden collections transfer hidden weight to epic. Card selection also depends on the available pool and theme resonance, not a fixed probability per card.",
+    "Genesis is a separate roll. Its probability depends on prior misses; daily caps and eligibility may prevent an award. Foil is separate too. Paying does not guarantee an outcome."
+  ]
+}

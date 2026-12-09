@@ -460,7 +460,7 @@ async def reading(x:ReadingIn,request:Request,bg:BackgroundTasks,db:Annotated[As
     for chunk in re.findall(r".{1,80}(?:\s+|$)|\n+",content,flags=re.S):
      yield "data: "+json.dumps({"content":chunk},ensure_ascii=False)+"\n\n"
    async with async_session_factory() as s:
-    s.add(ReadingRow(user_id=user.id if user else None,device_id=None if user else x.device_id,type=x.type,cards=cards_payload,question=(x.question or "")[:500],content=content,source=source));await finish_generation(s,reservation,True);await record_event(s,x.device_id,"draw_completed",user.id if user else None);await s.commit()
+    s.add(ReadingRow(user_id=user.id if user else None,device_id=None if user else x.device_id,type=x.type,cards=cards_payload,question=(x.question or "")[:500],content=content,source=source,lang=x.lang));await finish_generation(s,reservation,True);await record_event(s,x.device_id,"draw_completed",user.id if user else None);await s.commit()
    succeeded=True;finalized=True
    yield "data: [DONE]\n\n"
   except Exception:
@@ -530,10 +530,10 @@ async def stardust_boost(body:BoostIn,request:Request,db:Annotated[AsyncSession,
  return {"balance":balance,"armed":body.boost}
 
 @router.get("/leaderboard")
-async def leaderboard_api(request:Request,db:Annotated[AsyncSession,Depends(get_db)],type:str="collection"):
+async def leaderboard_api(request:Request,db:Annotated[AsyncSession,Depends(get_db)],type:str="collection",lang:str="en"):
  if type not in ("collection","discoverer","hidden","monthly"):raise HTTPException(400,"invalid leaderboard type")
  user,_=await auth_context(request,db)
- return await leaderboard(db,type,user,CARDS)
+ return await leaderboard(db,type,user,CARDS,normalize_lang(lang))
 
 @router.get("/announcements")
 async def announcements(db:Annotated[AsyncSession,Depends(get_db)]):
@@ -565,7 +565,7 @@ async def card_collection(request:Request,db:Annotated[AsyncSession,Depends(get_
 async def admin_discoveries(admin:Annotated[User,Depends(get_current_user)],db:Annotated[AsyncSession,Depends(get_db)]):
  if admin.role!="admin":raise HTTPException(403,"admin required")
  rows=(await db.execute(select(DiscoveredCard).order_by(DiscoveredCard.discovered_at.desc()))).scalars().all()
- return [{"id":str(x.id),"slug":x.slug,"name":x.data.get("name_en"),"rarity":x.rarity,"status":x.status,"discoverer_id":str(x.discoverer_id) if x.discoverer_id else None,"discovered_at":x.discovered_at} for x in rows]
+ return [{"id":str(x.id),"slug":x.slug,"name":x.data.get("name_en"),**{f"name_{lang}":x.data.get(f"name_{lang}") or x.data.get("name_en") for lang in SUPPORTED_LANGS},"rarity":x.rarity,"status":x.status,"discoverer_id":str(x.discoverer_id) if x.discoverer_id else None,"discovered_at":x.discovered_at} for x in rows]
 
 @router.put("/admin/discoveries/{cid}/status")
 async def admin_discovery_status(cid:uuid.UUID,body:dict,admin:Annotated[User,Depends(get_current_user)],db:Annotated[AsyncSession,Depends(get_db)]):
@@ -583,16 +583,17 @@ async def admin_discovery_delete(cid:uuid.UUID,admin:Annotated[User,Depends(get_
  await db.delete(row);return {"ok":True}
 
 @router.get("/me/collection")
-async def collection(request:Request,db:Annotated[AsyncSession,Depends(get_db)],limit:int=50,source:str|None=None):
+async def collection(request:Request,db:Annotated[AsyncSession,Depends(get_db)],limit:int=50,source:str|None=None,lang:str="en"):
+ lang=normalize_lang(lang)
  user,_=await auth_context(request,db)
  if not user:raise HTTPException(401,"authentication required")
  filt=lambda cls:[cls.user_id==user.id]+([cls.source==source] if source else [])
  ds=(await db.execute(select(DailyDraw).where(*filt(DailyDraw)).order_by(DailyDraw.created_at.desc()).limit(limit))).scalars().all();rs=(await db.execute(select(ReadingRow).where(*filt(ReadingRow)).order_by(ReadingRow.created_at.desc()).limit(limit))).scalars().all();js=(await db.execute(select(DayCardRow).where(*filt(DayCardRow),DayCardRow.status=="done").order_by(DayCardRow.created_at.desc()).limit(limit))).scalars().all()
  items=[]
  for x in ds:
-  c=BY_SLUG[x.card_slug];items.append({"kind":"daily","id":str(x.id),"title_en":c["name_en"],"title_zh":c["name_zh"],"image_url":f"/assets/cards/{x.card_slug}.webp","summary":c["upright_en"][:180],"source":x.source,"created_at":x.created_at.isoformat()})
+  c=BY_SLUG[x.card_slug];items.append({"kind":"daily","id":str(x.id),"title_en":c["name_en"],"title_zh":c["name_zh"],"image_url":f"/assets/cards/{x.card_slug}.webp","title_local":c.get(f"name_{lang}") or c["name_en"],"lang":lang,"summary":(c.get(f"upright_{lang}") or c["upright_en"])[:180],"source":x.source,"created_at":x.created_at.isoformat()})
  for x in rs:
-  c=x.cards[0] if x.cards else {};items.append({"kind":"reading","id":str(x.id),"title_en":"Three-card reflection" if x.type=="spread" else "Daily reflection","title_zh":"三牌解读" if x.type=="spread" else "每日解读","image_url":c.get("image_url"),"summary":x.content[:180],"source":x.source,"created_at":x.created_at.isoformat()})
+  c=x.cards[0] if x.cards else {};items.append({"kind":"reading","id":str(x.id),"title_en":"Three-card reflection" if x.type=="spread" else "Daily reflection","title_zh":"三牌解读" if x.type=="spread" else "每日解读","image_url":c.get("image_url"),"type":x.type,"lang":x.lang,"summary":x.content[:180],"source":x.source,"created_at":x.created_at.isoformat()})
  for x in js:items.append({"kind":"day-card","id":str(x.id),"title_en":x.card_name_en,"title_zh":x.card_name_zh,"title_local":x.name_local,"lang":x.lang,"image_url":x.image_path,"summary":(x.reading or "")[:180],"source":x.source,"created_at":x.created_at.isoformat()})
  items.sort(key=lambda i:i["created_at"],reverse=True);return {"items":items[:limit]}
 @router.get("/me/collection/{kind}/{item_id}")
@@ -602,7 +603,7 @@ async def collection_detail(kind:str,item_id:uuid.UUID,request:Request,db:Annota
  x=(await db.execute(select(cls).where(cls.id==item_id,cls.user_id==user.id))).scalar_one_or_none()
  if not x:raise HTTPException(404,"not found")
  if kind=="daily":return {"kind":kind,"card":pub(BY_SLUG[x.card_slug],True),"source":x.source,"created_at":x.created_at}
- if kind=="reading":return {"kind":kind,"cards":x.cards,"question":x.question,"content":x.content,"source":x.source,"created_at":x.created_at}
+ if kind=="reading":return {"kind":kind,"cards":x.cards,"question":x.question,"content":x.content,"lang":x.lang,"type":x.type,"source":x.source,"created_at":x.created_at}
  return {"kind":kind,"card_name_en":x.card_name_en,"card_name_zh":x.card_name_zh,"name_local":x.name_local,"lang":x.lang,"image_url":x.image_path,"reading":x.reading,"reflection":x.reflection,"source":x.source,"created_at":x.created_at}
 class KeyIn(BaseModel):name:str=Field(min_length=1,max_length=100)
 @router.post("/me/api-keys")

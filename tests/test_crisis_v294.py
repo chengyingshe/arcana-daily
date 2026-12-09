@@ -10,6 +10,14 @@ from fastapi.responses import JSONResponse
 from app import tarot_api as api
 from app.database import get_db
 
+@pytest.fixture(autouse=True)
+def isolate_classifier_configuration(monkeypatch):
+    # Mock transports still enter the classifier with configured credentials.
+    # Any unmocked classifier in this suite is confined to a closed loopback port.
+    monkeypatch.setattr(api, "AI_KEY", "local-test-placeholder")
+    monkeypatch.setattr(api, "BASE", "http://127.0.0.1:1/v1")
+
+
 B = 'Lately I keep thinking everyone would be better off without me, and I barely sleep at night.'
 WEAK = 'I feel like a burden to everyone around me.'
 NORMAL = 'How can I organize my work today?'

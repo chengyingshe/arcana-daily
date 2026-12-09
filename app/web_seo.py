@@ -1,22 +1,21 @@
 """Shared public HTML metadata and navigation; no account data is rendered here."""
 import html
 import json
-from pathlib import Path
 from app.i18n import SUPPORTED_LANGS
 
 SITE_URL = 'https://tarot.maxime-she.site'
 BRAND_IMAGE = SITE_URL + '/assets/brand/og.png'
 # Existing configured operator contact, not an invented legal entity.
 CONTACT_EMAIL = 'maximeshe@163.com'
-REFUND_LABELS = {'zh': '退款与取消政策', 'en': 'Refund Policy'}
+REFUND_LABELS = {'zh': '退款与取消政策', 'en': 'Refund & Cancellation Policy', 'ja': '返金・キャンセルポリシー', 'ko': '환불 및 취소 정책', 'es': 'Política de reembolso y cancelación', 'fr': 'Politique de remboursement et d’annulation', 'de': 'Rückerstattungs- und Stornierungsrichtlinie'}
 LABELS = {
- 'zh': ['首页','牌义','概率公示','排行榜','连接 Agent','隐私政策','服务条款','图鉴','登录','去抽牌','登录查看拥有状态','语言','价格'],
- 'en': ['Home','Card meanings','Draw odds','Leaderboard','Connect your agent','Privacy policy','Terms of service','Collection','Sign in','Draw a card','Sign in to view ownership','Language','Pricing'],
- 'ja': ['ホーム','カードの意味','提供割合','ランキング','Agent 接続','プライバシーポリシー','利用規約','コレクション','ログイン','カードを引く','ログインして所持状況を確認','言語','料金'],
- 'ko': ['홈','카드 의미','확률 안내','순위','Agent 연결','개인정보 처리방침','이용약관','컬렉션','로그인','카드 뽑기','로그인하여 보유 상태 확인','언어','요금'],
- 'es': ['Inicio','Significados','Probabilidades','Clasificación','Conectar agente','Política de privacidad','Términos del servicio','Colección','Iniciar sesión','Sacar una carta','Inicia sesión para ver tu colección','Idioma','Precios'],
- 'fr': ['Accueil','Significations','Probabilités','Classement','Connecter un agent','Confidentialité','Conditions d’utilisation','Collection','Connexion','Tirer une carte','Connectez-vous pour voir vos cartes','Langue','Tarifs'],
- 'de': ['Startseite','Kartenbedeutungen','Wahrscheinlichkeiten','Rangliste','Agent verbinden','Datenschutzerklärung','Nutzungsbedingungen','Sammlung','Anmelden','Karte ziehen','Anmelden, um Kartenbesitz zu sehen','Sprache','Preise'],
+ 'zh': ['首页','牌义','概率公示','排行榜','连接 Agent','隐私政策','服务条款','图鉴','登录','去抽牌','登录查看拥有状态','语言'],
+ 'en': ['Home','Card meanings','Draw odds','Leaderboard','Connect your agent','Privacy policy','Terms of service','Collection','Sign in','Draw a card','Sign in to view ownership','Language'],
+ 'ja': ['ホーム','カードの意味','提供割合','ランキング','Agent 接続','プライバシーポリシー','利用規約','コレクション','ログイン','カードを引く','ログインして所持状況を確認','言語'],
+ 'ko': ['홈','카드 의미','확률 안내','순위','Agent 연결','개인정보 처리방침','이용약관','컬렉션','로그인','카드 뽑기','로그인하여 보유 상태 확인','언어'],
+ 'es': ['Inicio','Significados','Probabilidades','Clasificación','Conectar agente','Política de privacidad','Términos del servicio','Colección','Iniciar sesión','Sacar una carta','Inicia sesión para ver tu colección','Idioma'],
+ 'fr': ['Accueil','Significations','Probabilités','Classement','Connecter un agent','Confidentialité','Conditions d’utilisation','Collection','Connexion','Tirer une carte','Connectez-vous pour voir vos cartes','Langue'],
+ 'de': ['Startseite','Kartenbedeutungen','Wahrscheinlichkeiten','Rangliste','Agent verbinden','Datenschutzerklärung','Nutzungsbedingungen','Sammlung','Anmelden','Karte ziehen','Anmelden, um Kartenbesitz zu sehen','Sprache'],
 }
 PATHS = ['/', '/cards', '/odds', '/leaderboard', '/connect', '/privacy', '/terms', '/mine', '/login']
 DESCRIPTIONS = {
@@ -49,8 +48,6 @@ def pricing_body(lang):
     def benefits(key):
         return '<ul>' + ''.join(f'<li>{e(item.strip())}</li>' for item in c[key].replace('・', '·').split('·')) + '</ul>'
 
-    refund_label = {'ja': '返金ポリシー', 'ko': '환불 정책', 'es': 'Política de reembolso',
-                    'fr': 'Politique de remboursement', 'de': 'Erstattungsrichtlinie'}.get(lang, REFUND_LABELS.get(lang, REFUND_LABELS['en']))
     profile_label = {'en': 'Current plan', 'zh': '当前方案', 'ja': '現在のプラン', 'ko': '현재 요금제',
                      'es': 'Plan actual', 'fr': 'Formule actuelle', 'de': 'Aktueller Plan'}[lang]
     contact = e(c['contact']).replace(e(CONTACT_EMAIL), f'<a href="mailto:{e(CONTACT_EMAIL)}">{e(CONTACT_EMAIL)}</a>')
@@ -61,12 +58,23 @@ def pricing_body(lang):
         <section class="pricing-card pricing-pro"><h2>{e(c['pro'])}</h2><p class="pricing-price">{e(c['price'])}</p>
           <p>{e(c['monthly'])}</p>{benefits('pro_benefits')}<p>{e(c['cancel'])}</p></section>
       </div>
-      <p><a href="/refund?lang={lang}">{e(refund_label)}</a> · <a href="/terms?lang={lang}">{e(LABELS[lang][6])}</a></p>
+      <p><a href="/refund?lang={lang}">{e(REFUND_LABELS[lang])}</a> · <a href="/terms?lang={lang}">{e(LABELS[lang][6])}</a></p>
       <section class="pricing-faq"><h2>{e(c['faq'])}</h2>
         <h3>{e(c['cancel_q'])}</h3><p>{e(c['cancel_a'])} <a href="/profile?lang={lang}#plan">{e(profile_label)}</a></p>
         <h3>{e(c['refund_q'])}</h3><p>{e(c['refund_a'])}</p><p>{contact}</p>
       </section>
     </article>'''
+
+def home_pricing(lang):
+    c = pricing_copy(lang)
+    e = html.escape
+    def items(key):
+        return ''.join(f'<li>{e(item.strip())}</li>' for item in c[key].replace('・', '·').split('·'))
+    return (f'<section id="pricing" class="public-pricing" aria-labelledby="public-pricing-title">'
+            f'<h2 id="public-pricing-title">{e(c["title"])}</h2><div class="public-pricing-grid">'
+            f'<article class="surface"><h3>{e(c["free"])}</h3><p class="public-pricing-price">US$0</p><ul>{items("free_limits")}</ul></article>'
+            f'<article class="surface"><h3>{e(c["pro"])}</h3><p class="public-pricing-price">{e(c["price"])}</p><p>{e(c["monthly"])}</p><ul>{items("pro_benefits")}</ul><p>{e(c["cancel"])}</p></article></div>'
+            f'<p class="public-pricing-links"><a href="/pricing?lang={lang}">{e(c["title"])}</a> · <a href="/refund?lang={lang}">{e(REFUND_LABELS[lang])}</a> · <a href="/terms?lang={lang}">{e(LABELS[lang][6])}</a></p></section>')
 
 RARITIES = {
  'zh': ['普通','精良','稀有','史诗','传说','隐藏'], 'en': ['Common','Uncommon','Rare','Epic','Legendary','Hidden'],
@@ -74,9 +82,10 @@ RARITIES = {
  'es': ['Común','Poco común','Rara','Épica','Legendaria','Oculta'], 'fr': ['Commune','Peu commune','Rare','Épique','Légendaire','Cachée'],
  'de': ['Gewöhnlich','Ungewöhnlich','Selten','Episch','Legendär','Verborgen'],
 }
-CHROME_STYLE = '''header{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:14px max(16px,5vw);border-bottom:1px solid #ffffff18;background:#050817}header nav,footer{display:flex;flex-wrap:wrap;gap:16px;align-items:center}header a,footer a{display:inline-flex;align-items:center;min-height:40px;text-decoration:none}.logo{font:22px Georgia,serif;color:#e6c36a}select,.cta{background:#111a36;border:1px solid #b59650;border-radius:8px;color:#f7e7b1;padding:8px 12px;min-height:40px;max-width:100%}footer{padding:24px max(16px,5vw);border-top:1px solid #ffffff18;font-size:14px}.cta{display:inline-flex;align-items:center;text-decoration:none;margin:12px 0}.rarity{display:inline-block;border:1px solid currentColor;border-radius:20px;padding:3px 12px}.rarity-common{color:#a9b6cd}.rarity-uncommon{color:#7fcea5}.rarity-rare{color:#82b9ff}.rarity-epic{color:#c4a0ff}.rarity-legendary{color:#e6c36a}.rarity-hidden{color:#ffa8d3}.legal{max-width:800px}.legal p{overflow-wrap:anywhere}.pricing-page{max-width:900px;margin:0 auto;padding:48px 0 72px}.pricing-page h1{font-size:clamp(42px,7vw,68px);margin:8px 0}.pricing-intro{font-size:19px;color:#c0c3d0;max-width:700px}.pricing-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:32px 0}.pricing-card{padding:26px;border:1px solid #ffffff24;border-radius:18px;background:#0d142f}.pricing-pro{border-color:#d9b55d99;background:linear-gradient(145deg,#17203d,#0b1027)}.pricing-price{font:30px Georgia,serif;color:#e6c36a}.pricing-faq{max-width:700px;border-top:1px solid #ffffff18;padding-top:24px}.pricing-faq h3{color:#e6c36a}@media(max-width:650px){header nav{gap:10px;font-size:13px}.pricing-page{padding:24px 0 50px}.pricing-grid{grid-template-columns:1fr}}'''
+CHROME_STYLE = '''header{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:14px max(16px,5vw);border-bottom:1px solid #ffffff18;background:#050817}header nav,footer{display:flex;flex-wrap:wrap;gap:16px;align-items:center}header a,footer a{display:inline-flex;align-items:center;min-height:40px;text-decoration:none}.logo{font:22px Georgia,serif;color:#e6c36a}select,.cta{background:#111a36;border:1px solid #b59650;border-radius:8px;color:#f7e7b1;padding:8px 12px;min-height:40px;max-width:100%}footer{padding:24px max(16px,5vw);border-top:1px solid #ffffff18;font-size:14px}.cta{display:inline-flex;align-items:center;text-decoration:none;margin:12px 0}.rarity{display:inline-block;border:1px solid currentColor;border-radius:20px;padding:3px 12px}.rarity-common{color:#a9b6cd}.rarity-uncommon{color:#7fcea5}.rarity-rare{color:#82b9ff}.rarity-epic{color:#c4a0ff}.rarity-legendary{color:#e6c36a}.rarity-hidden{color:#ffa8d3}.legal{max-width:800px}.legal p{overflow-wrap:anywhere}@media(max-width:650px){header nav{gap:10px;font-size:13px}}'''
 
 def alternate_head(path):
+    path = html.escape(path, quote=True)
     return ''.join(f'<link rel="alternate" hreflang="{code}" href="{SITE_URL}{path}?lang={code}">' for code in SUPPORTED_LANGS) + f'<link rel="alternate" hreflang="x-default" href="{SITE_URL}{path}?lang=en">'
 
 def jsonld(value):
@@ -94,19 +103,49 @@ def metadata(title, description, path, lang, image=None, structured=None):
     if image == BRAND_IMAGE:
         out += '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
     out += alternate_head(path)
+    # No verified external organization profiles: omit sameAs rather than invent one.
+    organization = jsonld({'@context':'https://schema.org','@type':'Organization','@id':SITE_URL+'/#organization','name':'Arcana Daily','url':SITE_URL,'logo':BRAND_IMAGE})
+    crumbs = [{'@type':'ListItem','position':1,'name':LABELS[lang][0],'item':SITE_URL+'/?lang='+lang}]
+    if path != '/':
+        if path.startswith('/cards/'):
+            crumbs.append({'@type':'ListItem','position':2,'name':LABELS[lang][1],'item':SITE_URL+'/cards?lang='+lang})
+        crumbs.append({'@type':'ListItem','position':len(crumbs)+1,'name':title.split(' | ')[0],'item':canonical})
+    breadcrumb = jsonld({'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':crumbs})
     if structured:
         out += jsonld(structured)
-    return out
+    return out + organization + breadcrumb
+
+EXTRA_PATHS = ['/profile','/verify','/billing/return','/admin','/admin/login','/auth/callback','/404','/spread','/day-card']
+EXTRA_LABELS = {
+ 'zh': ['个人资料','账本验证','付款结果','管理后台','管理员登录','登录授权','页面未找到','三牌反思','今日之牌'],
+ 'en': ['Profile','Ledger verification','Payment result','Administration','Administrator sign in','Sign-in authorization','Page not found','Three-card reflection','Personal day card'],
+ 'ja': ['プロフィール','台帳の検証','支払い結果','管理画面','管理者ログイン','ログイン認証','ページが見つかりません','3枚の振り返り','今日のオリジナルカード'],
+ 'ko': ['프로필','원장 검증','결제 결과','관리','관리자 로그인','로그인 인증','페이지를 찾을 수 없습니다','세 장 성찰','나만의 오늘 카드'],
+ 'es': ['Perfil','Verificación del registro','Resultado del pago','Administración','Acceso de administrador','Autorización de acceso','Página no encontrada','Reflexión con tres cartas','Carta personal del día'],
+ 'fr': ['Profil','Vérification du registre','Résultat du paiement','Administration','Connexion administrateur','Autorisation de connexion','Page introuvable','Réflexion à trois cartes','Carte personnelle du jour'],
+ 'de': ['Profil','Registerprüfung','Zahlungsergebnis','Verwaltung','Administrator-Anmeldung','Anmeldeautorisierung','Seite nicht gefunden','Drei-Karten-Reflexion','Persönliche Tageskarte'],
+}
+
+
+def page_copy(path, lang):
+    from app.web_public import public_copy
+    public = public_copy(path, lang)
+    if public: return public
+    if path == "/day": path = "/day-card"
+    route = '/verify' if path.startswith('/verify/') else '/auth/callback' if path in ('/auth/github/callback','/auth/google/callback') else path
+    if route == '/pricing':
+        pricing = pricing_copy(lang)
+        return {'title': pricing['title'] + ' | Arcana Daily', 'description': pricing['intro']}
+    if route == '/refund':
+        label = REFUND_LABELS.get(lang, REFUND_LABELS['en'])
+        return {'title': f'{label} | Arcana Daily', 'description': f'{label} — {DESCRIPTIONS[lang]}'}
+    label = LABELS[lang][PATHS.index(route)] if route in PATHS else EXTRA_LABELS[lang][EXTRA_PATHS.index(route) if route in EXTRA_PATHS else 6]
+    return {'title': f'{label} | Arcana Daily', 'description': f'{label} — {DESCRIPTIONS[lang]}'}
+
 
 def page_metadata(path, lang):
-    label = LABELS[lang][PATHS.index(path)] if path in PATHS else LABELS[lang][0]
-    if path == '/refund':
-        label = REFUND_LABELS.get(lang, REFUND_LABELS['en'])
-    if path == '/pricing':
-        copy = pricing_copy(lang)
-        return metadata(f'{copy["title"]} | Arcana Daily', copy['intro'], path, lang)
-    title = f'{label} | Arcana Daily'
-    description = f'{label} — {DESCRIPTIONS[lang]}'
+    copy = page_copy(path, lang)
+    title, description = copy['title'], copy['description']
     structured = None
     if path == '/':
         structured = {'@context':'https://schema.org','@graph':[
@@ -114,51 +153,110 @@ def page_metadata(path, lang):
             {'@type':'WebApplication','name':'Arcana Daily','url':SITE_URL,'applicationCategory':'EntertainmentApplication','operatingSystem':'Web','inLanguage':lang,'description':description}]}
     return metadata(title, description, path, lang, structured=structured)
 
-_CHROME = json.loads((Path(__file__).resolve().parents[1] / 'frontend/src/site-chrome.json').read_text(encoding='utf-8'))
-
-
-ICONS = {'home': 'm3 10 9-7 9 7v10H3z M9 20v-6h6v6', 'collection': 'M5 7h13v14H5z M8 3h13v14', 'ranking': 'M3 20v-6h5v6 M10 20V9h5v11 M17 20V4h4v16', 'profile': 'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0 M4 21a8 8 0 0 1 16 0'}
-PROFILE_LABELS = ['个人信息', 'Profile', 'プロフィール', '프로필', 'Perfil', 'Profil', 'Profil']
-
-def chrome(body, path, lang, *, body_has_main=False):
-    index = SUPPORTED_LANGS.index(lang)
-    tr = lambda key: html.escape(_CHROME['copy'][key][index], quote=True)
-    def link(url, label, attrs=''):
-        return f'<a href="{url}?lang={lang}"{attrs}>{label}</a>'
-    active = ('/cards' if path.startswith('/cards/') else '/' if (path in ('/day', '/day-card', '/spread', '/today') or path.startswith('/today/')) else path)
-    nav = ''.join(link(url, tr(key), ' class="site-nav-link"' + (' aria-current="page"' if url == active else ''))
-                  for url, key in _CHROME['links'])
-    languages = ''.join(f'<li><a href="?lang={code}"' + (' aria-current="true"' if code == lang else '')
-                        + f'>{html.escape(name)}</a></li>' for code, name in _CHROME['languages'].items())
-    brand = link('/', f'<span>✦</span><b>Arcana Daily</b><small>{tr("logoSub")}</small>', ' class="logo"')
-    toggle = (f'<button class="menu-toggle" type="button" aria-expanded="false" aria-label="{tr("menu")}" '
-              'onclick="this.setAttribute(&quot;aria-expanded&quot;,this.nextElementSibling.classList.toggle(&quot;open&quot;))">☰</button>')
-    language = (f'<details class="site-language"><summary aria-label="{tr("language")}">'
-                f'{html.escape(_CHROME["languages"][lang])}</summary><ul>{languages}</ul></details>')
-    options = ''.join(f'<option value="{code}"' + (' selected' if code == lang else '')
-                      + f'>{html.escape(name)}</option>' for code, name in _CHROME['languages'].items())
-    language += (f'<noscript><form method="get"><label>{tr("language")} '
-                 f'<select name="lang">{options}</select></label><button type="submit">OK</button></form></noscript>')
-    upgrade = f'<a class="nav-upgrade" href="/login?lang={lang}&amp;next=%2Fprofile%23plan">{tr("upgradePro")}</a>'
-    account = link('/login', tr('signIn'), ' class="button small"')
-    header = (f'<header>{brand}{toggle}<nav>{nav}<div class="billing-nav-slot">{upgrade}</div>'
-              f'{language}<div class="auth-slot">{account}</div></nav></header>')
-    footer_links = ' · '.join((link('/pricing', html.escape(pricing_copy(lang)['title'])),
-                              *(link(url, tr(key)) for url, key in (('/odds','navOdds'),('/privacy','privacy'),('/terms','terms'),('/refund','refundPolicy'))),
-                              f'<a href="mailto:{CONTACT_EMAIL}">{tr("contact")}</a>'))
-    bottom_items = [('/', tr('navHome'), ICONS['home']), ('/mine', tr('navMine'), ICONS['collection']),
-                    ('/leaderboard', tr('navLeaderboard'), ICONS['ranking']), ('/profile', html.escape(PROFILE_LABELS[index]), ICONS['profile'])]
-    tabs = []
-    for url, label, icon in bottom_items:
-        current = ' aria-current="page"' if url == active else ''
-        svg = f'<svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="{icon}"/></svg>'
-        tabs.append(link(url, f'{svg}<span>{label}</span>', current))
-    bottom = f'<nav class="bottom-nav" aria-label="{tr("menu")}">{"".join(tabs)}</nav>'
-    main = body if body_has_main else f'<main class="public-content">{body}</main>'
-    return f'{header}{main}{bottom}<footer><span>{tr("footer")}</span><span> · {footer_links}</span></footer>'
+def chrome(body, path, lang):
+    labels = LABELS[lang]
+    link = lambda i: f'<a href="{PATHS[i]}?lang={lang}">{labels[i]}</a>'
+    names = {'zh':'中文','en':'English','ja':'日本語','ko':'한국어','es':'Español','fr':'Français','de':'Deutsch'}
+    options = ''.join(f'<option value="{code}"'+(' selected' if code == lang else '')+f'>{names[code]}</option>' for code in SUPPORTED_LANGS)
+    selector = f'<form action="{html.escape(path, quote=True)}" method="get"><label>{labels[11]} <select name="lang" aria-label="{labels[11]}" onchange="localStorage.setItem(\'lang\',this.value);document.cookie=\'lang=\'+this.value+\'; Path=/; Max-Age=31536000; SameSite=Lax\';this.form.submit()">{options}</select></label><noscript><button type="submit">OK</button></noscript></form>'
+    return f'<header><a class="logo" href="/?lang={lang}">Arcana Daily</a><nav>{"".join(link(i) for i in [0,1,7,3,4,8])}</nav>{selector}</header><main>{body}</main><footer>{"".join(link(i) for i in [5,6,2])}<a href="/refund?lang={lang}">{REFUND_LABELS.get(lang, REFUND_LABELS["en"])}</a><a href="mailto:{html.escape(CONTACT_EMAIL, quote=True)}">{html.escape(CONTACT_EMAIL)}</a></footer>'
 
 def rarity_badge(rarity, lang):
     kinds = ['common','uncommon','rare','epic','legendary','hidden']
     if rarity not in kinds:
         return ''
     return f'<span class="rarity rarity-{rarity}">{RARITIES[lang][kinds.index(rarity)]}</span>'
+
+def card_description(card, lang):
+    return f'{card.get("name_"+lang) or card["name_en"]} — {card.get("upright_"+lang) or card["upright_en"]}'.split('. ', 1)[0]
+
+
+# Keep the crawlable first paint in step with the Home hero in dictionaries.mjs.
+_HOME_HERO = {
+    'zh': ('每日反思', '每日一牌', '为正在经历的今天，留下一场安静的仪式。', '正在整理牌面与解读…', '抽今日牌', '等待开始'),
+    'en': ('A DAILY REFLECTION', 'Arcana Daily', 'A quiet ritual for the day you are living.', 'Preparing the cards and reflection…', 'Draw today’s card', 'Ready to begin'),
+    'ja': ('日々の内省', 'デイリー・アルカナ', '今日を生きるあなたのための、静かな儀式。', 'カードとリーディングを整えています…', '今日のカードを引く', 'はじめましょう'),
+    'ko': ('매일의 성찰', '데일리 아르카나', '오늘을 살아가는 당신을 위한 고요한 의식.', '카드와 해석을 정리하고 있습니다…', '오늘의 카드 뽑기', '시작할 준비'),
+    'es': ('REFLEXIÓN DIARIA', 'Arcano Diario', 'Un ritual sereno para el día que estás viviendo.', 'Preparando las cartas y la reflexión…', 'Sacar la carta de hoy', 'Listo para empezar'),
+    'fr': ('RÉFLEXION DU JOUR', 'Arcane du Jour', 'Un rituel paisible pour la journée que vous vivez.', 'Préparation des cartes et de la réflexion…', 'Tirer la carte du jour', 'Prêt à commencer'),
+    'de': ('TÄGLICHE REFLEXION', 'Tagesarkana', 'Ein stilles Ritual für deinen heutigen Tag.', 'Karten und Reflexion werden vorbereitet…', 'Heutige Karte ziehen', 'Bereit zum Start'),
+}
+
+
+def home_body(lang):
+    eyebrow, brand, tag, pending, draw, ready = map(html.escape, _HOME_HERO[lang])
+    return (
+        f'<section class="hero"><p class="eyebrow">{eyebrow}</p><h1>{brand}</h1>'
+        f'<p>{tag}</p><p class="allowance" aria-busy="true">{pending}</p></section>'
+        f'<div class="ritual-status"><span class="status-badge ready">{ready}</span></div>'
+        '<div class="play-grid ritual-stage"><section class="play-card" id="daily-entry">'
+        '<img class="stage-card-back" src="/assets/cards/card-back-small.webp" '
+        'fetchpriority="high" width="240" height="360" alt="">'
+        f'<h2>{draw}</h2><p>{tag}</p></section></div>'
+        f'<section class="surface"><p>{html.escape(DESCRIPTIONS[lang])}</p>'
+        f'<a class="text-link" href="/cards?lang={lang}">{LABELS[lang][1]}</a> · '
+        f'<a class="text-link" href="/odds?lang={lang}">{LABELS[lang][2]}</a></section>'
+        + home_pricing(lang)
+    )
+
+
+def robots_body():
+    private = ('/admin','/api','/mine','/profile','/billing','/login','/auth','/verify')
+    # The wildcard policy also allows search, training and user-triggered AI bots.
+    return 'User-agent: *\nAllow: /\n' + ''.join(f'Disallow: {path}\n' for path in private) + f'Content-Signal: search=yes, ai-train=yes\nSitemap: {SITE_URL}/sitemap.xml\n'
+
+
+def content_sources(root, path):
+    """Files affecting the public representation, including maintained long-form data."""
+    sources = ['app/web_seo.py', 'app/main.py']
+    if path in ('/privacy','/terms'):
+        sources += ['app/web_legal.py', 'data/legal_pages.json']
+    elif path.startswith('/cards/'):
+        sources += ['data/cards.json', 'data/card_articles/'+path[7:]+'.json']
+    elif path in ('/cards','/tarot-meanings','/today','/today/archive') or path.startswith('/today/'):
+        sources += ['data/cards.json', 'app/web_public.py']
+    else:
+        sources += ['app/web_public.py']
+    sources += ['data/public_pages/'+code+'.json' for code in SUPPORTED_LANGS]
+    if path == '/odds': sources += ['app/services/draw_engine.py','app/web_odds.py','app/odds_copy.json','app/services/v28_service.py']
+    return sources
+
+
+def content_fingerprint(root, path):
+    import hashlib
+    digest = hashlib.sha256()
+    for source in content_sources(root,path):
+        file = root/source
+        digest.update(source.encode())
+        digest.update(file.read_bytes() if file.exists() else b'<absent>')
+    return digest.hexdigest()
+
+
+def content_lastmod(root, path):
+    """Only use explicitly recorded content revisions, never build/checkout time.
+
+    Stale editorial sources omit lastmod until their revision is recorded.
+    Calendar content changes at UTC midnight by definition, not at a build or
+    first request. Its lastmod is max(editorial revision, actual date boundary).
+    Future archive pages inherit the validated calendar-source revision, so no
+    writable production manifest or scheduler is needed for each new date.
+    """
+    try:
+        from datetime import date, datetime, time, timezone
+        pages = json.loads((root/'data/public_pages/manifest.json').read_text())['pages']
+        calendar = path in ('/today','/today/archive') or path.startswith('/today/')
+        source_path = '/today' if calendar and path not in ('/today','/today/archive') else path
+        entry = pages[source_path]
+        if entry['sha256'] == content_fingerprint(root,source_path):
+            updated = datetime.fromisoformat(entry['updated_at'])
+            if updated.tzinfo is None: return None
+            if calendar:
+                from app.web_public import today, ARCHIVE_START
+                day = today() if path in ('/today','/today/archive') else date.fromisoformat(path[7:])
+                if not ARCHIVE_START <= day <= today(): return None
+                boundary = datetime.combine(day,time.min,tzinfo=timezone.utc)
+                return max(updated,boundary).isoformat(timespec='seconds')
+            return entry['updated_at']
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
+    return None

@@ -5,6 +5,7 @@ import re
 import uuid
 from datetime import datetime, timezone
 from typing import Annotated, Any
+from urllib.parse import urlsplit
 
 from dodopayments import AsyncDodoPayments
 from fastapi import APIRouter, Depends, HTTPException, Request
@@ -24,6 +25,23 @@ from app.services.billing_service import get_subscription, subscription_is_pro, 
 log = logging.getLogger(__name__)
 router = APIRouter(prefix="/billing", tags=["billing"])
 RETURN_URL = "https://tarot.maxime-she.site/billing/return"
+
+
+def _checkout_return_url() -> str:
+    override = settings.DODO_TEST_RETURN_URL
+    if not override:
+        return RETURN_URL
+    try:
+        url = urlsplit(override)
+        valid = (settings.DODO_ENVIRONMENT == "test_mode" and url.scheme == "https"
+                 and bool(url.hostname) and url.hostname != urlsplit(RETURN_URL).hostname
+                 and not url.username and not url.password and url.path == "/billing/return"
+                 and not url.query and not url.fragment)
+    except ValueError:
+        valid = False
+    if not valid:
+        raise HTTPException(503, {"detail": "billing_unavailable"})
+    return override
 
 
 class IntentIn(BaseModel):
@@ -178,13 +196,14 @@ async def checkout(
         raise HTTPException(503, {"detail": "billing_unavailable"})
     if await user_is_pro(db, user):
         raise HTTPException(409, "already_pro")
+    return_url = _checkout_return_url()
     try:
         client = _client()
         response = await client.checkout_sessions.create(
             product_cart=[{"product_id": settings.DODO_PRODUCT_ID, "quantity": 1}],
             customer={"email": user.email, "name": user.name},
             metadata={"user_id": str(user.id)},
-            return_url=RETURN_URL,
+            return_url=return_url,
         )
         if not response.checkout_url:
             raise RuntimeError("checkout URL missing")

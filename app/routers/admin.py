@@ -15,7 +15,7 @@ from app.schemas.admin import (
     AdjustCreditsRequest, AdminStatsOut, AdminUserOut, AdminUsersOut, SetActiveRequest,
 )
 from app.schemas.redeem import (
-    CreateRedeemCodesRequest, RedeemCodeOut, RedeemRecordOut, SetCodeActiveRequest,
+    CreateRedeemCodesRequest, RedeemCodeOut, RedeemRecordOut, SetCodeActiveRequest, UpdateRedeemCodeRequest,
 )
 from app.services.redeem_service import generate_code, normalize_code
 
@@ -159,6 +159,25 @@ async def set_code_active(
     if code is None:
         raise HTTPException(status_code=404, detail="兑换码不存在")
     code.is_active = body.is_active
+    await db.flush()
+    return code_out(code)
+
+
+@router.put("/codes/{code_id}", response_model=RedeemCodeOut)
+async def update_code(
+    code_id: uuid.UUID, body: UpdateRedeemCodeRequest,
+    admin: Annotated[User, Depends(get_current_admin)], db: Annotated[AsyncSession, Depends(get_db)],
+):
+    result = await db.execute(select(RedeemCode).where(RedeemCode.id == code_id).with_for_update().options(
+        selectinload(RedeemCode.creator), selectinload(RedeemCode.records).selectinload(RedeemRecord.user)))
+    code = result.scalar_one_or_none()
+    if code is None:
+        raise HTTPException(status_code=404, detail={"code": "redeem_code_not_found"})
+    # Historical redemptions and granted balances must never be rewritten.
+    if body.max_uses < code.used_count or (code.used_count and body.credits != code.credits):
+        raise HTTPException(status_code=409, detail={"code": "redeem_code_used"})
+    code.credits = body.credits
+    code.max_uses = body.max_uses
     await db.flush()
     return code_out(code)
 
