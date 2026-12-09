@@ -1,0 +1,40 @@
+.mine-atlas .atlas-toolbar {
+ position:sticky; top:var(--atlas-header,80px); z-index:11; display:grid; gap:6px;
+ padding:8px; border:1px solid var(--line); border-radius:var(--radius-sm,12px); background:#0b132a;
+}
+.mine-atlas .atlas-toolbar input {width:100%; min-height:44px; min-width:0; padding:8px 12px; color:inherit; background:#060a19; border:1px solid var(--line); border-radius:8px}
+.mine-atlas .board-tabs,.mine-atlas .filter-chips {margin:0}
+.mine-atlas .board-tabs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:2px}
+.mine-atlas .board-tabs button {min-width:0;overflow-wrap:anywhere;padding:4px}
+.mine-atlas .filter-chips {gap:4px}
+.mine-atlas .filter-chips button {padding:4px 10px;min-width:44px;white-space:normal}
+.mine-atlas .filter-chips button.uncommon:not(.active) {color:var(--uncommon)}
+.mine-atlas .atlas-options,.mine-atlas .atlas-density,.atlas-actions {display:flex;gap:6px;align-items:stretch;flex-wrap:wrap}
+.mine-atlas .atlas-options select {min-width:0;max-width:100%;min-height:44px;flex:1 1 130px}
+.mine-atlas .atlas-density {flex:1 1 auto}
+.mine-atlas .atlas-density button {flex:1;min-height:44px;min-width:44px;padding:4px 8px;background:#131d38;color:inherit;border:1px solid var(--line);border-radius:8px}
+.mine-atlas .atlas-density button[aria-pressed=true] {border-color:var(--gold);color:var(--gold-bright)}
+.mine-atlas .atlas-group {margin:24px 0}
+.mine-atlas .atlas-group-heading {display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.mine-atlas .atlas-group-heading h3 {margin:0;color:var(--gold-bright)}
+.mine-atlas .atlas-group-heading progress {width:80px;accent-color:var(--gold)}
+.mine-atlas .density-large .card-atlas {grid-template-columns:repeat(6,minmax(0,1fr))}
+.mine-atlas .density-small .card-atlas {grid-template-columns:repeat(9,minmax(0,1fr))}
+.mine-atlas .atlas-card {align-self:start;min-width:44px;min-height:44px;padding:0 0 8px;background:#0d152b;color:inherit;border:1px solid var(--line);border-radius:10px;overflow-wrap:anywhere}
+.mine-atlas .atlas-card small {display:inline-block;max-width:100%;padding-inline:4px}
+.atlas-art-locked img {filter:grayscale(1) brightness(.7)}
+.atlas-dialog .atlas-art {width:min(100%,210px);margin:auto}
+.atlas-dialog ul {padding:0;list-style:none}
+.atlas-dialog h2 {margin:10px 0}
+.atlas-actions {justify-content:center}
+.atlas-dialog .x,.atlas-dialog .button,.atlas-dialog button {min-height:44px;min-width:44px}
+@media(max-width:760px){
+ .mine-atlas {--atlas-header:68px}
+ .mine-atlas .density-large .card-atlas {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mine-atlas .density-small .card-atlas {grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .mine-atlas .filter-chips button {font-size:12px}
+ .atlas-modal {align-items:end;padding:0}
+ .atlas-dialog {max-height:90dvh;border-radius:24px 24px 0 0;padding-bottom:max(24px,env(safe-area-inset-bottom))}
+ .atlas-dialog .atlas-art {width:min(100%,155px)}
+}
+@media(max-height:500px){.mine-atlas .atlas-toolbar {position:relative;top:auto}}
