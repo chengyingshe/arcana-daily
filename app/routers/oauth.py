@@ -9,6 +9,7 @@ import httpx
 from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
 from fastapi.responses import JSONResponse, RedirectResponse
 from jose import JWTError, jwt
+from pydantic import EmailStr, TypeAdapter, ValidationError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config import settings
@@ -29,6 +30,7 @@ from app.services.email_service import verify_code
 router = APIRouter(prefix="/auth", tags=["oauth"])
 
 _COOKIE_PATH = "/api/v1/auth/oauth"
+_EMAIL_ADDRESS = TypeAdapter(EmailStr)
 
 logger = logging.getLogger(__name__)
 
@@ -242,26 +244,37 @@ async def oauth_callback(
             user=auth.user,
         )
 
+    email = None
     if identity.email_verified and identity.email:
-        user = await oauth_service.find_user_by_email(db, email=identity.email)
-        if user is not None:
-            if not user.is_active:
-                raise HTTPException(
-                    status_code=status.HTTP_403_FORBIDDEN,
-                    detail="账号已被封禁，无法登录",
-                )
-            oauth_service.create_account_for_user(
-                db, user=user, provider=provider, identity=identity
+        # Use the same EmailStr normalization as email-code registration.
+        try:
+            email = _EMAIL_ADDRESS.validate_python(identity.email)
+        except ValidationError:
+            pass
+
+    if email:
+        user = await oauth_service.find_user_by_email(db, email=email)
+        if user is None:
+            user = await oauth_service.create_user_for_identity(
+                db, email=email, identity=identity
             )
-            oauth_service.fill_missing_avatar(user, identity)
-            await db.flush()
-            auth = _auth_response(user)
-            return OAuthCallbackData(
-                next=next_path,
-                access_token=auth.access_token,
-                refresh_token=auth.refresh_token,
-                user=auth.user,
+        elif not user.is_active:
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="账号已被封禁，无法登录",
             )
+        oauth_service.create_account_for_user(
+            db, user=user, provider=provider, identity=identity
+        )
+        oauth_service.fill_missing_avatar(user, identity)
+        await db.flush()
+        auth = _auth_response(user)
+        return OAuthCallbackData(
+            next=next_path,
+            access_token=auth.access_token,
+            refresh_token=auth.refresh_token,
+            user=auth.user,
+        )
 
     # No verified email to identify the user: ask them to bind one.
     pending_token = oauth_service.create_pending_token(identity, provider)

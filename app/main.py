@@ -66,6 +66,7 @@ async def lifespan(app):
   await conn.execute(text("ALTER TABLE day_cards ADD COLUMN IF NOT EXISTS name_local VARCHAR(120)"))
   await conn.execute(text("ALTER TABLE day_cards ADD COLUMN IF NOT EXISTS lang VARCHAR(8) DEFAULT 'en'"))
   await conn.execute(text("ALTER TABLE users ADD COLUMN IF NOT EXISTS plan VARCHAR(20) NOT NULL DEFAULT 'free'"))
+  await conn.execute(text("ALTER TABLE users ADD COLUMN IF NOT EXISTS email_verified BOOLEAN NOT NULL DEFAULT FALSE"))
   await conn.execute(text("ALTER TABLE users ADD COLUMN IF NOT EXISTS leaderboard_public BOOLEAN NOT NULL DEFAULT TRUE"))
   await conn.execute(text("ALTER TABLE stardust_ledger ADD COLUMN IF NOT EXISTS kind VARCHAR(32)"))
   await conn.execute(text("ALTER TABLE stardust_ledger ADD COLUMN IF NOT EXISTS idempotency_key VARCHAR(120)"))

@@ -245,16 +245,13 @@ async def exchange_code_and_fetch_identity(
             )
             emails_resp.raise_for_status()
             emails = emails_resp.json() or []
-            verified_email: str | None = None
-            for item in emails:
-                if item.get("primary") and item.get("verified"):
-                    verified_email = item.get("email")
-                    break
-            if verified_email is None:
-                for item in emails:
-                    if item.get("verified"):
-                        verified_email = item.get("email")
-                        break
+            verified_emails = [
+                item for item in emails if item.get("verified") is True and item.get("email")
+            ]
+            verified_email = next(
+                (item["email"] for item in verified_emails if item.get("primary") is True),
+                verified_emails[0]["email"] if verified_emails else None,
+            )
             return OAuthIdentity(
                 provider_user_id=str(profile["id"]),
                 email=verified_email,
@@ -377,6 +374,7 @@ async def create_user_for_identity(
 ) -> User:
     user = User(
         email=email,
+        email_verified=identity.email_verified,
         name=identity.name or email.split("@")[0],
         avatar_url=identity.avatar_url,
     )
