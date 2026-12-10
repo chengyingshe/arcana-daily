@@ -41,8 +41,8 @@ def test_frontend_guards_and_wiring():
     assert source.count("shareEvent('share_image_download',crisis)") == 1
     assert "{visitor_id:device,path:p,...landingUtm}" in source
     assert "if(crisis||!localStorage.age_ok)return" in source
-    mine = source[source.index("function Mine"):source.index("function Odds")]
-    assert "if(!selected.image_url||!localStorage.age_ok)return;shareEvent('share_click',false)" in mine
+    mine = source[source.index("function Mine"):source.index("function Verify")]
+    assert "if(!src||!localStorage.age_ok)return;shareEvent('share_click',false)" in mine
     assert "a.click();shareEvent('share_image_download',false)" in mine
     copy = source[source.index("function CopyButton"):source.index("function Markdown")]
     assert "shareEvent" not in copy  # MCP commands/config are not shared links.

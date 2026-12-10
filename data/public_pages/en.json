@@ -42,7 +42,7 @@
     "Foil"
   ],
   "method": [
-    "Weights are normalized within the eligible pool; base weights do not sum to one. Pity excludes lower tiers first. Completed hidden collections transfer hidden weight to epic. Card selection also depends on the available pool and theme resonance, not a fixed probability per card.",
+    "Weights are normalized within the eligible pool; Free base weights sum to 99.9%. Pity excludes lower tiers first. Completed hidden collections transfer hidden weight to epic. Card selection also depends on the available pool and theme resonance, not a fixed probability per card.",
     "Genesis is a separate roll. Its probability depends on prior misses; daily caps and eligibility may prevent an award. Foil is separate too. Paying does not guarantee an outcome."
   ]
 }

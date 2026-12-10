@@ -18,7 +18,7 @@ COPY mcp mcp
 COPY skill skill
 COPY static static
 COPY --from=web /src/frontend/dist frontend/dist
-COPY frontend/src/site-chrome.json frontend/src/site-chrome.json
+COPY frontend/src/site-chrome.json frontend/src/pricing-copy.json frontend/src/
 ENV PYTHONUNBUFFERED=1 DATA_DIR=/data
 EXPOSE 8011
 CMD ["uvicorn","app.main:app","--host","0.0.0.0","--port","8011","--proxy-headers"]

@@ -19,6 +19,18 @@ RARITY_PROBABILITIES: Mapping[str, float] = {
     "legendary": 0.01,
     "hidden": 0.004,
 }
+PRO_RARITY_PROBABILITIES: Mapping[str, float] = {
+    "common": 0.45, "uncommon": 0.30, "rare": 0.15,
+    "epic": 0.065, "legendary": 0.025, "hidden": 0.01,
+}
+FREE_ODDS_TABLE = "free-v1"
+PRO_ODDS_TABLE = "pro-v1"
+
+
+def odds_table(is_pro: bool) -> str:
+    return PRO_ODDS_TABLE if is_pro else FREE_ODDS_TABLE
+
+
 DISCOVERED_RARITY_PROBABILITIES: Mapping[str, float] = {
     "common": 0.55, "uncommon": 0.25, "rare": 0.12,
     "epic": 0.06, "legendary": 0.02,
@@ -112,8 +124,8 @@ def weighted_roll(value: float, weights: Mapping[str, float]) -> str:
     return last  # protects against floating-point rounding at the upper boundary
 
 
-def rarity_weights(*, hidden_complete: bool = False, hidden_boost: float = 1.0) -> dict[str, float]:
-    weights = dict(RARITY_PROBABILITIES)
+def rarity_weights(*, is_pro: bool = False, hidden_complete: bool = False, hidden_boost: float = 1.0) -> dict[str, float]:
+    weights = dict(PRO_RARITY_PROBABILITIES if is_pro else RARITY_PROBABILITIES)
     weights["hidden"] *= max(0.0, hidden_boost)
     if hidden_complete:
         weights["epic"] += weights.pop("hidden")
@@ -121,7 +133,7 @@ def rarity_weights(*, hidden_complete: bool = False, hidden_boost: float = 1.0) 
 
 
 def roll_rarity(rng: HMACRandom, pity: PityState, context: DrawContext, step: str = "rarity") -> str:
-    weights = rarity_weights(hidden_complete=context.hidden_complete, hidden_boost=context.hidden_boost)
+    weights = rarity_weights(is_pro=context.is_pro, hidden_complete=context.hidden_complete, hidden_boost=context.hidden_boost)
     epic_threshold = 40 if context.is_pro else 60
     rare_threshold = 12 if context.is_pro else 20
     if pity.since_epic >= epic_threshold:

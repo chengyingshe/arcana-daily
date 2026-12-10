@@ -169,7 +169,8 @@ async def _find_user(db: AsyncSession, fields: dict[str, Any]) -> User | None:
 @router.get("/public-config")
 async def public_config():
     environment = settings.DODO_ENVIRONMENT if settings.DODO_ENVIRONMENT in {"test_mode", "live_mode"} else "test_mode"
-    return {"billing_enabled": settings.BILLING_ENABLED, "environment": environment, "price_usd": 9.99}
+    return {"billing_enabled": settings.BILLING_ENABLED, "environment": environment, "price_usd": 9.99,
+            "free_spread_daily_limit": settings.FREE_SPREAD_DAILY_LIMIT}
 
 
 @router.get("/status")
@@ -178,7 +179,6 @@ async def billing_status(
     db: Annotated[AsyncSession, Depends(get_db)],
 ):
     payload = _status_payload(await get_subscription(db, user.id))
-    payload["plan"] = "pro" if await user_is_pro(db, user) else "free"
     return {**payload, **await usage_limits(db, user)}
 
 

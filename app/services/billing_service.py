@@ -64,7 +64,9 @@ async def usage_limits(db, user, *, bounds=None):
     exempt = user.role == "admin"
     pro = await user_is_pro(db, user)
     limits = {"daily": {"limit": None, "used": 0, "pending": 0, "remaining": None, "reset_at": end.isoformat()}}
-    for feature, model, maximum in (("day_card", DayCard, 1), ("spread", Reading, 3)):
+    day_limit = settings.PRO_DAY_CARD_DAILY_LIMIT if pro else settings.FREE_DAY_CARD_DAILY_LIMIT
+    spread_limit = settings.PRO_SPREAD_DAILY_LIMIT if pro else settings.FREE_SPREAD_DAILY_LIMIT
+    for feature, model, maximum in (("day_card", DayCard, day_limit), ("spread", Reading, spread_limit)):
         filters = [model.user_id == user.id]
         if feature == "day_card":
             filters += [model.status == "done", model.finished_at >= start, model.finished_at < end]
@@ -75,21 +77,23 @@ async def usage_limits(db, user, *, bounds=None):
         pending = (await db.execute(select(func.count(GenerationReservation.id)).where(
             GenerationReservation.user_id == user.id, GenerationReservation.feature == feature,
             GenerationReservation.status == "pending"))).scalar_one()
-        limit = None if exempt or pro or not settings.BILLING_ENABLED else maximum
+        limit = None if exempt else maximum
         limits[feature] = {"limit": limit, "used": used, "pending": pending,
                            "remaining": max(0, limit-used-pending) if limit is not None else None,
                            "reset_at": end.isoformat()}
-    return {"limits": limits, "admin_exempt": exempt}
+    return {"limits": limits, "admin_exempt": exempt, "plan": "pro" if pro else "free"}
 
 
 async def reserve_generation(db, user, feature, *, bounds=None):
     from fastapi import HTTPException
     from app.models.billing import GenerationReservation
     await lock_allowance(db, user.id)
-    usage = (await usage_limits(db, user, bounds=bounds))["limits"][feature]
+    allowance = await usage_limits(db, user, bounds=bounds)
+    usage = allowance["limits"][feature]
     if usage["remaining"] == 0:
+        upgrade = allowance["plan"] == "free"
         raise HTTPException(402, {"code": "free_limit_reached", "feature": feature, **usage,
-                                  "upgrade": True, "upgrade_url": "/api/v1/billing/checkout"})
+                                  "upgrade": upgrade, "upgrade_url": "/api/v1/billing/checkout" if upgrade else None})
     reservation = GenerationReservation(user_id=user.id, feature=feature, status="pending")
     db.add(reservation)
     await db.flush()

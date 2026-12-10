@@ -2,14 +2,14 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
-import {apiError,isLoginRequired,needsCrisisFallback} from '../src/request-errors.mjs';
+import {apiError,isLoginRequired,needsCrisisFallback,isProLimit} from '../src/request-errors.mjs';
 import {CRISIS_UI} from '../src/dictionaries.mjs';
 
 const source=readFileSync(new URL('../src/main.jsx',import.meta.url),'utf8');
 const home=source.slice(source.indexOf('function Home('),source.indexOf('async function share(src='))+'return {draw,make}}';
 function harness({failure,crisis=false,stream=false}={}) {
   const states=[],effects=[];
-  const context={apiError,isLoginRequired,needsCrisisFallback,location:{pathname:'/spread'},localStorage:{getItem:()=>null},API:'/api',device:'test',today:()=> '2026-01-01',Intl,
+  const context={apiError,isLoginRequired,needsCrisisFallback,isProLimit,location:{pathname:'/spread'},localStorage:{getItem:()=>null},API:'/api',device:'test',today:()=> '2026-01-01',Intl,
     useMe:()=>[null],useBilling:()=>({}),useState:initial=>{const i=states.length;states.push(initial);return [i===8?'a normal day':i===9?'a normal question':initial,v=>{states[i]=v}]},useEffect:f=>effects.push(f),
     token:()=>'',tr:k=>k,get:async()=>({remaining:0,limit:3}),
     post:async()=>{if(failure)throw failure;return crisis?{crisis:true}:{card:{slug:'test'},job_id:'job'}},

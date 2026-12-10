@@ -516,3 +516,7 @@ header .billing-nav-slot .nav-upgrade { display:flex; align-items:center; justif
   .ritual-status { overflow: clip; }
   .admin > section > h1 + button { margin-block-end: 12px; }
 }
+.public-article .plan-odds th,.public-article .plan-odds td { min-width:0; padding:8px 5px; }
+@media(max-width:600px) {
+  .public-article .plan-odds th,.public-article .plan-odds td { font-size:.78rem; }
+}

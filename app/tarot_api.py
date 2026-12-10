@@ -1,10 +1,9 @@
 from __future__ import annotations
 from app.services.analytics_service import record_event
 import asyncio, base64, hashlib, hmac, io, json, logging, os, random, re, secrets, unicodedata, uuid
-from datetime import date, datetime, time, timedelta, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Annotated, AsyncIterator
-from zoneinfo import ZoneInfo
 import httpx
 from PIL import Image
 from redis.asyncio import Redis
@@ -21,9 +20,10 @@ from app.models import (ApiKey, Card, CreditTransaction, DailyDiscoveryCounter, 
     DayCard as DayCardRow, DiscoveredCard, Event, GuestTry, HiddenCard, LedgerEntry,
     Reading as ReadingRow, StardustLedger, User, UserCard, UserPity)
 from app.services.draw_engine import (DrawContext, HMACRandom, PityState, draw as engine_draw,
-    fallback_themes, genesis_probability, next_pity, roll_genesis, weighted_roll)
+    fallback_themes, genesis_probability, next_pity, odds_table, PRO_ODDS_TABLE,
+    roll_genesis, roll_rarity, weighted_roll)
 from app.services.billing_service import user_is_pro, reserve_generation, finish_generation
-from app.services.ledger_service import append_entry
+from app.services.ledger_service import append_entry, find_daily_entry
 from app.services.v28_service import (award_daily_first, buy_boost, is_pro, locked_pity,
     next_sequence, record_card, shanghai_today)
 from app.services.discovery_service import reserve_slot, run_discovery_job
@@ -168,10 +168,10 @@ async def perform_draw(db,user,device,kind,local_date,text_input,n=1,write_ledge
    epic=[c for c in pool if c.get("rarity")=="epic" and c.get("slug") not in excluded]
    rr=HMACRandom(SECRET,ctx);c=epic[int(rr.random(f"fallback-{i}")*len(epic))];r=type("R",(),{"card":c,"rarity":"epic","foil":rr.random(f"foil-{i}")<(.2 if pro else .1),"resonance_multiplier":1,"resonance_themes":()})()
   reversed_=False if n==1 else HMACRandom(SECRET,ctx).random(f"reversed-{i}")<.25;excluded.append(r.card["slug"])
-  ledger=await append_entry(db,user_id=user.id if user else None,device_id=None if user else device,entry_date=local_date,kind=kind,card_slug=r.card["slug"],reversed=reversed_,sequence=seq,payload={"card_slug":r.card["slug"],"reversed":reversed_,"question_hash":hashlib.sha256((text_input or "").encode()).hexdigest() if text_input else None,"rarity":r.rarity,"foil":r.foil,"themes":themes.themes},daily_idempotent=(kind=="daily")) if write_ledger else None
+  ledger=await append_entry(db,user_id=user.id if user else None,device_id=None if user else device,entry_date=local_date,kind=kind,card_slug=r.card["slug"],reversed=reversed_,sequence=seq,payload={"card_slug":r.card["slug"],"reversed":reversed_,"question_hash":hashlib.sha256((text_input or "").encode()).hexdigest() if text_input else None,"rarity":r.rarity,"foil":r.foil,"themes":themes.themes,"odds_table":odds_table(pro)},daily_idempotent=(kind=="daily")) if write_ledger else None
   first=reward=0
   if user:first,reward=await record_card(db,user,r.card["slug"],r.rarity,r.foil)
-  out.append({"card":_public_card(r.card,True),"reversed":reversed_,"rarity":r.rarity,"foil":r.foil,"resonance_multiplier":r.resonance_multiplier,"resonance_themes":r.resonance_themes,"ledger":{"serial":ledger.id,"hash":ledger.entry_hash} if ledger else None,"first_obtained":bool(first),"stardust_reward":reward})
+  out.append({"card":_public_card(r.card,True),"reversed":reversed_,"rarity":r.rarity,"foil":r.foil,"odds_table":odds_table(pro),"resonance_multiplier":r.resonance_multiplier,"resonance_themes":r.resonance_themes,"ledger":{"serial":ledger.id,"hash":ledger.entry_hash} if ledger else None,"first_obtained":bool(first),"stardust_reward":reward})
   pity=next_pity(pity,rarity=r.rarity,genesis_triggered=False)
  if user:
   await award_daily_first(db,user,local_date)
@@ -319,19 +319,10 @@ async def reading_rate_limit(request:Request):
  bucket=int(datetime.now(timezone.utc).timestamp())//settings.READING_RATE_WINDOW_SECONDS
  await _fixed_window_limit(f"tarot:reading:{ip}:{bucket}",settings.READING_RATE_LIMIT,settings.READING_RATE_WINDOW_SECONDS,"reading_rate_limit_exceeded_try_again_later")
 
-def _shanghai_day_bounds():
- zone=ZoneInfo("Asia/Shanghai");now=datetime.now(zone);start=datetime.combine(now.date(),time.min,zone)
- return start.astimezone(timezone.utc),(start+timedelta(days=1)).astimezone(timezone.utc)
-
 async def generation_daily_limit(db:AsyncSession,user:User,feature:str):
- # API keys share the same persisted user rows, so MCP cannot bypass web allowances.
+ # Web and MCP share the same allowance, independent of checkout availability.
  if user.role=="admin":return None
- if not settings.BILLING_ENABLED:
-  if feature=="day_card":
-   start,end=_shanghai_day_bounds();used=(await db.execute(select(func.count(DayCardRow.id)).where(DayCardRow.user_id==user.id,DayCardRow.status=="done",DayCardRow.finished_at>=start,DayCardRow.finished_at<end))).scalar_one()
-   if used>=settings.DAY_CARD_DAILY_LIMIT:raise HTTPException(429,"day_card_daily_limit_reached_try_again_tomorrow")
-  return
- return await reserve_generation(db,user,feature,bounds=_shanghai_day_bounds())
+ return await reserve_generation(db,user,feature)
 
 async def charge(db,user,device,cost,kind):
  if user:
@@ -379,6 +370,16 @@ async def card(slug:str,db:Annotated[AsyncSession,Depends(get_db)]):
  h=await db.get(HiddenCard,slug)
  if h and h.active and h.first_discovered_at:return _public_card(dict(h.data,slug=h.slug,rarity="hidden",image_url=h.image_path,is_hidden=True),True)
  raise HTTPException(404,"card not found")
+async def saved_daily(db, user, device, row):
+ pool=await combined_pool(db,user)
+ card=next((c for c in pool if c["slug"]==row.card_slug),BY_SLUG.get(row.card_slug))
+ ledger=await find_daily_entry(db,user_id=row.user_id,device_id=device,entry_date=row.local_date)
+ snapshot=ledger.payload_json if ledger else {}
+ return {"card":_public_card(card,True),"rarity":snapshot.get("rarity",card.get("rarity","common")),
+         "foil":snapshot.get("foil",False),"reversed":False,"odds_table":row.odds_table,
+         "resonance_multiplier":1,"resonance_themes":(),"stardust_reward":0,
+         "ledger":{"serial":ledger.id,"hash":ledger.entry_hash} if ledger else None}
+
 @router.post("/daily")
 async def daily(x:DailyIn,request:Request,db:Annotated[AsyncSession,Depends(get_db)]):
  x.lang=normalize_lang(x.lang);user,source=await auth_context(request,db); seed=str(user.id) if user else x.device_id
@@ -389,11 +390,10 @@ async def daily(x:DailyIn,request:Request,db:Annotated[AsyncSession,Depends(get_
  row=(await db.execute(q)).scalar_one_or_none()
  if not row:
   results,_=await perform_draw(db,user,x.device_id,"daily",x.local_date,"",1);p=results[0]
-  row=DailyDraw(user_id=user.id if user else None,device_id=None if user else x.device_id,local_date=x.local_date,card_slug=p["card"]["slug"],source=source);db.add(row);await db.flush()
+  row=DailyDraw(user_id=user.id if user else None,device_id=None if user else x.device_id,local_date=x.local_date,card_slug=p["card"]["slug"],odds_table=p["odds_table"],source=source);db.add(row);await db.flush()
   if user:await award_daily_first(db,user,x.local_date)
   return {**p,"card":p["card"],"local_date":str(x.local_date)}
- pool=await combined_pool(db,user);c=next((c for c in pool if c["slug"]==row.card_slug),BY_SLUG.get(row.card_slug))
- return {"card":_public_card(c,True),"local_date":str(x.local_date)}
+ return {**await saved_daily(db,user,x.device_id,row),"local_date":str(x.local_date)}
 @router.post("/reading/stream")
 async def reading(x:ReadingIn,request:Request,bg:BackgroundTasks,db:Annotated[AsyncSession,Depends(get_db)]):
  x.lang=normalize_lang(x.lang)
@@ -414,10 +414,10 @@ async def reading(x:ReadingIn,request:Request,bg:BackgroundTasks,db:Annotated[As
   q=select(DailyDraw).where(DailyDraw.local_date==x.local_date,DailyDraw.user_id==user.id) if user else select(DailyDraw).where(DailyDraw.local_date==x.local_date,DailyDraw.device_id==x.device_id,DailyDraw.user_id.is_(None))
   existing=(await db.execute(q)).scalar_one_or_none()
   if existing:
-   pool=await combined_pool(db,user);c=next((c for c in pool if c["slug"]==existing.card_slug),BY_SLUG.get(existing.card_slug));ps=[{"card":_public_card(c,True),"reversed":False,"rarity":c.get("rarity","common"),"foil":False,"resonance_multiplier":1,"resonance_themes":(),"ledger":None,"stardust_reward":0}];sequence=0
+   ps=[await saved_daily(db,user,x.device_id,existing)];sequence=0
   else:
    ps,sequence=await perform_draw(db,user,x.device_id,x.type,x.local_date,x.question or "",1)
-   db.add(DailyDraw(user_id=user.id if user else None,device_id=None if user else x.device_id,local_date=x.local_date,card_slug=ps[0]["card"]["slug"],source=source));await db.flush()
+   db.add(DailyDraw(user_id=user.id if user else None,device_id=None if user else x.device_id,local_date=x.local_date,card_slug=ps[0]["card"]["slug"],odds_table=ps[0]["odds_table"],source=source));await db.flush()
  else:ps,sequence=await perform_draw(db,user,x.device_id,x.type,x.local_date,x.question or "",3)
  cards_payload=[dict(p["card"],reversed=p["reversed"],rarity=p["rarity"],foil=p["foil"],resonance_multiplier=p["resonance_multiplier"],resonance_themes=p["resonance_themes"],ledger=p["ledger"],stardust_reward=p["stardust_reward"]) for p in ps]
  discovery_queued=bool(ps and ps[0].get("discovery_queued"))
@@ -485,7 +485,10 @@ async def run_job(jid,summary,lang,reservation=None,visitor_id=None):
    await finish_generation(db,reservation,True)
    row.status="done";row.error=None;row.finished_at=datetime.now(timezone.utc)
    key=str(row.user_id) if row.user_id else hashlib.sha256(row.device_id.encode()).hexdigest();sequence=await next_sequence(db,key,row.local_date,"day-card")
-   ledger=await append_entry(db,user_id=row.user_id,device_id=None if row.user_id else row.device_id,entry_date=row.local_date,kind="day-card",card_slug=f"day-card:{row.id}",reversed=False,sequence=sequence,payload={"card_slug":f"day-card:{row.id}","question_hash":row.summary_hash,"image_path":image_path})
+   # Roll collectible rarity separately, after generation. Never pass it to the LLM.
+   ctx=DrawContext(key,"day-card",row.local_date.isoformat(),sequence,is_pro=row.odds_table==PRO_ODDS_TABLE)
+   row.rarity=roll_rarity(HMACRandom(SECRET,ctx),PityState(),ctx)
+   ledger=await append_entry(db,user_id=row.user_id,device_id=None if row.user_id else row.device_id,entry_date=row.local_date,kind="day-card",card_slug=f"day-card:{row.id}",reversed=False,sequence=sequence,payload={"card_slug":f"day-card:{row.id}","question_hash":row.summary_hash,"image_path":image_path,"rarity":row.rarity,"odds_table":row.odds_table})
    row.ledger_serial=ledger.id;row.ledger_hash=ledger.entry_hash
    await record_event(db,visitor_id or row.device_id or str(row.user_id),"draw_completed",row.user_id)
    if row.user_id:
@@ -512,13 +515,13 @@ async def day_card(x:DayIn,request:Request,bg:BackgroundTasks,db:Annotated[Async
  user,source=await auth_context(request,db);summary_hash=hashlib.sha256(("v2.9.3:"+summary).encode()).hexdigest()
  reservation=await generation_daily_limit(db,user,"day_card") if user else None
  receipt=await charge(db,user,x.device_id,settings.CREDITS_PER_DAY_CARD,"day_card")
- row=DayCardRow(user_id=user.id if user else None,device_id=None if user else x.device_id,local_date=x.local_date,summary_hash=summary_hash,lang=x.lang,status="pending",source=source,charged=not user or settings.CREDITS_ENABLED);db.add(row);await db.flush();await db.commit();bg.add_task(run_job,row.id,summary,x.lang,reservation,x.device_id)
+ row=DayCardRow(user_id=user.id if user else None,device_id=None if user else x.device_id,local_date=x.local_date,summary_hash=summary_hash,lang=x.lang,status="pending",source=source,odds_table=odds_table(is_pro(user)),charged=not user or settings.CREDITS_ENABLED);db.add(row);await db.flush();await db.commit();bg.add_task(run_job,row.id,summary,x.lang,reservation,x.device_id)
  return {"job_id":str(row.id),"credits":user.credits if user else None,"guest_tries_remaining":None if user else settings.GUEST_FREE_TRIES-receipt[2],"credits_enabled":settings.CREDITS_ENABLED,"cached":False}
 @router.get("/day-card/{jid}")
 async def day_job(jid:uuid.UUID,db:Annotated[AsyncSession,Depends(get_db)]):
  r=await db.get(DayCardRow,jid)
  if not r:raise HTTPException(404,"job not found")
- return {"status":r.status,"card_name_en":r.card_name_en,"card_name_zh":r.card_name_zh,"name_local":r.name_local,"lang":r.lang,"epithet_en":r.epithet_en,"epithet_zh":r.epithet_zh,"archetype_slug":r.archetype_slug,"image_url":r.image_path,"reading":r.reading,"reflection_question":r.reflection,"ledger":{"serial":r.ledger_serial,"hash":r.ledger_hash} if r.ledger_serial else None,"error":r.error}
+ return {"status":r.status,"rarity":r.rarity,"odds_table":r.odds_table,"card_name_en":r.card_name_en,"card_name_zh":r.card_name_zh,"name_local":r.name_local,"lang":r.lang,"epithet_en":r.epithet_en,"epithet_zh":r.epithet_zh,"archetype_slug":r.archetype_slug,"image_url":r.image_path,"reading":r.reading,"reflection_question":r.reflection,"ledger":{"serial":r.ledger_serial,"hash":r.ledger_hash} if r.ledger_serial else None,"error":r.error}
 
 class BoostIn(BaseModel):boost:str
 @router.post("/me/stardust/boost")
@@ -594,7 +597,7 @@ async def collection(request:Request,db:Annotated[AsyncSession,Depends(get_db)],
   c=BY_SLUG[x.card_slug];items.append({"kind":"daily","id":str(x.id),"title_en":c["name_en"],"title_zh":c["name_zh"],"image_url":f"/assets/cards/{x.card_slug}.webp","title_local":c.get(f"name_{lang}") or c["name_en"],"lang":lang,"summary":(c.get(f"upright_{lang}") or c["upright_en"])[:180],"source":x.source,"created_at":x.created_at.isoformat()})
  for x in rs:
   c=x.cards[0] if x.cards else {};items.append({"kind":"reading","id":str(x.id),"title_en":"Three-card reflection" if x.type=="spread" else "Daily reflection","title_zh":"三牌解读" if x.type=="spread" else "每日解读","image_url":c.get("image_url"),"type":x.type,"lang":x.lang,"summary":x.content[:180],"source":x.source,"created_at":x.created_at.isoformat()})
- for x in js:items.append({"kind":"day-card","id":str(x.id),"title_en":x.card_name_en,"title_zh":x.card_name_zh,"title_local":x.name_local,"lang":x.lang,"image_url":x.image_path,"summary":(x.reading or "")[:180],"source":x.source,"created_at":x.created_at.isoformat()})
+ for x in js:items.append({"kind":"day-card","id":str(x.id),"title_en":x.card_name_en,"title_zh":x.card_name_zh,"title_local":x.name_local,"lang":x.lang,"rarity":x.rarity,"image_url":x.image_path,"summary":(x.reading or "")[:180],"source":x.source,"created_at":x.created_at.isoformat()})
  items.sort(key=lambda i:i["created_at"],reverse=True);return {"items":items[:limit]}
 @router.get("/me/collection/{kind}/{item_id}")
 async def collection_detail(kind:str,item_id:uuid.UUID,request:Request,db:Annotated[AsyncSession,Depends(get_db)]):
@@ -604,7 +607,7 @@ async def collection_detail(kind:str,item_id:uuid.UUID,request:Request,db:Annota
  if not x:raise HTTPException(404,"not found")
  if kind=="daily":return {"kind":kind,"card":pub(BY_SLUG[x.card_slug],True),"source":x.source,"created_at":x.created_at}
  if kind=="reading":return {"kind":kind,"cards":x.cards,"question":x.question,"content":x.content,"lang":x.lang,"type":x.type,"source":x.source,"created_at":x.created_at}
- return {"kind":kind,"card_name_en":x.card_name_en,"card_name_zh":x.card_name_zh,"name_local":x.name_local,"lang":x.lang,"image_url":x.image_path,"reading":x.reading,"reflection":x.reflection,"source":x.source,"created_at":x.created_at}
+ return {"kind":kind,"card_name_en":x.card_name_en,"card_name_zh":x.card_name_zh,"name_local":x.name_local,"lang":x.lang,"image_url":x.image_path,"rarity":x.rarity,"ledger":{"serial":x.ledger_serial,"hash":x.ledger_hash} if x.ledger_serial else None,"reading":x.reading,"reflection":x.reflection,"source":x.source,"created_at":x.created_at}
 class KeyIn(BaseModel):name:str=Field(min_length=1,max_length=100)
 @router.post("/me/api-keys")
 async def create_key(body:KeyIn,user:Annotated[User,Depends(get_current_user)],db:Annotated[AsyncSession,Depends(get_db)]):

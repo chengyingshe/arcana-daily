@@ -8,6 +8,8 @@ from sqlalchemy import select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.models import LedgerEntry, MerkleRoot
 
+from app.services.draw_engine import FREE_ODDS_TABLE
+
 ZERO_HASH = "0" * 64
 LOCK_ID = 0x5441524F54
 
@@ -21,6 +23,15 @@ def entry_digest(prev_hash: str, payload: dict, created_at: datetime) -> str:
     return hashlib.sha256((prev_hash + canonical_json(payload) + stamp).encode()).hexdigest()
 
 
+async def find_daily_entry(db: AsyncSession, *, user_id, device_id, entry_date, kind="daily"):
+    identity = LedgerEntry.user_id == user_id if user_id else (
+        LedgerEntry.device_hash == hashlib.sha256((device_id or "").encode()).hexdigest()
+    )
+    return (await db.execute(select(LedgerEntry).where(
+        identity, LedgerEntry.entry_date == entry_date, LedgerEntry.kind == kind,
+    ).order_by(LedgerEntry.id).limit(1))).scalar_one_or_none()
+
+
 async def append_entry(db: AsyncSession, *, user_id, device_id: str | None, entry_date: date,
                        kind: str, card_slug: str, reversed: bool, payload: dict,
                        sequence: int | None = None, genesis: bool = False,
@@ -28,9 +39,8 @@ async def append_entry(db: AsyncSession, *, user_id, device_id: str | None, entr
     # One transaction-scoped PostgreSQL advisory lock serializes the global chain tail and daily lookup.
     await db.execute(text("SELECT pg_advisory_xact_lock(:key)"), {"key": LOCK_ID})
     if daily_idempotent:
-        identity = [LedgerEntry.entry_date == entry_date, LedgerEntry.kind == kind]
-        identity.append(LedgerEntry.user_id == user_id if user_id else LedgerEntry.device_hash == hashlib.sha256((device_id or "").encode()).hexdigest())
-        existing = (await db.execute(select(LedgerEntry).where(*identity).order_by(LedgerEntry.id).limit(1))).scalar_one_or_none()
+        existing = await find_daily_entry(db, user_id=user_id, device_id=device_id,
+                                          entry_date=entry_date, kind=kind)
         if existing:
             return existing
     prev = ZERO_HASH if genesis else (await db.execute(
@@ -125,6 +135,7 @@ async def verify_entry(db: AsyncSession, serial: int) -> dict | None:
     merkle_ok = verify_proof(row.entry_hash, proof, root)
     return {"serial": row.id, "entry_date": row.entry_date.isoformat(), "kind": row.kind,
             "card_slug": row.card_slug, "reversed": row.reversed, "sequence": row.sequence,
+            "odds_table": row.payload_json.get("odds_table", FREE_ODDS_TABLE),
             "entry_hash": row.entry_hash, "prev_hash": row.prev_hash, "payload": row.payload_json,
             "created_at": row.created_at.isoformat(), "chain_valid": recalculated == row.entry_hash and prev_ok,
             "entry_hash_valid": recalculated == row.entry_hash, "prev_hash_valid": prev_ok,
