@@ -518,5 +518,17 @@ header .billing-nav-slot .nav-upgrade { display:flex; align-items:center; justif
 }
 .public-article .plan-odds th,.public-article .plan-odds td { min-width:0; padding:8px 5px; }
 @media(max-width:600px) {
-  .public-article .plan-odds th,.public-article .plan-odds td { font-size:.78rem; }
+  /* Keep the four-column odds table readable inside a 390px viewport. */
+  .public-article .plan-odds { table-layout: fixed; min-width: 0; width: 100%; }
+  .public-article .plan-odds th,.public-article .plan-odds td {
+    min-width: 0; width: auto; padding: 7px 3px; font-size: .7rem;
+    line-height: 1.25; overflow-wrap: anywhere; word-break: normal;
+  }
+  .public-article .plan-odds th:nth-child(1),.public-article .plan-odds td:nth-child(1) { width: 25%; }
+  .public-article .plan-odds th:nth-child(2),.public-article .plan-odds td:nth-child(2) { width: 22%; }
+  .public-article .plan-odds th:nth-child(3),.public-article .plan-odds td:nth-child(3) { width: 29%; }
+  .public-article .plan-odds th:nth-child(4),.public-article .plan-odds td:nth-child(4) { width: 24%; }
+  .public-article .plan-odds caption { overflow-wrap: anywhere; }
+  .modal { place-items: start center; padding: 16px 16px calc(88px + env(safe-area-inset-bottom)); }
+  .modal .dialog.pricing { max-height: calc(100dvh - 104px); overflow-y: auto; }
 }
