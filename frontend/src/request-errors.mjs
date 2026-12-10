@@ -25,3 +25,9 @@ export function needsCrisisFallback(error, screening = false) {
   // Network failures, invalid responses and 5xx cannot establish that screening completed.
   return screening;
 }
+
+export function isProLimit(error) {
+  const data = error.data || {};
+  return error.code === 'free_limit_reached' &&
+    (data.error ?? data.detail ?? data).upgrade === false;
+}

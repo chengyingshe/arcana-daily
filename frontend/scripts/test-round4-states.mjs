@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
+import {isProLimit} from '../src/request-errors.mjs';
 import {I18N_ROWS} from '../src/dictionaries.mjs';
 const source=readFileSync(new URL('../src/main.jsx',import.meta.url),'utf8');
 const langs=['zh','en','ja','ko','es','fr','de'];
@@ -9,7 +10,7 @@ const friendly=source.slice(source.indexOf('function friendlyError('),source.ind
 test('HTTP errors have seven-language semantic feedback without server text leakage',()=>{
  for(const [i,lang] of langs.entries()){
   const dict=Object.fromEntries(I18N_ROWS.map(row=>[row[0],row[i+1]]));
-  const context={tr:key=>dict[key]};vm.createContext(context);
+  const context={isProLimit,tr:key=>dict[key]};vm.createContext(context);
   const fn=vm.runInContext(friendly+';friendlyError',context);
   for(const [status,key] of [[401,'loginFirst'],[403,'errorForbidden'],[404,'errorMissing'],[409,'errorConflict'],[422,'errorValidation'],[500,'errorServer']])assert.equal(fn({status,message:'sensitive upstream failure'}),dict[key],lang+status);
   assert.equal(fn(new TypeError('Failed to fetch')),dict.networkError);

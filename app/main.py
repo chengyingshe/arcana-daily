@@ -71,6 +71,9 @@ async def lifespan(app):
   await conn.execute(text("ALTER TABLE stardust_ledger ADD COLUMN IF NOT EXISTS kind VARCHAR(32)"))
   await conn.execute(text("ALTER TABLE stardust_ledger ADD COLUMN IF NOT EXISTS idempotency_key VARCHAR(120)"))
   await conn.execute(text("CREATE UNIQUE INDEX IF NOT EXISTS uq_stardust_user_idempotency ON stardust_ledger(user_id,idempotency_key) WHERE idempotency_key IS NOT NULL"))
+  await conn.execute(text("ALTER TABLE daily_draws ADD COLUMN IF NOT EXISTS odds_table VARCHAR(16) NOT NULL DEFAULT 'free-v1'"))
+  await conn.execute(text("ALTER TABLE day_cards ADD COLUMN IF NOT EXISTS odds_table VARCHAR(16) NOT NULL DEFAULT 'free-v1'"))
+  await conn.execute(text("ALTER TABLE day_cards ADD COLUMN IF NOT EXISTS rarity VARCHAR(16)"))
   await conn.execute(text("ALTER TABLE day_cards ADD COLUMN IF NOT EXISTS ledger_serial INTEGER"))
   await conn.execute(text("ALTER TABLE day_cards ADD COLUMN IF NOT EXISTS ledger_hash VARCHAR(64)"))
   # PostgreSQL permissions make the audit ledger append-only even if an application path is added later.

@@ -190,22 +190,29 @@ async def test_free_second_day_card_requires_pro(monkeypatch):
 
 
 @pytest.mark.asyncio
-async def test_pro_generation_unlimited(monkeypatch):
-    monkeypatch.setattr(settings, "BILLING_ENABLED", True)
-    user = User(id=uuid.uuid4(), email="pro@example.com", name="Pro", plan="pro")
-    await tarot_api.generation_daily_limit(CountDB(200), user, "day_card")
-    await tarot_api.generation_daily_limit(CountDB(500), user, "spread")
+@pytest.mark.parametrize("feature", ["day_card", "spread"])
+async def test_pro_generation_limit(monkeypatch, feature):
+    monkeypatch.setattr(settings, "BILLING_ENABLED", False)
+    user = User(id=uuid.uuid4(), plan="pro")
+    await tarot_api.generation_daily_limit(CountDB(4), user, feature)
+    with pytest.raises(HTTPException) as error:
+        await tarot_api.generation_daily_limit(CountDB(5), user, feature)
+    assert error.value.status_code == 402
+    assert error.value.detail["upgrade"] is False
+    assert error.value.detail["upgrade_url"] is None
 
 
 @pytest.mark.asyncio
-async def test_billing_disabled_keeps_old_day_card_limit(monkeypatch):
+@pytest.mark.parametrize("limit", [1, 3])
+async def test_free_spread_config_with_checkout_disabled(monkeypatch, limit):
     monkeypatch.setattr(settings, "BILLING_ENABLED", False)
-    monkeypatch.setattr(settings, "DAY_CARD_DAILY_LIMIT", 5)
-    user = User(id=uuid.uuid4(), email="free@example.com", name="Free", plan="free")
-    await tarot_api.generation_daily_limit(CountDB(4), user, "day_card")
+    monkeypatch.setattr(settings, "FREE_SPREAD_DAILY_LIMIT", limit)
+    user = User(id=uuid.uuid4(), plan="free")
+    await tarot_api.generation_daily_limit(CountDB(limit - 1), user, "spread")
     with pytest.raises(HTTPException) as error:
-        await tarot_api.generation_daily_limit(CountDB(5), user, "day_card")
-    assert error.value.status_code == 429
+        await tarot_api.generation_daily_limit(CountDB(limit), user, "spread")
+    assert error.value.status_code == 402
+    assert error.value.detail["upgrade"] is True
 
 
 @pytest.mark.asyncio

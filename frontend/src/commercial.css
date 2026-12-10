@@ -516,3 +516,31 @@ header .billing-nav-slot .nav-upgrade { display:flex; align-items:center; justif
   .ritual-status { overflow: clip; }
   .admin > section > h1 + button { margin-block-end: 12px; }
 }
+.public-article .plan-odds th,.public-article .plan-odds td { min-width:0; padding:8px 5px; }
+@media(max-width:600px) {
+  /* Keep the four-column odds table readable inside a 390px viewport. */
+  .public-article .plan-odds { min-width: 0; width: 100%; overflow-x: visible; }
+  .public-article .table-scroll { overflow-x: visible; }
+  .public-article table { table-layout: fixed; width: 100%; min-width: 0; }
+  .public-article th,.public-article td { min-width: 0; padding: 7px 4px; font-size: .75rem; line-height: 1.3; overflow-wrap: anywhere; }
+  .public-article .plan-odds th,.public-article .plan-odds td {
+    min-width: 0; width: auto; padding: 7px 3px; font-size: .7rem;
+    line-height: 1.25; overflow-wrap: anywhere; word-break: normal;
+  }
+  .public-article .plan-odds th:nth-child(1),.public-article .plan-odds td:nth-child(1) { width: 25%; }
+  .public-article .plan-odds th:nth-child(2),.public-article .plan-odds td:nth-child(2) { width: 22%; }
+  .public-article .plan-odds th:nth-child(3),.public-article .plan-odds td:nth-child(3) { width: 29%; }
+  .public-article .plan-odds th:nth-child(4),.public-article .plan-odds td:nth-child(4) { width: 24%; }
+  .public-article .plan-odds caption { overflow-wrap: anywhere; }
+  .modal { place-items: start center; padding: 16px 16px calc(88px + env(safe-area-inset-bottom)); }
+  .modal .dialog.pricing { max-height: calc(100dvh - 104px); overflow-y: auto; }
+  .modal .dialog.pricing { padding: 18px 18px 14px; }
+  .modal .dialog.pricing .sigil { font-size: 18px; line-height: 1; }
+  .modal .dialog.pricing h2 { font-size: 26px; margin: 6px 0; }
+  .modal .dialog.pricing p { margin: 8px 0; }
+  .modal .dialog.pricing .pricing-card { padding: 12px 14px; }
+  .modal .dialog.pricing .pricing-card h3 { margin: 0 0 4px; }
+  .modal .dialog.pricing .pricing-card p { margin: 0; font-size: .92rem; line-height: 1.45; }
+  .modal .dialog.pricing .price { font-size: 24px; }
+  .modal .dialog.pricing .benefit-comparison { gap: 10px; margin: 10px 0; }
+}

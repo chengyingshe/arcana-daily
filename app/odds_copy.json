@@ -13,7 +13,11 @@
     "hiddenRules": "隐藏牌",
     "hiddenBody": "隐藏档基础 0.4%，优先抽取个人尚未拥有的隐藏牌；集齐后该概率并入史诗。",
     "stardust": "星尘 {n}",
-    "concepts": "每张牌都有稀有度，越稀有越难抽到。重复牌转化为星尘，可强化下一抽。连续抽牌必出稀有与史诗，进度叫命运值。问题主题让契合的牌更容易出现。"
+    "concepts": "每张牌都有稀有度，越稀有越难抽到。重复牌转化为星尘，可强化下一抽。连续抽牌必出稀有与史诗，进度叫命运值。问题主题让契合的牌更容易出现。",
+    "planRules": "每日一牌人人每天一次；升级 Pro 不会重抽或改变当天已得的牌。概率仅影响收藏稀有度，不影响解读。",
+    "freeWeight": "免费权重",
+    "freeChance": "免费概率",
+    "proChance": "Pro 概率"
   },
   "en": {
     "verifyTitle": "Ledger verification",
@@ -29,7 +33,11 @@
     "hiddenRules": "Hidden cards",
     "hiddenBody": "Hidden tier base chance is 0.4%, drawing cards you do not own first; after completion it merges into Epic.",
     "stardust": "Stardust {n}",
-    "concepts": "Every card has a rarity; rarer cards are harder to draw. Duplicates become Stardust to boost a future draw. Consecutive draws guarantee Rare and Epic cards; progress is called Fate. Your question’s themes favor matching cards."
+    "concepts": "Every card has a rarity; rarer cards are harder to draw. Duplicates become Stardust to boost a future draw. Consecutive draws guarantee Rare and Epic cards; progress is called Fate. Your question’s themes favor matching cards.",
+    "planRules": "Everyone can draw one daily card per day. Upgrading does not redraw or change today’s card. Odds affect collectible rarity only, not the interpretation.",
+    "freeWeight": "Free weights",
+    "freeChance": "Free probability",
+    "proChance": "Pro probability"
   },
   "ja": {
     "verifyTitle": "台帳の検証",
@@ -45,7 +53,11 @@
     "hiddenRules": "隠しカード",
     "hiddenBody": "隠し枠は基本0.4%、未所持を優先。コンプリート後はエピックへ統合。",
     "stardust": "スターダスト {n}",
-    "concepts": "カードにはレア度があり、希少なほど出にくくなります。重複は次の抽選を強化するスターダストに。連続抽選でレアとエピックを保証し、進捗は運命値です。質問のテーマに合うカードが出やすくなります。"
+    "concepts": "カードにはレア度があり、希少なほど出にくくなります。重複は次の抽選を強化するスターダストに。連続抽選でレアとエピックを保証し、進捗は運命値です。質問のテーマに合うカードが出やすくなります。",
+    "planRules": "毎日のカードは誰でも1日1回。アップグレードしても当日引いたカードは変わらず、引き直せません。確率はコレクションの希少度だけに関わり、解釈には影響しません。",
+    "freeWeight": "無料版の重み",
+    "freeChance": "無料版の確率",
+    "proChance": "Pro の確率"
   },
   "ko": {
     "verifyTitle": "원장 검증",
@@ -61,7 +73,11 @@
     "hiddenRules": "숨겨진 카드",
     "hiddenBody": "숨겨진 등급 기본 0.4%로 미보유 카드를 우선합니다. 모두 모으면 에픽에 합산됩니다.",
     "stardust": "스타더스트 {n}",
-    "concepts": "모든 카드에는 희귀도가 있으며 희귀할수록 뽑기 어렵습니다. 중복은 다음 뽑기를 강화하는 스타더스트가 됩니다. 연속 뽑기는 희귀와 영웅 카드를 보장하며 진행도는 운명 수치입니다. 질문 주제와 맞는 카드가 더 잘 나옵니다."
+    "concepts": "모든 카드에는 희귀도가 있으며 희귀할수록 뽑기 어렵습니다. 중복은 다음 뽑기를 강화하는 스타더스트가 됩니다. 연속 뽑기는 희귀와 영웅 카드를 보장하며 진행도는 운명 수치입니다. 질문 주제와 맞는 카드가 더 잘 나옵니다.",
+    "planRules": "매일 카드는 누구나 하루 한 번 뽑습니다. 업그레이드해도 오늘 뽑은 카드는 바뀌지 않으며 다시 뽑을 수 없습니다. 확률은 수집 희귀도에만 적용되며 해석에는 영향을 주지 않습니다.",
+    "freeWeight": "무료 가중치",
+    "freeChance": "무료 확률",
+    "proChance": "Pro 확률"
   },
   "es": {
     "verifyTitle": "Verificación del registro",
@@ -77,7 +93,11 @@
     "hiddenRules": "Cartas ocultas",
     "hiddenBody": "El nivel oculto tiene 0,4 % base y prioriza cartas no poseídas; al completarlo pasa a épico.",
     "stardust": "Polvo estelar {n}",
-    "concepts": "Cada carta tiene rareza; las raras cuestan más de obtener. Los duplicados dan polvo estelar para reforzar una tirada. Las tiradas consecutivas garantizan cartas raras y épicas; el progreso se llama Destino. Tus temas favorecen cartas afines."
+    "concepts": "Cada carta tiene rareza; las raras cuestan más de obtener. Los duplicados dan polvo estelar para reforzar una tirada. Las tiradas consecutivas garantizan cartas raras y épicas; el progreso se llama Destino. Tus temas favorecen cartas afines.",
+    "planRules": "Todos pueden sacar una carta diaria al día. Mejorar el plan no permite repetir ni cambia la carta de hoy. Las probabilidades solo afectan a la rareza de colección, no a la interpretación.",
+    "freeWeight": "Pesos del plan gratis",
+    "freeChance": "Probabilidad gratis",
+    "proChance": "Probabilidad Pro"
   },
   "fr": {
     "verifyTitle": "Vérification du registre",
@@ -93,7 +113,11 @@
     "hiddenRules": "Cartes cachées",
     "hiddenBody": "Le niveau caché a 0,4 % de base et privilégie les cartes non possédées ; une fois complet, il rejoint Épique.",
     "stardust": "Poussière d’étoile {n}",
-    "concepts": "Chaque carte a une rareté ; les plus rares sont plus difficiles à tirer. Les doublons donnent de la poussière pour renforcer un tirage. Les tirages consécutifs garantissent des cartes rares et épiques ; leur progression est le Destin. Vos thèmes favorisent les cartes correspondantes."
+    "concepts": "Chaque carte a une rareté ; les plus rares sont plus difficiles à tirer. Les doublons donnent de la poussière pour renforcer un tirage. Les tirages consécutifs garantissent des cartes rares et épiques ; leur progression est le Destin. Vos thèmes favorisent les cartes correspondantes.",
+    "planRules": "Chaque personne peut tirer une carte quotidienne par jour. Passer à Pro ne permet pas de retirer ni de changer la carte du jour. Les probabilités ne concernent que la rareté de collection, pas l’interprétation.",
+    "freeWeight": "Poids gratuits",
+    "freeChance": "Probabilité gratuite",
+    "proChance": "Probabilité Pro"
   },
   "de": {
     "verifyTitle": "Ledger-Prüfung",
@@ -109,6 +133,10 @@
     "hiddenRules": "Verborgene Karten",
     "hiddenBody": "Verborgene Stufe: 0,4 % Basis, bevorzugt noch nicht besessene Karten; nach Abschluss fließt sie in Episch.",
     "stardust": "Sternenstaub {n}",
-    "concepts": "Jede Karte hat eine Seltenheit; seltenere Karten sind schwerer zu ziehen. Duplikate geben Sternenstaub für Verstärkungen. Fortlaufende Ziehungen garantieren seltene und epische Karten; der Fortschritt heißt Schicksalswert. Deine Themen begünstigen passende Karten."
+    "concepts": "Jede Karte hat eine Seltenheit; seltenere Karten sind schwerer zu ziehen. Duplikate geben Sternenstaub für Verstärkungen. Fortlaufende Ziehungen garantieren seltene und epische Karten; der Fortschritt heißt Schicksalswert. Deine Themen begünstigen passende Karten.",
+    "planRules": "Alle können einmal pro Tag eine tägliche Karte ziehen. Ein Upgrade ändert die bereits gezogene Karte nicht und erlaubt keine neue Ziehung. Die Chancen betreffen nur die Sammelseltenheit, nicht die Deutung.",
+    "freeWeight": "Kostenlose Gewichte",
+    "freeChance": "Kostenlose Chance",
+    "proChance": "Pro-Chance"
   }
 }

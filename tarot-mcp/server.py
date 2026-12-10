@@ -11,7 +11,7 @@ Auth: users create an API key on the website (Profile -> MCP) and configure
 it as an Authorization: Bearer header (remote MCP) or TAROT_API_KEY env
 (stdio). Authenticated generations are saved to the user's collection on the
 website ("My Tarot"). Free members have 1 day card and 3 spreads per day;
-Pro members have unlimited generations of both.
+Pro members have 5 generations per day of each.
 Without a key, guest tools share a three-use device allowance.
 
 Transports:
@@ -115,6 +115,17 @@ LIMIT_MESSAGES = {
     "fr": "Le quota gratuit du jour est épuisé. Attendez la réinitialisation ou passez à Pro.",
     "de": "Das heutige kostenlose Kontingent ist aufgebraucht. Warte bis zur Zurücksetzung oder wechsle zu Pro.",
 }
+PRO_LIMIT_STATUS = 460  # Internal reading collector result; not an HTTP response.
+PRO_LIMIT_MESSAGES = {
+    "zh": "今天此项 Pro 反思次数已用完，明日重置（北京时间）。",
+    "en": "Today’s Pro limit for this reflection is reached. It resets tomorrow (Shanghai time).",
+    "ja": "本日のPro上限に達しました。明日（上海時間）リセットされます。",
+    "ko": "오늘 Pro 한도에 도달했습니다. 내일(상하이 시간) 초기화됩니다.",
+    "es": "Has alcanzado el límite Pro de hoy. Se reinicia mañana (hora de Shanghái).",
+    "fr": "La limite Pro du jour est atteinte. Elle se réinitialise demain (heure de Shanghai).",
+    "de": "Das heutige Pro-Limit ist erreicht. Es wird morgen (Shanghai-Zeit) zurückgesetzt.",
+}
+
 
 
 def _value(data: dict, field: str, lang: str):
@@ -195,7 +206,7 @@ async def _collect_reading(client: httpx.AsyncClient, payload: dict,
             body = await resp.aread()
             try:
                 if json.loads(body).get("code") == "free_limit_reached":
-                    return [], "", 429
+                    return [], "", PRO_LIMIT_STATUS if json.loads(body).get("upgrade") is False else 429
             except (ValueError, AttributeError):
                 pass
             return [], "", resp.status_code
@@ -229,7 +240,7 @@ async def tarot_day_card(day_summary: str, ctx: Context, local_date: str = "",
     include secrets, amounts, or other people's private details. Returns the
     generated card image, its name, a reflective reading tied to the day, and
     a reflection question. Generation takes ~30-60 seconds. Requires the
-    user's API key. Free members have 1 per day (Asia/Shanghai); Pro is unlimited. The result is saved
+    user's API key. Free members have 1 per day (Asia/Shanghai); Pro members have 5 per day. The result is saved
     to the user's collection on the website (My Tarot).
     """
     key = _api_key(ctx)
@@ -246,7 +257,7 @@ async def tarot_day_card(day_summary: str, ctx: Context, local_date: str = "",
                                   headers=_headers(key), timeout=60)
             if r.status_code == 402:
                 if r.json().get("code") == "free_limit_reached":
-                    return [LIMIT_MESSAGES[_lang(lang)]]
+                    return [(PRO_LIMIT_MESSAGES if r.json().get("upgrade") is False else LIMIT_MESSAGES)[_lang(lang)]]
                 return [NO_CREDITS_MSG.get(lang, NO_CREDITS_MSG["en"])]
             if r.status_code == 429:
                 return [LIMIT_MESSAGES[_lang(lang)]]
@@ -326,7 +337,7 @@ async def tarot_draw_spread(question: str, ctx: Context, lang: str = "zh",
 
     Returns the three card images and a reflective reading. For entertainment
     and self-reflection; it does not predict outcomes. Requires the user's
-    API key. Free members have 3 spreads per day (Asia/Shanghai); Pro is unlimited. It is saved to the user's
+    API key. Free members have 3 spreads per day (Asia/Shanghai); Pro members have 5 per day. It is saved to the user's
     website collection.
     """
     key = _api_key(ctx)
@@ -341,6 +352,8 @@ async def tarot_draw_spread(question: str, ctx: Context, lang: str = "zh",
                 "question": question, "lang": lang}, _headers(key))
             if status == 402:
                 return [NO_CREDITS_MSG.get(lang, NO_CREDITS_MSG["en"])]
+            if status == PRO_LIMIT_STATUS:
+                return [PRO_LIMIT_MESSAGES[_lang(lang)]]
             if status == 429:
                 return [LIMIT_MESSAGES[_lang(lang)]]
             if status == 401:

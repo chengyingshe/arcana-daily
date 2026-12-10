@@ -5,10 +5,10 @@ import html
 import json
 from pathlib import Path
 
-from app.services.draw_engine import (RARITY_PROBABILITIES, DISCOVERED_RARITY_PROBABILITIES,
+from app.services.draw_engine import (RARITY_PROBABILITIES, PRO_RARITY_PROBABILITIES, DISCOVERED_RARITY_PROBABILITIES,
                                      genesis_probability, roll_foil, roll_rarity, DrawContext, PityState)
 from app.web_seo import RARITIES
-from app.web_odds import odds_rules
+from app.web_odds import COPY as ODDS_COPY, odds_rules
 
 ROOT = Path(__file__).resolve().parents[1]
 CONTENT = ROOT / 'data/public_pages'
@@ -51,18 +51,24 @@ def public_copy(path, lang):
     return {'title': title + ' | Arcana Daily', 'description': title + ' — ' + data['faq'][0]['answer']}
 
 
-def table(headers, rows):
+def table(headers, rows, css_class="table-scroll"):
     e = html.escape
-    return '<div class="table-scroll"><table><thead><tr>'+''.join('<th scope="col">'+e(str(x))+'</th>' for x in headers)+'</tr></thead><tbody>'+''.join('<tr>'+''.join('<td>'+str(x)+'</td>' for x in row)+'</tr>' for row in rows)+'</tbody></table></div>'
+    return f'<div class="{css_class}"><table><thead><tr>'+''.join('<th scope="col">'+e(str(x))+'</th>' for x in headers)+'</tr></thead><tbody>'+''.join('<tr>'+''.join('<td>'+str(x)+'</td>' for x in row)+'</tr>' for row in rows)+'</tbody></table></div>'
 
 
 def odds_body(lang):
     data = copy(lang); labels = data['labels']; e = html.escape
-    body = ''
-    for name, weights in ((labels[6], RARITY_PROBABILITIES), (labels[7], DISCOVERED_RARITY_PROBABILITIES)):
-        total = sum(weights.values())
-        rows = [(RARITIES[lang][list(RARITY_PROBABILITIES).index(k)], f'{v*100:g}%', f'{v/total*100:.6f}%') for k,v in weights.items()]
-        body += '<h2>'+e(name)+'</h2>'+table(labels[3:6],rows)
+    names = ODDS_COPY[lang]
+    total = sum(RARITY_PROBABILITIES.values())
+    rows = [(e(label), f'{weight*100:g}%', f'{weight/total*100:.6f}%',
+             f'{PRO_RARITY_PROBABILITIES[tier]*100:g}%')
+            for (tier, weight), label in zip(RARITY_PROBABILITIES.items(), RARITIES[lang])]
+    body = ('<h2>'+e(labels[6])+'</h2><p>'+e(names['planRules'])+'</p>'
+            +table([labels[3], names['freeWeight'], names['freeChance'], names['proChance']], rows, 'table-scroll plan-odds'))
+    weights = DISCOVERED_RARITY_PROBABILITIES
+    total = sum(weights.values())
+    rows = [(e(RARITIES[lang][list(RARITY_PROBABILITIES).index(k)]), f'{v*100:g}%', f'{v/total*100:.6f}%') for k,v in weights.items()]
+    body += '<h2>'+e(labels[7])+'</h2>'+table(labels[3:6],rows)
     body += '<h2>'+e(labels[8])+'</h2>'+''.join('<p>'+e(p)+'</p>' for p in data['method'])
     rows = [(n, f'{genesis_probability(n)*100:.4f}%', f'{genesis_probability(n,is_pro=True)*100:.4f}%') for n in (0,1,10,20,40,60,100)]
     body += table([labels[9],labels[10],labels[11]], rows)

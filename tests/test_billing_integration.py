@@ -68,8 +68,12 @@ async def test_atomic_allowance_success_failure_and_reset(monkeypatch, feature, 
         db.add(sub)
         await db.flush()
         assert await user_is_pro(db, user)
-        for _ in range(5):
+        # Earlier successful draws and the still-pending reservation both count.
+        for _ in range(5 - limit - 1):
             assert await reserve_generation(db, user, feature)
+        with pytest.raises(HTTPException) as exhausted:
+            await reserve_generation(db, user, feature)
+        assert exhausted.value.detail["upgrade"] is False
         sub.current_period_end = datetime.now(timezone.utc)-timedelta(seconds=1)
         user.plan = "pro"
         await db.flush()

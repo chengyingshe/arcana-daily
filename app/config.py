@@ -67,7 +67,11 @@ class Settings(BaseSettings):
     CREDITS_PER_SPREAD: int = 1
     CREDITS_PER_DAY_CARD: int = 2
     GUEST_FREE_TRIES: int = 3
-    DAY_CARD_DAILY_LIMIT: int = 5
+    FREE_DAY_CARD_DAILY_LIMIT: int = 1
+    # Set to 1 when live payments officially open; keep 3 during validation.
+    FREE_SPREAD_DAILY_LIMIT: int = 3
+    PRO_DAY_CARD_DAILY_LIMIT: int = 5
+    PRO_SPREAD_DAILY_LIMIT: int = 5
     READING_RATE_LIMIT: int = 20
     READING_RATE_WINDOW_SECONDS: int = 600
 

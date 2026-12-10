@@ -111,5 +111,47 @@ class DrawEngineTests(unittest.TestCase):
         self.assertEqual(numerals, {"uncommon": 16, "common": 24})
 
 
+class PlanOddsTests(unittest.TestCase):
+    def test_table_totals_and_every_boundary(self):
+        class Probe:
+            def __init__(self, value): self.value = value
+            def random(self, step): return self.value
+
+        for pro, expected in ((False, (620, 240, 90, 35, 10, 4)),
+                              (True, (450, 300, 150, 65, 25, 10))):
+            with self.subTest(pro=pro):
+                weights = rarity_weights(is_pro=pro)
+                self.assertEqual(tuple(round(w * 1000) for w in weights.values()), expected)
+                total = sum(weights.values())
+                self.assertAlmostEqual(total, 1.0 if pro else 0.999)
+                self.assertAlmostEqual(sum(w / total for w in weights.values()), 1.0)
+                ctx = DrawContext('fixture', 'daily', '2026-12-10', 1, is_pro=pro)
+                cutoff = 0
+                rarities = list(weights)
+                self.assertEqual(roll_rarity(Probe(0), PityState(), ctx), rarities[0])
+                for i, weight in enumerate(expected[:-1]):
+                    cutoff += weight
+                    for delta, index in ((-1e-12, i), (1e-12, i + 1)):
+                        self.assertEqual(roll_rarity(Probe(cutoff / sum(expected) + delta), PityState(), ctx), rarities[index])
+                self.assertEqual(roll_rarity(Probe(1 - 1e-12), PityState(), ctx), rarities[-1])
+
+    def test_same_seed_differs_by_mapping_and_both_distributions(self):
+        trials = 80_000
+        counts = [Counter(), Counter()]
+        different = 0
+        for i in range(trials):
+            contexts = [DrawContext(f'fixture-{i}', 'daily', '2026-12-10', 1, is_pro=p) for p in (False, True)]
+            rngs = [HMACRandom('fixed-fixture', ctx) for ctx in contexts]
+            self.assertEqual(rngs[0].random('rarity'), rngs[1].random('rarity'))
+            selected = [roll_rarity(rng, PityState(), ctx) for rng, ctx in zip(rngs, contexts)]
+            different += selected[0] != selected[1]
+            for bucket, result in zip(counts, selected): bucket[result] += 1
+        self.assertGreater(different, 15_000)
+        for pro, bucket in enumerate(counts):
+            weights = rarity_weights(is_pro=bool(pro))
+            for tier, weight in weights.items():
+                self.assertLess(abs(bucket[tier] / trials - weight / sum(weights.values())), 0.006)
+
+
 if __name__ == "__main__":
     unittest.main()
