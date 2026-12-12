@@ -8,12 +8,15 @@ export function Atmosphere(){
  useEffect(()=>{
   const canvas=canvasRef.current,ctx=canvas?.getContext('2d');
   if(!canvas||!ctx||reducedMotion())return;
-  let frame=0,visible=!document.hidden,dpr=Math.min(window.devicePixelRatio||1,2),stars=[];
+  let frame=0,visible=!document.hidden&&!document.querySelector('.crisis-page'),dpr=Math.min(window.devicePixelRatio||1,2),stars=[];
+  let scrollFrame=0;
   const resize=()=>{const w=window.innerWidth,h=window.innerHeight;canvas.width=w*dpr;canvas.height=h*dpr;canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);const count=Math.max(12,Math.min(42,Math.round(w*h/30000)*(w<600?.55:1)));stars=Array.from({length:count},()=>({x:Math.random()*w,y:Math.random()*h,r:.4+Math.random()*1.2,a:.18+Math.random()*.55,v:.03+Math.random()*.09,p:Math.random()*Math.PI*2}));};
   const draw=(now=0)=>{if(!visible)return;const w=innerWidth,h=innerHeight;ctx.clearRect(0,0,w,h);for(const s of stars){s.y-=s.v;if(s.y<0)s.y=h;s.p+=.008;ctx.globalAlpha=s.a*(.72+.28*Math.sin(s.p+now/1800));ctx.fillStyle='#e7d08b';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;frame=requestAnimationFrame(draw)};
-  const onVisibility=()=>{visible=!document.hidden;if(visible){cancelAnimationFrame(frame);frame=requestAnimationFrame(draw)}};
-  resize();window.addEventListener('resize',resize,{passive:true});document.addEventListener('visibilitychange',onVisibility);frame=requestAnimationFrame(draw);
-  return()=>{cancelAnimationFrame(frame);window.removeEventListener('resize',resize);document.removeEventListener('visibilitychange',onVisibility)};
+  const onVisibility=()=>{visible=!document.hidden&&!document.querySelector('.crisis-page');cancelAnimationFrame(frame);if(visible)frame=requestAnimationFrame(draw)};
+  const onScroll=()=>{if(scrollFrame)return;scrollFrame=requestAnimationFrame(()=>{scrollFrame=0;document.documentElement.style.setProperty('--scroll-parallax',`${Math.round(Math.min(window.scrollY*.08,48))}px`)})};
+  const observer=new MutationObserver(onVisibility);
+  resize();window.addEventListener('resize',resize,{passive:true});window.addEventListener('scroll',onScroll,{passive:true});document.addEventListener('visibilitychange',onVisibility);observer.observe(document.body,{childList:true,subtree:true});if(visible)frame=requestAnimationFrame(draw);
+  return()=>{cancelAnimationFrame(frame);cancelAnimationFrame(scrollFrame);observer.disconnect();window.removeEventListener('resize',resize);window.removeEventListener('scroll',onScroll);document.removeEventListener('visibilitychange',onVisibility)};
  },[]);
  return <canvas ref={canvasRef} className="atmosphere-canvas" aria-hidden="true"/>;
 }
