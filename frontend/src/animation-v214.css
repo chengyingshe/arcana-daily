@@ -1,0 +1,27 @@
+/* v2.14 animation layer: decorative only, no layout or pointer interception. */
+.atmosphere-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.7}
+body:after{content:'';position:fixed;inset:-20%;z-index:0;pointer-events:none;background:radial-gradient(circle at 50% 12%,#e4c66b12,transparent 28%);transform:translate3d(0,var(--scroll-parallax,0px),0);will-change:transform}
+#root>main,#root>footer{position:relative;z-index:1}
+body:has(.crisis-page) .atmosphere-canvas,body:has(.crisis-page):after{display:none}
+button:not(:disabled),a.button,.feature,.atlas-card,.cardgrid>a{transition:transform 220ms var(--ease),opacity 220ms var(--ease)}
+button:not(:disabled):hover,a.button:hover,.gold:hover{box-shadow:0 0 24px #c9a45c3d}
+button:not(:disabled):active,a.button:active{transform:translateY(1px) scale(.985)}
+header nav>a{position:relative}
+header nav>a:after{content:'';position:absolute;left:12px;right:12px;bottom:2px;height:2px;background:var(--gold-bright);transform:scaleX(0);transform-origin:center;transition:transform 220ms var(--ease)}
+header nav>a:hover:after,header nav>a[aria-current=page]:after{transform:scaleX(1)}
+main:not(.crisis-page){animation:pageEnter 480ms var(--ease) both}
+.reading>p,.reading>h2,.reading>h3,.reading>ul{animation:readingReveal 500ms var(--ease) both}
+.reading>p:nth-child(1),.reading>h2:nth-child(1),.reading>h3:nth-child(1),.reading>ul:nth-child(1){animation-delay:0ms}
+.reading>p:nth-child(2),.reading>h2:nth-child(2),.reading>h3:nth-child(2),.reading>ul:nth-child(2){animation-delay:70ms}
+.reading>p:nth-child(3),.reading>h2:nth-child(3),.reading>h3:nth-child(3),.reading>ul:nth-child(3){animation-delay:140ms}
+.reading>p:nth-child(n+4),.reading>h2:nth-child(n+4),.reading>h3:nth-child(n+4),.reading>ul:nth-child(n+4){animation-delay:210ms}
+.card-atlas>.atlas-card,.cardgrid>a{animation:cardArrival 480ms var(--ease) both}
+.card-atlas>.atlas-card:nth-child(1),.cardgrid>a:nth-child(1){animation-delay:0ms}.card-atlas>.atlas-card:nth-child(2),.cardgrid>a:nth-child(2){animation-delay:70ms}.card-atlas>.atlas-card:nth-child(3),.cardgrid>a:nth-child(3){animation-delay:140ms}.card-atlas>.atlas-card:nth-child(4),.cardgrid>a:nth-child(4){animation-delay:210ms}.card-atlas>.atlas-card:nth-child(5),.cardgrid>a:nth-child(5){animation-delay:280ms}.card-atlas>.atlas-card:nth-child(6),.cardgrid>a:nth-child(6){animation-delay:350ms}.card-atlas>.atlas-card:nth-child(n+7),.cardgrid>a:nth-child(n+7){animation-delay:420ms}
+.atlas-dialog,.dialog{animation:dialogArrival 320ms var(--ease) both}
+.detail-art:after{content:'';position:absolute;inset:20px;pointer-events:none;border-radius:12px;background:linear-gradient(110deg,transparent 35%,#fff2 50%,transparent 65%);transform:translateX(120%);animation:artSheen 2.2s ease-out both}
+.detail-art{position:relative;overflow:hidden}
+@keyframes readingReveal{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes cardArrival{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes dialogArrival{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes artSheen{0%{transform:translateX(120%);opacity:0}20%{opacity:1}100%{transform:translateX(-120%);opacity:0}}
+@media(prefers-reduced-motion:reduce){.atmosphere-canvas{display:none}body:after{display:none}button:not(:disabled),a.button,.feature,.atlas-card,.cardgrid>a,header nav>a:after{transition:none!important}main:not(.crisis-page),.reading>p,.reading>h2,.reading>h3,.reading>ul,.card-atlas>.atlas-card,.cardgrid>a,.atlas-dialog,.dialog,.detail-art:after{animation:none!important}.detail-art:after{display:none}}

@@ -1,6 +1,27 @@
 import {ResilientImage} from './resilient-image.jsx';
 import React,{useEffect,useRef,useState} from 'react';
 
+const reducedMotion=()=>typeof window!=='undefined'&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+export function Atmosphere(){
+ const canvasRef=useRef(null);
+ useEffect(()=>{
+  const canvas=canvasRef.current,ctx=canvas?.getContext('2d');
+  if(!canvas||!ctx||reducedMotion())return;
+  let frame=0,visible=!document.hidden&&!document.querySelector('.crisis-page'),dpr=Math.min(window.devicePixelRatio||1,2),stars=[];
+  let scrollFrame=0;
+  const resize=()=>{const w=window.innerWidth,h=window.innerHeight;canvas.width=w*dpr;canvas.height=h*dpr;canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);const count=Math.max(12,Math.min(42,Math.round(w*h/30000)*(w<600?.55:1)));stars=Array.from({length:count},()=>({x:Math.random()*w,y:Math.random()*h,r:.4+Math.random()*1.2,a:.18+Math.random()*.55,v:.03+Math.random()*.09,p:Math.random()*Math.PI*2}));};
+  const draw=(now=0)=>{if(!visible)return;const w=innerWidth,h=innerHeight;ctx.clearRect(0,0,w,h);for(const s of stars){s.y-=s.v;if(s.y<0)s.y=h;s.p+=.008;ctx.globalAlpha=s.a*(.72+.28*Math.sin(s.p+now/1800));ctx.fillStyle='#e7d08b';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;frame=requestAnimationFrame(draw)};
+  const onVisibility=()=>{visible=!document.hidden&&!document.querySelector('.crisis-page');cancelAnimationFrame(frame);if(visible)frame=requestAnimationFrame(draw)};
+  const onScroll=()=>{if(scrollFrame)return;scrollFrame=requestAnimationFrame(()=>{scrollFrame=0;document.documentElement.style.setProperty('--scroll-parallax',`${Math.round(Math.min(window.scrollY*.08,48))}px`)})};
+  let crisisPresent=!!document.querySelector('.crisis-page');
+  const observer=new MutationObserver(()=>{const next=!!document.querySelector('.crisis-page');if(next===crisisPresent)return;crisisPresent=next;onVisibility()});
+  resize();window.addEventListener('resize',resize,{passive:true});window.addEventListener('scroll',onScroll,{passive:true});document.addEventListener('visibilitychange',onVisibility);observer.observe(document.body,{childList:true,subtree:true});if(visible)frame=requestAnimationFrame(draw);
+  return()=>{cancelAnimationFrame(frame);cancelAnimationFrame(scrollFrame);observer.disconnect();window.removeEventListener('resize',resize);window.removeEventListener('scroll',onScroll);document.removeEventListener('visibilitychange',onVisibility)};
+ },[]);
+ return <canvas ref={canvasRef} className="atmosphere-canvas" aria-hidden="true"/>;
+}
+
 export function Particles({kind='dust',count=8}){return <span className={'ritual-particles '+kind} aria-hidden="true">{Array.from({length:count},(_,i)=><i key={i} style={{'--particle':i,'--angle':`${i*360/count}deg`}}/>)}</span>}
 export function Stardust({value=0,label}){const [shown,setShown]=useState(0);const previous=useRef(0);useEffect(()=>{let frame,start;const from=previous.current,to=Number(value)||0;previous.current=to;if(matchMedia('(prefers-reduced-motion: reduce)').matches){setShown(to);return}function tick(now){start??=now;const progress=Math.min(1,(now-start)/900);setShown(Math.round(from+(to-from)*(1-(1-progress)**3)));if(progress<1)frame=requestAnimationFrame(tick)}frame=requestAnimationFrame(tick);return()=>cancelAnimationFrame(frame)},[value]);return <span className="stardust-counter" aria-label={label(value)}><span aria-hidden="true" className="stardust-size">{label(value)}</span><span aria-hidden="true" className="stardust-value">{label(shown)}</span><Particles key={value}/></span>}
 export function FateFill({value,max,label}){const [ready,setReady]=useState(false);useEffect(()=>{let frame=requestAnimationFrame(()=>requestAnimationFrame(()=>setReady(true)));return()=>cancelAnimationFrame(frame)},[]);return <span className="fate-meter" role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={max} aria-valuenow={value}><span className="fate-fill" style={{transform:`scaleX(${ready?Math.min(1,Math.max(0,value/max)):0})`}}/></span>}
