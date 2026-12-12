@@ -1,9 +1,10 @@
 from __future__ import annotations
 from app.services.analytics_service import record_event
 import asyncio, base64, hashlib, hmac, io, json, logging, os, random, re, secrets, unicodedata, uuid
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timezone, timedelta
 from pathlib import Path
 from typing import Annotated, AsyncIterator
+from zoneinfo import ZoneInfo
 import httpx
 from PIL import Image
 from redis.asyncio import Redis
@@ -344,8 +345,19 @@ async def refund(db,receipt):
   g=(await db.execute(select(GuestTry).where(GuestTry.device_id==receipt[1]).with_for_update())).scalar_one();g.tries=max(0,g.tries-1)
 
 class DailyIn(BaseModel):device_id:str=Field(min_length=4,max_length=128);local_date:date;tz:str="UTC";lang:str="en"
-class ReadingIn(BaseModel):type:str;device_id:str;local_date:date;question:str|None=None;lang:str="en";history:list[dict]=[]
-class DayIn(BaseModel):summary:str;local_date:date;lang:str="en";device_id:str
+class ReadingIn(BaseModel):type:str;device_id:str;local_date:date;question:str|None=None;lang:str="en";history:list[dict]=[];tz:str="UTC"
+class DayIn(BaseModel):summary:str;local_date:date;lang:str="en";device_id:str;tz:str="UTC"
+
+def server_local_date(local_date:date, tz_name:str="UTC"):
+ try: zone=ZoneInfo(tz_name or "UTC")
+ except Exception: zone=timezone.utc
+ today=datetime.now(zone).date()
+ if abs((local_date-today).days)>1: raise HTTPException(400,"local_date must be within one day of server date")
+ return today
+
+def daily_query(user, device, local_date):
+ return (select(DailyDraw).where(DailyDraw.local_date==local_date,DailyDraw.user_id==user.id)
+         if user else select(DailyDraw).where(DailyDraw.local_date==local_date,DailyDraw.device_id==device,DailyDraw.user_id.is_(None)))
 
 @router.get("/health")
 async def health():return {"status":"ok"}
@@ -380,23 +392,31 @@ async def saved_daily(db, user, device, row):
          "resonance_multiplier":1,"resonance_themes":(),"stardust_reward":0,
          "ledger":{"serial":ledger.id,"hash":ledger.entry_hash} if ledger else None}
 
+@router.get("/daily/status")
+async def daily_status(device_id:str,local_date:date,tz:str="UTC",lang:str="en",request:Request=None,db:Annotated[AsyncSession,Depends(get_db)]=None):
+ server_local_date(local_date,tz);user,_=await auth_context(request,db);row=(await db.execute(daily_query(user,device_id,local_date))).scalar_one_or_none()
+ if not row:return {"already_drawn":False,"local_date":str(local_date)}
+ result=await saved_daily(db,user,device_id,row);owner_filter=ReadingRow.user_id==user.id if user else (ReadingRow.device_id==device_id)
+ rows=(await db.execute(select(ReadingRow).where(owner_filter,ReadingRow.type=="daily").order_by(ReadingRow.created_at.desc()))).scalars().all();reading=next((r for r in rows if r.cards and r.cards[0].get("slug")==row.card_slug),None)
+ return {"already_drawn":True,"local_date":str(local_date),**result,"reading":reading.content if reading else None}
+
 @router.post("/daily")
 async def daily(x:DailyIn,request:Request,db:Annotated[AsyncSession,Depends(get_db)]):
- x.lang=normalize_lang(x.lang);user,source=await auth_context(request,db); seed=str(user.id) if user else x.device_id
+ x.lang=normalize_lang(x.lang);server_local_date(x.local_date,x.tz);user,source=await auth_context(request,db); seed=str(user.id) if user else x.device_id
  # Both /daily and /reading/stream can create the daily card. Serialize them by
  # identity so neither path can race past the existing-row check.
  await db.execute(text("SELECT pg_advisory_xact_lock(hashtext(:key))"),{"key":f"daily:{seed}:{x.local_date}"})
- q=select(DailyDraw).where(DailyDraw.local_date==x.local_date,DailyDraw.user_id==user.id) if user else select(DailyDraw).where(DailyDraw.local_date==x.local_date,DailyDraw.device_id==x.device_id,DailyDraw.user_id.is_(None))
+ q=daily_query(user,x.device_id,x.local_date)
  row=(await db.execute(q)).scalar_one_or_none()
  if not row:
   results,_=await perform_draw(db,user,x.device_id,"daily",x.local_date,"",1);p=results[0]
   row=DailyDraw(user_id=user.id if user else None,device_id=None if user else x.device_id,local_date=x.local_date,card_slug=p["card"]["slug"],odds_table=p["odds_table"],source=source);db.add(row);await db.flush()
   if user:await award_daily_first(db,user,x.local_date)
-  return {**p,"card":p["card"],"local_date":str(x.local_date)}
- return {**await saved_daily(db,user,x.device_id,row),"local_date":str(x.local_date)}
+  return {**p,"card":p["card"],"local_date":str(x.local_date),"already_drawn":False}
+ return {**await saved_daily(db,user,x.device_id,row),"local_date":str(x.local_date),"already_drawn":True}
 @router.post("/reading/stream")
 async def reading(x:ReadingIn,request:Request,bg:BackgroundTasks,db:Annotated[AsyncSession,Depends(get_db)]):
- x.lang=normalize_lang(x.lang)
+ x.lang=normalize_lang(x.lang);server_local_date(x.local_date,getattr(x,"tz","UTC"))
  if x.type not in ("daily","spread"):raise HTTPException(400,"type must be daily or spread")
  # Screen every user-authored field before rate, authentication, allowance, or
  # guest-counter gates. Crisis support must remain reachable when exhausted.
@@ -405,6 +425,19 @@ async def reading(x:ReadingIn,request:Request,bg:BackgroundTasks,db:Annotated[As
  if crisis:return crisis_stream(crisis,x.lang)
  await reading_rate_limit(request)
  user,source=await auth_context(request,db)
+ if x.type=="daily":
+  existing=(await db.execute(daily_query(user,x.device_id,x.local_date))).scalar_one_or_none()
+  if existing:
+   # Reading rows predate a local_date column; identify the saved daily reading by owner and card ledger.
+   owner_filter=ReadingRow.user_id==user.id if user else (ReadingRow.device_id==x.device_id)
+   saved_rows=(await db.execute(select(ReadingRow).where(owner_filter,ReadingRow.type=="daily").order_by(ReadingRow.created_at.desc()))).scalars().all()
+   saved=next((r for r in saved_rows if r.cards and r.cards[0].get("slug")==existing.card_slug),None)
+   if saved:
+    async def replay():
+     yield "data: "+json.dumps({"cards":saved.cards,"fate":None},ensure_ascii=False)+"\\n\\n"
+     if saved.content: yield "data: "+json.dumps({"content":saved.content},ensure_ascii=False)+"\\n\\n"
+     yield "data: [DONE]\\n\\n"
+    return StreamingResponse(replay(),media_type="text/event-stream",headers={"Cache-Control":"no-cache","X-Accel-Buffering":"no"})
  reservation=await generation_daily_limit(db,user,"spread") if user and x.type=="spread" else None
  receipt=await charge(db,user,x.device_id,settings.CREDITS_PER_SPREAD,"spread") if x.type=="spread" else (await charge(db,None,x.device_id,0,"daily") if not user else None)
  # Keep allowance, charge and draw atomic until the stream starts.
@@ -505,7 +538,7 @@ async def run_job(jid,summary,lang,reservation=None,visitor_id=None):
   await db.commit()
 @router.post("/day-card")
 async def day_card(x:DayIn,request:Request,bg:BackgroundTasks,db:Annotated[AsyncSession,Depends(get_db)]):
- x.lang=normalize_lang(x.lang);summary=x.summary.strip()
+ x.lang=normalize_lang(x.lang);server_local_date(x.local_date,x.tz);summary=x.summary.strip()
  if not summary or len(x.summary)>2000:raise HTTPException(400,"summary is required and must be at most 2000 characters")
  crisis=await crisis_screen(summary,x.lang)
  if crisis:return crisis_payload(crisis,x.lang)
