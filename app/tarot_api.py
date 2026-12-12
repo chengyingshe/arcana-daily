@@ -397,7 +397,7 @@ async def daily_status(device_id:str,local_date:date,tz:str="UTC",lang:str="en",
  server_local_date(local_date,tz);user,_=await auth_context(request,db);row=(await db.execute(daily_query(user,device_id,local_date))).scalar_one_or_none()
  if not row:return {"already_drawn":False,"local_date":str(local_date)}
  result=await saved_daily(db,user,device_id,row);owner_filter=ReadingRow.user_id==user.id if user else (ReadingRow.device_id==device_id)
- rows=(await db.execute(select(ReadingRow).where(owner_filter,ReadingRow.type=="daily").order_by(ReadingRow.created_at.desc()))).scalars().all();reading=next((r for r in rows if r.cards and r.cards[0].get("slug")==row.card_slug),None)
+ rows=(await db.execute(select(ReadingRow).where(owner_filter,ReadingRow.type=="daily",ReadingRow.local_date==row.local_date).order_by(ReadingRow.created_at.desc()))).scalars().all();reading=next((r for r in rows if r.cards and r.cards[0].get("slug")==row.card_slug),None)
  return {"already_drawn":True,"local_date":str(local_date),**result,"reading":reading.content if reading else None}
 
 @router.post("/daily")
@@ -416,13 +416,14 @@ async def daily(x:DailyIn,request:Request,db:Annotated[AsyncSession,Depends(get_
  return {**await saved_daily(db,user,x.device_id,row),"local_date":str(x.local_date),"already_drawn":True}
 @router.post("/reading/stream")
 async def reading(x:ReadingIn,request:Request,bg:BackgroundTasks,db:Annotated[AsyncSession,Depends(get_db)]):
- x.lang=normalize_lang(x.lang);server_local_date(x.local_date,getattr(x,"tz","UTC"))
+ x.lang=normalize_lang(x.lang)
  if x.type not in ("daily","spread"):raise HTTPException(400,"type must be daily or spread")
- # Screen every user-authored field before rate, authentication, allowance, or
+ # Screen every user-authored field before date validation, rate, authentication, allowance, or
  # guest-counter gates. Crisis support must remain reachable when exhausted.
  screened="\n".join([x.question or "",json.dumps(x.history,ensure_ascii=False)])
  crisis=await crisis_screen(screened,x.lang)
  if crisis:return crisis_stream(crisis,x.lang)
+ server_local_date(x.local_date,getattr(x,"tz","UTC"))
  await reading_rate_limit(request)
  user,source=await auth_context(request,db)
  if x.type=="daily":
@@ -430,13 +431,13 @@ async def reading(x:ReadingIn,request:Request,bg:BackgroundTasks,db:Annotated[As
   if existing:
    # Reading rows predate a local_date column; identify the saved daily reading by owner and card ledger.
    owner_filter=ReadingRow.user_id==user.id if user else (ReadingRow.device_id==x.device_id)
-   saved_rows=(await db.execute(select(ReadingRow).where(owner_filter,ReadingRow.type=="daily").order_by(ReadingRow.created_at.desc()))).scalars().all()
+   saved_rows=(await db.execute(select(ReadingRow).where(owner_filter,ReadingRow.type=="daily",ReadingRow.local_date==existing.local_date).order_by(ReadingRow.created_at.desc()))).scalars().all()
    saved=next((r for r in saved_rows if r.cards and r.cards[0].get("slug")==existing.card_slug),None)
    if saved:
     async def replay():
-     yield "data: "+json.dumps({"cards":saved.cards,"fate":None},ensure_ascii=False)+"\\n\\n"
-     if saved.content: yield "data: "+json.dumps({"content":saved.content},ensure_ascii=False)+"\\n\\n"
-     yield "data: [DONE]\\n\\n"
+     yield "data: "+json.dumps({"cards":saved.cards,"fate":None},ensure_ascii=False)+"\n\n"
+     if saved.content: yield "data: "+json.dumps({"content":saved.content},ensure_ascii=False)+"\n\n"
+     yield "data: [DONE]\n\n"
     return StreamingResponse(replay(),media_type="text/event-stream",headers={"Cache-Control":"no-cache","X-Accel-Buffering":"no"})
  reservation=await generation_daily_limit(db,user,"spread") if user and x.type=="spread" else None
  receipt=await charge(db,user,x.device_id,settings.CREDITS_PER_SPREAD,"spread") if x.type=="spread" else (await charge(db,None,x.device_id,0,"daily") if not user else None)
@@ -493,7 +494,7 @@ async def reading(x:ReadingIn,request:Request,bg:BackgroundTasks,db:Annotated[As
     for chunk in re.findall(r".{1,80}(?:\s+|$)|\n+",content,flags=re.S):
      yield "data: "+json.dumps({"content":chunk},ensure_ascii=False)+"\n\n"
    async with async_session_factory() as s:
-    s.add(ReadingRow(user_id=user.id if user else None,device_id=None if user else x.device_id,type=x.type,cards=cards_payload,question=(x.question or "")[:500],content=content,source=source,lang=x.lang));await finish_generation(s,reservation,True);await record_event(s,x.device_id,"draw_completed",user.id if user else None);await s.commit()
+    s.add(ReadingRow(user_id=user.id if user else None,device_id=None if user else x.device_id,type=x.type,local_date=x.local_date if x.type=="daily" else None,cards=cards_payload,question=(x.question or "")[:500],content=content,source=source,lang=x.lang));await finish_generation(s,reservation,True);await record_event(s,x.device_id,"draw_completed",user.id if user else None);await s.commit()
    succeeded=True;finalized=True
    yield "data: [DONE]\n\n"
   except Exception:
@@ -538,10 +539,11 @@ async def run_job(jid,summary,lang,reservation=None,visitor_id=None):
   await db.commit()
 @router.post("/day-card")
 async def day_card(x:DayIn,request:Request,bg:BackgroundTasks,db:Annotated[AsyncSession,Depends(get_db)]):
- x.lang=normalize_lang(x.lang);server_local_date(x.local_date,x.tz);summary=x.summary.strip()
+ x.lang=normalize_lang(x.lang);summary=x.summary.strip()
  if not summary or len(x.summary)>2000:raise HTTPException(400,"summary is required and must be at most 2000 characters")
  crisis=await crisis_screen(summary,x.lang)
  if crisis:return crisis_payload(crisis,x.lang)
+ server_local_date(x.local_date,x.tz)
  # Cache namespace v2.9.3 intentionally isolates every pre-safety day-card
  # result because historical rows retain only a one-way summary hash and cannot
  # be screened reliably in place.

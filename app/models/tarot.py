@@ -29,6 +29,8 @@ class Reading(Base):
     user_id: Mapped[uuid.UUID|None]=mapped_column(UUID(as_uuid=True),ForeignKey("users.id",ondelete="CASCADE"),index=True)
     device_id: Mapped[str|None]=mapped_column(String(128),index=True)
     type: Mapped[str]=mapped_column(String(20),nullable=False)
+    # Daily replays must be scoped to the draw's local calendar date.
+    local_date: Mapped[Date|None]=mapped_column(Date,index=True)
     cards: Mapped[list]=mapped_column(JSONB,nullable=False)
     question: Mapped[str|None]=mapped_column(String(500))
     content: Mapped[str]=mapped_column(Text,nullable=False)
