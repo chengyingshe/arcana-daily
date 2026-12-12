@@ -63,6 +63,7 @@ async def lifespan(app):
    await conn.execute(text(f"ALTER TABLE page_visits ADD COLUMN IF NOT EXISTS {column} VARCHAR(120) NOT NULL DEFAULT ''"))
   # Existing installations predate localized day-card names; keep this startup migration idempotent.
   await conn.execute(text("ALTER TABLE readings ADD COLUMN IF NOT EXISTS lang VARCHAR(8)"))
+  await conn.execute(text("ALTER TABLE readings ADD COLUMN IF NOT EXISTS local_date DATE"))
   await conn.execute(text("ALTER TABLE day_cards ADD COLUMN IF NOT EXISTS name_local VARCHAR(120)"))
   await conn.execute(text("ALTER TABLE day_cards ADD COLUMN IF NOT EXISTS lang VARCHAR(8) DEFAULT 'en'"))
   await conn.execute(text("ALTER TABLE users ADD COLUMN IF NOT EXISTS plan VARCHAR(20) NOT NULL DEFAULT 'free'"))

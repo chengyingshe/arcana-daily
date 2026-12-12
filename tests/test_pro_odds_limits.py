@@ -159,7 +159,9 @@ async def test_daily_upgrade_expiry_and_legacy_ledger(fixture):
         legacy = await append_entry(db, user_id=uid, device_id=None, entry_date=day - timedelta(days=1),
                                     kind='daily', card_slug='the-fool', reversed=False, payload={})
         db.add(DailyDraw(user_id=uid, local_date=day - timedelta(days=1), card_slug='the-fool'))
-    assert await draw_on(2) == 'free-v1'
+    # v2.13.1 rejects dates more than one day from the server date.
+    rejected = await client.post('/api/daily', json={**body, 'local_date': (day + timedelta(days=2)).isoformat()}, headers=headers)
+    assert rejected.status_code == 400
     legacy_info = (await client.get(f'/api/ledger/verify/{legacy.id}')).json()
     assert legacy_info['odds_table'] == 'free-v1' and legacy_info['chain_valid']
     assert 'odds_table' not in legacy_info['payload']
