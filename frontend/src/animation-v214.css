@@ -1,9 +1,9 @@
 /* v2.14 animation layer: decorative only, no layout or pointer interception. */
 .atmosphere-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.7}
 body:after{content:'';position:fixed;inset:-20%;z-index:0;pointer-events:none;background:radial-gradient(circle at 50% 12%,#e4c66b12,transparent 28%);transform:translate3d(0,var(--scroll-parallax,0px),0);will-change:transform}
-body>header,body>main,body>footer,body>.bottom-nav{position:relative;z-index:1}
+#root>header,#root>main,#root>footer,#root>.bottom-nav{position:relative;z-index:1}
 body:has(.crisis-page) .atmosphere-canvas,body:has(.crisis-page):after{display:none}
-button:not(:disabled),a.button,.feature,.atlas-card,.cardgrid>a{transition:transform 220ms var(--ease),box-shadow 220ms var(--ease),border-color 220ms ease,filter 220ms ease}
+button:not(:disabled),a.button,.feature,.atlas-card,.cardgrid>a{transition:transform 220ms var(--ease),opacity 220ms var(--ease)}
 button:not(:disabled):hover,a.button:hover,.gold:hover{box-shadow:0 0 24px #c9a45c3d}
 button:not(:disabled):active,a.button:active{transform:translateY(1px) scale(.985)}
 header nav>a{position:relative}
@@ -24,4 +24,4 @@ main:not(.crisis-page){animation:pageEnter 480ms var(--ease) both}
 @keyframes cardArrival{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @keyframes dialogArrival{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
 @keyframes artSheen{0%{transform:translateX(120%);opacity:0}20%{opacity:1}100%{transform:translateX(-120%);opacity:0}}
-@media(prefers-reduced-motion:reduce){.atmosphere-canvas{display:none}body:after{display:none}main:not(.crisis-page),.reading>p,.reading>h2,.reading>h3,.reading>ul,.card-atlas>.atlas-card,.cardgrid>a,.atlas-dialog,.dialog,.detail-art:after{animation:none!important}.detail-art:after{display:none}}
+@media(prefers-reduced-motion:reduce){.atmosphere-canvas{display:none}body:after{display:none}button:not(:disabled),a.button,.feature,.atlas-card,.cardgrid>a,header nav>a:after{transition:none!important}main:not(.crisis-page),.reading>p,.reading>h2,.reading>h3,.reading>ul,.card-atlas>.atlas-card,.cardgrid>a,.atlas-dialog,.dialog,.detail-art:after{animation:none!important}.detail-art:after{display:none}}

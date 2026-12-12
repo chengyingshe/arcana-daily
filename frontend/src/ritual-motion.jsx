@@ -14,7 +14,8 @@ export function Atmosphere(){
   const draw=(now=0)=>{if(!visible)return;const w=innerWidth,h=innerHeight;ctx.clearRect(0,0,w,h);for(const s of stars){s.y-=s.v;if(s.y<0)s.y=h;s.p+=.008;ctx.globalAlpha=s.a*(.72+.28*Math.sin(s.p+now/1800));ctx.fillStyle='#e7d08b';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;frame=requestAnimationFrame(draw)};
   const onVisibility=()=>{visible=!document.hidden&&!document.querySelector('.crisis-page');cancelAnimationFrame(frame);if(visible)frame=requestAnimationFrame(draw)};
   const onScroll=()=>{if(scrollFrame)return;scrollFrame=requestAnimationFrame(()=>{scrollFrame=0;document.documentElement.style.setProperty('--scroll-parallax',`${Math.round(Math.min(window.scrollY*.08,48))}px`)})};
-  const observer=new MutationObserver(onVisibility);
+  let crisisPresent=!!document.querySelector('.crisis-page');
+  const observer=new MutationObserver(()=>{const next=!!document.querySelector('.crisis-page');if(next===crisisPresent)return;crisisPresent=next;onVisibility()});
   resize();window.addEventListener('resize',resize,{passive:true});window.addEventListener('scroll',onScroll,{passive:true});document.addEventListener('visibilitychange',onVisibility);observer.observe(document.body,{childList:true,subtree:true});if(visible)frame=requestAnimationFrame(draw);
   return()=>{cancelAnimationFrame(frame);cancelAnimationFrame(scrollFrame);observer.disconnect();window.removeEventListener('resize',resize);window.removeEventListener('scroll',onScroll);document.removeEventListener('visibilitychange',onVisibility)};
  },[]);
