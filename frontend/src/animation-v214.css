@@ -1,7 +1,7 @@
 /* v2.14 animation layer: decorative only, no layout or pointer interception. */
 .atmosphere-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.7}
 body:after{content:'';position:fixed;inset:-20%;z-index:0;pointer-events:none;background:radial-gradient(circle at 50% 12%,#e4c66b12,transparent 28%);transform:translate3d(0,var(--scroll-parallax,0px),0);will-change:transform}
-#root>header,#root>main,#root>footer,#root>.bottom-nav{position:relative;z-index:1}
+#root>main,#root>footer{position:relative;z-index:1}
 body:has(.crisis-page) .atmosphere-canvas,body:has(.crisis-page):after{display:none}
 button:not(:disabled),a.button,.feature,.atlas-card,.cardgrid>a{transition:transform 220ms var(--ease),opacity 220ms var(--ease)}
 button:not(:disabled):hover,a.button:hover,.gold:hover{box-shadow:0 0 24px #c9a45c3d}
