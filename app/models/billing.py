@@ -19,6 +19,8 @@ class Subscription(Base):
     )
     dodo_customer_id: Mapped[str | None] = mapped_column(String(100), index=True)
     dodo_subscription_id: Mapped[str | None] = mapped_column(String(100), unique=True)
+    stripe_customer_id: Mapped[str | None] = mapped_column(String(100), index=True)
+    stripe_subscription_id: Mapped[str | None] = mapped_column(String(100), unique=True)
     status: Mapped[str] = mapped_column(String(20), nullable=False, default="pending")
     plan: Mapped[str] = mapped_column(String(20), nullable=False, default="pro")
     current_period_end: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))

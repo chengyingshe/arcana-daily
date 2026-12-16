@@ -96,6 +96,23 @@ class Settings(BaseSettings):
     DODO_TEST_RETURN_URL: str = ""
     BILLING_ENABLED: bool = False
 
+    # Payment provider switch: "dodo" (default, current production behavior)
+    # or "stripe". Stripe credentials/price are environment-only; test mode
+    # is decided by the secret key prefix (sk_test_ vs sk_live_).
+    BILLING_PROVIDER: str = "dodo"
+    STRIPE_SECRET_KEY: str = Field(default="", repr=False)
+    STRIPE_WEBHOOK_SECRET: str = Field(default="", repr=False)
+    STRIPE_PRICE_ID: str = ""
+    STRIPE_PUBLISHABLE_KEY: str = ""
+
+    @property
+    def billing_provider(self) -> str:
+        return "stripe" if self.BILLING_PROVIDER.strip().lower() == "stripe" else "dodo"
+
+    @property
+    def stripe_environment(self) -> str:
+        return "live_mode" if self.STRIPE_SECRET_KEY.startswith("sk_live_") else "test_mode"
+
     # v2.8 discovery and audit ledger. DISCOVERY_FORCE is test-only and must be false in production.
     DISCOVERY_FORCE: bool = False
     DISCOVERY_DAILY_LIMIT: int = 5

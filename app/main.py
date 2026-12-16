@@ -77,6 +77,10 @@ async def lifespan(app):
   await conn.execute(text("ALTER TABLE day_cards ADD COLUMN IF NOT EXISTS rarity VARCHAR(16)"))
   await conn.execute(text("ALTER TABLE day_cards ADD COLUMN IF NOT EXISTS ledger_serial INTEGER"))
   await conn.execute(text("ALTER TABLE day_cards ADD COLUMN IF NOT EXISTS ledger_hash VARCHAR(64)"))
+  # Stripe billing columns (provider switch; empty until Stripe is enabled).
+  await conn.execute(text("ALTER TABLE subscriptions ADD COLUMN IF NOT EXISTS stripe_customer_id VARCHAR(100)"))
+  await conn.execute(text("ALTER TABLE subscriptions ADD COLUMN IF NOT EXISTS stripe_subscription_id VARCHAR(100)"))
+  await conn.execute(text("CREATE UNIQUE INDEX IF NOT EXISTS uq_subscriptions_stripe_subscription ON subscriptions(stripe_subscription_id) WHERE stripe_subscription_id IS NOT NULL"))
   # PostgreSQL permissions make the audit ledger append-only even if an application path is added later.
   await conn.execute(text("""CREATE OR REPLACE FUNCTION reject_ledger_mutation() RETURNS trigger AS $$ BEGIN RAISE EXCEPTION 'ledger_entries is append-only'; END; $$ LANGUAGE plpgsql"""))
   await conn.execute(text("DROP TRIGGER IF EXISTS ledger_entries_append_only ON ledger_entries"))
