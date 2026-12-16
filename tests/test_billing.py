@@ -1,15 +1,17 @@
 from __future__ import annotations
 
+import hashlib
+import hmac
 import json
 import os
 os.environ.setdefault("DATA_DIR", "/tmp/tarot-test-data")
+import time
 from datetime import datetime, timedelta, timezone
 from types import SimpleNamespace
 import uuid
 
 import pytest
 from fastapi import HTTPException
-from standardwebhooks import Webhook
 
 from app.config import settings
 from app.models import Subscription, User, WebhookEvent
@@ -17,13 +19,15 @@ from app.routers import billing
 from app import tarot_api
 from app.services.billing_service import subscription_is_pro
 
+WEBHOOK_SECRET = "whsec_" + "c3RyaXBlLXRlc3Qtc2VjcmV0"
+
 
 @pytest.fixture(autouse=True)
 def isolated_billing_secrets(monkeypatch):
-    monkeypatch.setattr(settings, "DODO_ENVIRONMENT", "test_mode")
-    monkeypatch.setattr(settings, "DODO_WEBHOOK_SECRET", "")
-    monkeypatch.setattr(settings, "DODO_LIVE_WEBHOOK_SECRET", "")
-    monkeypatch.setattr(settings, "DODO_WEBHOOK_KEY", "")
+    monkeypatch.setattr(settings, "BILLING_ENABLED", True)
+    monkeypatch.setattr(settings, "STRIPE_SECRET_KEY", "sk_test_dummy")
+    monkeypatch.setattr(settings, "STRIPE_WEBHOOK_SECRET", WEBHOOK_SECRET)
+    monkeypatch.setattr(settings, "STRIPE_PRICE_ID", "price_test_pro")
 
 
 class FakeResult:
@@ -71,55 +75,67 @@ class FakeRequest:
         return self._body
 
 
-def signed_request(payload, secret="whsec_" + "dGVzdC1zZWNyZXQ"):
+def signed_request(payload, secret=WEBHOOK_SECRET, timestamp=None):
     body = json.dumps(payload, separators=(",", ":")).encode()
-    webhook_id = "evt_123"
-    timestamp = datetime.now(timezone.utc)
-    signature = Webhook(secret).sign(webhook_id, timestamp, body)
-    return FakeRequest(body, {
-        "webhook-id": webhook_id,
-        "webhook-timestamp": str(int(timestamp.timestamp())),
-        "webhook-signature": signature,
-    })
+    timestamp = int(time.time()) if timestamp is None else timestamp
+    signature = hmac.new(secret.encode(), f"{timestamp}.".encode() + body, hashlib.sha256).hexdigest()
+    return FakeRequest(body, {"stripe-signature": f"t={timestamp},v1={signature}"})
+
+
+def fake_stripe(monkeypatch, *, create=None, modify=None):
+    fake = SimpleNamespace(
+        api_key=None,
+        checkout=SimpleNamespace(Session=SimpleNamespace(
+            create=create or (lambda **kwargs: SimpleNamespace(url="https://checkout.test/session")))),
+        Subscription=SimpleNamespace(modify=modify or (lambda sid, **kwargs: {})),
+        Webhook=billing.stripe.Webhook,
+    )
+    monkeypatch.setattr(billing, "stripe", fake)
+    return fake
 
 
 @pytest.mark.asyncio
-async def test_webhook_active_and_duplicate(monkeypatch):
+async def test_webhook_active_and_duplicate():
     user = User(id=uuid.uuid4(), email="member@example.com", name="Member", plan="free")
     db = FakeDB(user=user)
-    secret = "whsec_" + "dGVzdC1zZWNyZXQ"
-    monkeypatch.setattr(settings, "DODO_WEBHOOK_KEY", secret)
-    payload = {"type": "subscription.active", "data": {
-        "subscription_id": "sub_123", "customer_id": "cus_123",
+    payload = {"id": "evt_123", "type": "checkout.session.completed", "data": {"object": {
+        "id": "cs_123", "object": "checkout.session",
+        "client_reference_id": str(user.id), "customer": "cus_123",
+        "subscription": "sub_123", "payment_status": "paid",
         "metadata": {"user_id": str(user.id)},
-        "next_billing_date": (datetime.now(timezone.utc) + timedelta(days=30)).isoformat(),
-    }}
-    response = await billing.webhook(signed_request(payload, secret), db)
+    }}}
+    response = await billing.webhook(signed_request(payload), db)
     assert response == {"ok": True}
     assert db.subscription.status == "active"
     assert user.plan == "pro"
     event = next(x for x in db.added if isinstance(x, WebhookEvent))
+    assert event.webhook_id == "stripe:evt_123"
     db.event = event
-    duplicate = await billing.webhook(signed_request(payload, secret), db)
+    duplicate = await billing.webhook(signed_request(payload), db)
     assert duplicate == {"ok": True, "duplicate": True}
 
 
 @pytest.mark.asyncio
-async def test_webhook_invalid_signature(monkeypatch):
-    monkeypatch.setattr(settings, "DODO_WEBHOOK_KEY", "whsec_" + "dGVzdC1zZWNyZXQ")
-    request = FakeRequest(b"{}", {"webhook-id": "bad", "webhook-timestamp": str(int(datetime.now().timestamp())), "webhook-signature": "v1,bad"})
+async def test_webhook_invalid_signature():
+    request = FakeRequest(b"{}", {"stripe-signature": f"t={int(time.time())},v1=forged"})
     with pytest.raises(HTTPException) as error:
         await billing.webhook(request, FakeDB())
     assert error.value.status_code == 400
 
 
-def test_cancelled_access_until_period_end_and_expired_access():
-    future = Subscription(status="cancelled", plan="pro", current_period_end=datetime.now(timezone.utc) + timedelta(days=1))
-    past = Subscription(status="cancelled", plan="pro", current_period_end=datetime.now(timezone.utc) - timedelta(seconds=1))
-    expired = Subscription(status="expired", plan="pro", current_period_end=datetime.now(timezone.utc) + timedelta(days=1))
-    assert subscription_is_pro(future)
-    assert not subscription_is_pro(past)
-    assert not subscription_is_pro(expired)
+@pytest.mark.asyncio
+async def test_webhook_without_stripe_signature_header_rejected():
+    # Only Stripe-signed deliveries are accepted; legacy provider headers
+    # (webhook-id/webhook-signature) no longer route anywhere.
+    request = FakeRequest(b'{"type":"subscription.active"}', {
+        "webhook-id": "evt_old", "webhook-timestamp": str(int(time.time())),
+        "webhook-signature": "v1,whatever",
+    })
+    db = FakeDB()
+    with pytest.raises(HTTPException) as error:
+        await billing.webhook(request, db)
+    assert error.value.status_code == 400
+    assert not db.added
 
 
 @pytest.mark.asyncio
@@ -133,9 +149,7 @@ async def test_checkout_disabled(monkeypatch):
 
 @pytest.mark.asyncio
 async def test_checkout_already_pro(monkeypatch):
-    monkeypatch.setattr(settings, "BILLING_ENABLED", True)
-    monkeypatch.setattr(settings, "DODO_API_KEY", "test-key")
-    monkeypatch.setattr(settings, "DODO_PRODUCT_ID", "pdt_test")
+    fake_stripe(monkeypatch)
     user = User(id=uuid.uuid4(), email="member@example.com", name="Member", plan="pro")
     with pytest.raises(HTTPException) as error:
         await billing.checkout(user, FakeDB(user=user))
@@ -144,18 +158,178 @@ async def test_checkout_already_pro(monkeypatch):
 
 @pytest.mark.asyncio
 async def test_checkout_success(monkeypatch):
-    monkeypatch.setattr(settings, "BILLING_ENABLED", True)
-    monkeypatch.setattr(settings, "DODO_API_KEY", "test-key")
-    monkeypatch.setattr(settings, "DODO_PRODUCT_ID", "pdt_test")
     user = User(id=uuid.uuid4(), email="member@example.com", name="Member", plan="free")
 
-    class Sessions:
-        async def create(self, **kwargs):
-            assert kwargs["metadata"]["user_id"] == str(user.id)
-            return SimpleNamespace(checkout_url="https://checkout.test/session")
+    def create(**kwargs):
+        assert kwargs["metadata"]["user_id"] == str(user.id)
+        assert kwargs["payment_method_types"] == ["card"]
+        return SimpleNamespace(url="https://checkout.test/session")
 
-    monkeypatch.setattr(billing, "_client", lambda: SimpleNamespace(checkout_sessions=Sessions()))
+    fake_stripe(monkeypatch, create=create)
     assert await billing.checkout(user, FakeDB(user=user)) == {"checkout_url": "https://checkout.test/session"}
+
+
+@pytest.mark.asyncio
+async def test_cancel_keeps_access_until_end(monkeypatch):
+    user = User(id=uuid.uuid4(), email="member@example.com", name="Member", plan="pro")
+    sub = Subscription(user_id=user.id, plan="pro", status="active", stripe_subscription_id="sub_test", current_period_end=datetime.now(timezone.utc)+timedelta(days=1))
+
+    def modify(subscription_id, **kwargs):
+        assert subscription_id == "sub_test"
+        assert kwargs["cancel_at_period_end"] is True
+        return {}
+
+    fake_stripe(monkeypatch, modify=modify)
+    result = await billing.cancel(user, FakeDB(user=user, subscription=sub))
+    assert result["plan"] == "pro"
+    assert result["status"] == "canceled"
+    assert result["cancel_at_period_end"] is True
+
+
+@pytest.mark.asyncio
+async def test_stale_webhook_rejected_without_mutation():
+    payload = {"id": "evt_old", "type": "checkout.session.completed", "data": {"object": {}}}
+    stale = int(time.time()) - 3600  # beyond Stripe's 300s tolerance
+    db = FakeDB()
+    with pytest.raises(HTTPException) as err:
+        await billing.webhook(signed_request(payload, timestamp=stale), db)
+    assert err.value.status_code == 400
+    assert not db.added
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("event_type,obj,status,plan", [
+    ("customer.subscription.updated", {"status": "active", "cancel_at_period_end": True}, "canceled", "pro"),
+    ("customer.subscription.updated", {"status": "past_due", "cancel_at_period_end": False}, "past_due", "free"),
+    ("customer.subscription.updated", {"status": "active", "cancel_at_period_end": False}, "active", "pro"),
+    ("customer.subscription.deleted", {"status": "canceled"}, "canceled", "free"),
+    ("invoice.payment_failed", {}, "past_due", "free"),
+])
+async def test_subscription_lifecycle_webhooks(event_type, obj, status, plan):
+    user = User(id=uuid.uuid4(), email="member@example.com", name="Member", plan="pro")
+    period_end = datetime.now(timezone.utc) + (timedelta(days=1) if plan == "pro" else -timedelta(days=1))
+    sub = Subscription(user_id=user.id, plan="pro", status="active", stripe_subscription_id="sub_test", current_period_end=period_end)
+    db = FakeDB(user=user, subscription=sub)
+    obj = {"id": "sub_test", "object": "subscription", "customer": "cus_test",
+           "metadata": {"user_id": str(user.id)},
+           "current_period_end": int(period_end.timestamp()), **obj}
+    if event_type.startswith("invoice."):
+        obj = {"id": "in_test", "object": "invoice", "customer": "cus_test",
+               "subscription": "sub_test", "lines": {"data": []}}
+    payload = {"id": f"evt_{event_type}_{status}", "type": event_type, "data": {"object": obj}}
+    assert await billing.webhook(signed_request(payload), db) == {"ok": True}
+    assert sub.status == status
+    assert user.plan == plan
+
+
+@pytest.mark.asyncio
+async def test_webhook_secret_from_environment(monkeypatch):
+    monkeypatch.setenv("STRIPE_WEBHOOK_SECRET", WEBHOOK_SECRET)
+    from app.config import Settings
+    monkeypatch.setattr(billing, "settings", Settings())
+    db = FakeDB()
+    payload = {"id": "evt_env", "type": "test.event", "data": {"object": {}}}
+    assert await billing.webhook(signed_request(payload), db) == {"ok": True}
+    assert len(db.added) == 1
+
+
+@pytest.mark.parametrize("secret_key,price_id,enabled,configured,environment", [
+    ("sk_test_dummy", "price_test", True, True, "test_mode"),
+    ("sk_live_dummy", "price_live", True, True, "live_mode"),
+    ("", "price_test", False, False, "test_mode"),
+    ("sk_test_dummy", "", False, False, "test_mode"),
+])
+def test_billing_configuration_log_has_no_secrets(monkeypatch, caplog, secret_key, price_id, enabled, configured, environment):
+    from app.config import Settings
+    config = Settings(BILLING_ENABLED=True, STRIPE_SECRET_KEY=secret_key,
+                      STRIPE_PRICE_ID=price_id, STRIPE_WEBHOOK_SECRET=WEBHOOK_SECRET)
+    monkeypatch.setattr(billing, "settings", config)
+    with caplog.at_level("WARNING", logger=billing.__name__):
+        billing.log_billing_configuration()
+    assert caplog.records[-1].levelname == "WARNING"
+    assert caplog.records[-1].getMessage() == (
+        f"Stripe billing enabled={enabled} configured={configured} environment={environment}")
+    assert WEBHOOK_SECRET not in caplog.text
+    if secret_key:
+        assert secret_key not in caplog.text
+
+
+@pytest.mark.asyncio
+async def test_webhook_signed_with_wrong_secret_rejected_without_mutation():
+    db = FakeDB()
+    payload = {"id": "evt_wrong", "type": "checkout.session.completed", "data": {"object": {}}}
+    with pytest.raises(HTTPException) as error:
+        await billing.webhook(signed_request(payload, secret="whsec_" + "d3Jvbmctc2VjcmV0"), db)
+    assert error.value.status_code == 400
+    assert not db.added
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("operation", ["checkout", "cancel"])
+@pytest.mark.parametrize("status", [403, 500, 503])
+async def test_provider_errors_readable_and_safe(monkeypatch, caplog, operation, status):
+    class ProviderError(Exception):
+        http_status = status
+        code = "PERMISSION_DENIED"
+
+    def fail(*args, **kwargs):
+        raise ProviderError("sk_test_dummy customer@example.test")
+
+    fake_stripe(monkeypatch, create=fail, modify=fail)
+    user = User(id=uuid.uuid4(), email="member@example.test", name="Test", plan="free")
+    sub = Subscription(user_id=user.id, plan="pro", status="active", cancel_at_period_end=False,
+                       stripe_subscription_id="sub_test", current_period_end=datetime.now(timezone.utc)+timedelta(days=1))
+    db = FakeDB(user=user, subscription=sub if operation == "cancel" else None)
+    with caplog.at_level("WARNING"), pytest.raises(HTTPException) as error:
+        await getattr(billing, operation)(user, db)
+    assert error.value.status_code == 502
+    assert error.value.detail["code"] == f"billing_{operation}_unavailable"
+    assert "contact support" in error.value.detail["message"]
+    assert f"status={status} code=PERMISSION_DENIED" in caplog.text
+    assert "sk_test_dummy" not in caplog.text
+    assert "customer@example.test" not in caplog.text
+    assert sub.status == "active" and not sub.cancel_at_period_end
+    assert not db.added
+
+
+@pytest.mark.parametrize("code", ["sk_test_dummy", "permission\nforged log", {"message": "sk_test_dummy"}, "x" * 100])
+def test_provider_log_rejects_unsafe_codes(caplog, code):
+    exc = RuntimeError("sk_test_dummy")
+    exc.code = code
+    with caplog.at_level("WARNING"):
+        billing._provider_error("cancel", exc)
+    assert "status=unknown code=unknown" in caplog.text
+    assert "sk_test_dummy" not in caplog.text
+
+
+@pytest.mark.asyncio
+async def test_forged_signature_http_400_without_database_access():
+    import httpx
+    from app.main import app
+    from app.database import get_db
+    db = FakeDB()
+    async def database():
+        yield db
+    app.dependency_overrides[get_db] = database
+    try:
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as client:
+            response = await client.post("/api/v1/billing/webhook", content=b'{"type":"checkout.session.completed"}', headers={
+                "stripe-signature": f"t={int(time.time())},v1=forged",
+            })
+        assert response.status_code == 400
+        assert response.json() == {"error": "invalid_webhook_signature"}
+        assert not db.added
+    finally:
+        app.dependency_overrides.pop(get_db, None)
+
+
+def test_cancelled_access_until_period_end_and_expired_access():
+    future = Subscription(status="cancelled", plan="pro", current_period_end=datetime.now(timezone.utc) + timedelta(days=1))
+    past = Subscription(status="cancelled", plan="pro", current_period_end=datetime.now(timezone.utc) - timedelta(seconds=1))
+    expired = Subscription(status="expired", plan="pro", current_period_end=datetime.now(timezone.utc) + timedelta(days=1))
+    assert subscription_is_pro(future)
+    assert not subscription_is_pro(past)
+    assert not subscription_is_pro(expired)
 
 
 class CountDB:
@@ -239,50 +413,6 @@ async def test_expired_cancel_does_not_reuse_cached_pro_plan():
 
 
 @pytest.mark.asyncio
-async def test_cancel_keeps_access_until_end(monkeypatch):
-    monkeypatch.setattr(settings, "BILLING_ENABLED", True)
-    monkeypatch.setattr(settings, "DODO_API_KEY", "test-key")
-    user = User(id=uuid.uuid4(), email="member@example.com", name="Member", plan="pro")
-    sub = Subscription(user_id=user.id, plan="pro", status="active", dodo_subscription_id="sub_test", current_period_end=datetime.now(timezone.utc)+timedelta(days=1))
-    class Subscriptions:
-        async def update(self, subscription_id, **kwargs):
-            assert subscription_id == "sub_test"
-            assert kwargs["cancel_at_next_billing_date"] is True
-    monkeypatch.setattr(billing, "_client", lambda: SimpleNamespace(subscriptions=Subscriptions()))
-    result = await billing.cancel(user, FakeDB(user=user, subscription=sub))
-    assert result["plan"] == "pro"
-    assert result["status"] == "canceled"
-    assert result["cancel_at_period_end"] is True
-
-
-@pytest.mark.asyncio
-async def test_stale_webhook_rejected_without_mutation(monkeypatch):
-    secret = "whsec_" + "dGVzdC1zZWNyZXQ"
-    monkeypatch.setattr(settings, "DODO_WEBHOOK_KEY", secret)
-    body = b'{"type":"subscription.active"}'
-    stamp = datetime.now(timezone.utc)-timedelta(minutes=6)
-    signature = Webhook(secret).sign("old", stamp, body)
-    db = FakeDB()
-    with pytest.raises(HTTPException) as err:
-        await billing.webhook(FakeRequest(body, {"webhook-id":"old", "webhook-timestamp":str(int(stamp.timestamp())), "webhook-signature":signature}), db)
-    assert err.value.status_code == 400
-    assert not db.added
-
-
-@pytest.mark.asyncio
-@pytest.mark.parametrize("event,status", [("subscription.cancelled","canceled"),("subscription.expired","expired"),("subscription.on_hold","past_due"),("subscription.renewed","active")])
-async def test_subscription_lifecycle_webhooks(monkeypatch,event,status):
-    secret = "whsec_" + "dGVzdC1zZWNyZXQ"
-    monkeypatch.setattr(settings, "DODO_WEBHOOK_KEY", secret)
-    user = User(id=uuid.uuid4(), email="member@example.com", name="Member", plan="pro")
-    sub = Subscription(user_id=user.id, plan="pro", status="active", dodo_subscription_id="sub_test", current_period_end=datetime.now(timezone.utc)+timedelta(days=1))
-    db = FakeDB(user=user, subscription=sub)
-    await billing.webhook(signed_request({"type":event,"data":{"subscription_id":"sub_test"}},secret),db)
-    assert sub.status == status
-    assert user.plan == ("pro" if status in {"active","canceled"} else "free")
-
-
-@pytest.mark.asyncio
 async def test_maintenance_recovery_only_releases_pending_free_jobs():
     from app.services.billing_service import recover_interrupted_generations
     statements = []
@@ -295,117 +425,3 @@ async def test_maintenance_recovery_only_releases_pending_free_jobs():
     assert "day_cards.charged IS false" in statements[1]
     assert "day_cards.user_id IS NOT NULL" in statements[1]
     assert all("ledger" not in statement and "credits" not in statement for statement in statements)
-
-
-@pytest.mark.asyncio
-async def test_webhook_secret_environment_alias(monkeypatch):
-    secret = "whsec_" + "dGVzdC1zZWNyZXQ"
-    monkeypatch.setattr(settings, "DODO_WEBHOOK_KEY", "")
-    monkeypatch.setenv("DODO_WEBHOOK_SECRET", secret)
-    from app.config import Settings
-    monkeypatch.setattr(billing, "settings", Settings())
-    db = FakeDB()
-    assert await billing.webhook(signed_request({"type":"test.event","data":{}},secret), db) == {"ok":True}
-    assert len(db.added) == 1
-
-
-@pytest.mark.parametrize("environment,secret,legacy,live,name,value", [
-    ("test_mode", "test-secret", "legacy", "live-secret", "DODO_WEBHOOK_SECRET", "test-secret"),
-    ("test_mode", "", "legacy", "live-secret", "DODO_WEBHOOK_KEY", "legacy"),
-    ("live_mode", "test-secret", "legacy", "live-secret", "DODO_LIVE_WEBHOOK_SECRET", "live-secret"),
-    ("live_mode", "test-secret", "legacy", "", "DODO_LIVE_WEBHOOK_SECRET", ""),
-])
-def test_signing_configuration_and_name_only_log(monkeypatch, caplog, environment, secret, legacy, live, name, value):
-    from app.config import Settings
-    config = Settings(DODO_ENVIRONMENT=environment, DODO_WEBHOOK_SECRET=secret,
-                      DODO_WEBHOOK_KEY=legacy, DODO_LIVE_WEBHOOK_SECRET=live)
-    assert config.dodo_webhook_secret_name == name
-    assert config.dodo_webhook_secret == value
-    monkeypatch.setattr(billing, "settings", config)
-    with caplog.at_level("WARNING", logger=billing.__name__):
-        billing.log_billing_configuration()
-    assert caplog.records[-1].levelname == "WARNING"
-    assert caplog.records[-1].getMessage() == f"Dodo webhook signing variable={name}"
-
-
-@pytest.mark.asyncio
-@pytest.mark.parametrize("live_secret", ["", "whsec_bGl2ZS1zZWNyZXQ="])
-async def test_live_rejects_test_signed_webhook_without_mutation(monkeypatch, live_secret):
-    monkeypatch.setattr(settings, "DODO_ENVIRONMENT", "live_mode")
-    monkeypatch.setattr(settings, "DODO_WEBHOOK_SECRET", "whsec_dGVzdC1zZWNyZXQ")
-    monkeypatch.setattr(settings, "DODO_LIVE_WEBHOOK_SECRET", live_secret)
-    db = FakeDB()
-    with pytest.raises(HTTPException) as error:
-        await billing.webhook(signed_request({"type": "subscription.active"}), db)
-    assert error.value.status_code == 400
-    assert not db.added
-
-
-@pytest.mark.asyncio
-async def test_live_accepts_live_signature(monkeypatch):
-    secret = "whsec_bGl2ZS1zZWNyZXQ="
-    monkeypatch.setattr(settings, "DODO_ENVIRONMENT", "live_mode")
-    monkeypatch.setattr(settings, "DODO_LIVE_WEBHOOK_SECRET", secret)
-    assert await billing.webhook(signed_request({"type": "test.event"}, secret), FakeDB()) == {"ok": True}
-
-
-@pytest.mark.asyncio
-@pytest.mark.parametrize("operation", ["checkout", "cancel"])
-@pytest.mark.parametrize("status", [403, 500, 503])
-async def test_provider_errors_readable_and_safe(monkeypatch, caplog, operation, status):
-    import httpx
-    from dodopayments import APIStatusError
-    monkeypatch.setattr(settings, "BILLING_ENABLED", True)
-    monkeypatch.setattr(settings, "DODO_API_KEY", "private-test-key")
-    monkeypatch.setattr(settings, "DODO_PRODUCT_ID", "test-product")
-    user = User(id=uuid.uuid4(), email="member@example.test", name="Test", plan="free")
-    sub = Subscription(user_id=user.id, plan="pro", status="active", cancel_at_period_end=False,
-                       dodo_subscription_id="sub_test", current_period_end=datetime.now(timezone.utc)+timedelta(days=1))
-    db = FakeDB(user=user, subscription=sub if operation == "cancel" else None)
-    async def fail(*args, **kwargs):
-        raise APIStatusError("private-test-key customer@example.test", response=httpx.Response(status, request=httpx.Request("POST", "https://example.test")), body={"code": "PERMISSION_DENIED", "message": "private-test-key"})
-    monkeypatch.setattr(billing, "_client", lambda: SimpleNamespace(checkout_sessions=SimpleNamespace(create=fail), subscriptions=SimpleNamespace(update=fail)))
-    with caplog.at_level("WARNING"), pytest.raises(HTTPException) as error:
-        await getattr(billing, operation)(user, db)
-    assert error.value.status_code == 502
-    assert error.value.detail["code"] == f"billing_{operation}_unavailable"
-    assert "contact support" in error.value.detail["message"]
-    assert f"status={status} code=PERMISSION_DENIED" in caplog.text
-    assert "private-test-key" not in caplog.text
-    assert "customer@example.test" not in caplog.text
-    assert sub.status == "active" and not sub.cancel_at_period_end
-    assert not db.added
-
-
-@pytest.mark.parametrize("code", ["private-test-key", "permission\nforged log", {"message": "private-test-key"}, "x" * 100])
-def test_provider_log_rejects_unsafe_codes(monkeypatch, caplog, code):
-    monkeypatch.setattr(settings, "DODO_API_KEY", "private-test-key")
-    exc = RuntimeError("private-test-key")
-    exc.code = code
-    with caplog.at_level("WARNING"):
-        billing._provider_error("cancel", exc)
-    assert "status=unknown code=unknown" in caplog.text
-    assert "private-test-key" not in caplog.text
-
-
-@pytest.mark.asyncio
-async def test_forged_signature_http_400_without_database_access(monkeypatch):
-    import httpx
-    from app.main import app
-    from app.database import get_db
-    monkeypatch.setattr(settings, "DODO_WEBHOOK_SECRET", "whsec_dGVzdC1zZWNyZXQ")
-    db = FakeDB()
-    async def database():
-        yield db
-    app.dependency_overrides[get_db] = database
-    try:
-        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as client:
-            response = await client.post("/api/v1/billing/webhook", content=b'{"type":"subscription.active"}', headers={
-                "webhook-id": "forged", "webhook-timestamp": str(int(datetime.now(timezone.utc).timestamp())),
-                "webhook-signature": "v1,forged",
-            })
-        assert response.status_code == 400
-        assert response.json() == {"error": "invalid_webhook_signature"}
-        assert not db.added
-    finally:
-        app.dependency_overrides.pop(get_db, None)

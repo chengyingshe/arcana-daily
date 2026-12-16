@@ -54,11 +54,11 @@ class LegalPagesDataTests(unittest.TestCase):
             with self.subTest(lang=lang):
                 self.assertIn('18', privacy['scope'])
                 self.assertIn('18', terms['purpose'])
-                for anchor in ['Dodo Payments', 'SMTP', 'GitHub', 'Google', 'OAuth']:
+                for anchor in ['Stripe', 'SMTP', 'GitHub', 'Google', 'OAuth']:
                     self.assertIn(anchor, privacy['providers'])
                 self.assertIn('Redis', privacy['analytics'])
                 self.assertIn('MCP', privacy['ai'])
-                self.assertIn('Dodo Payments', terms['subscriptions'])
+                self.assertIn('Stripe', terms['subscriptions'])
                 self.assertRegex(terms['subscriptions'], r'9[.,]99')
                 # The contact is supplied from existing runtime configuration, not hardcoded here.
                 self.assertNotIn('@', json.dumps([privacy, terms], ensure_ascii=False))

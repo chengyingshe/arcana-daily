@@ -110,7 +110,7 @@ def test_legal_readable_without_javascript(lang):
         assert 'mailto:' in text
         assert f'<article class="legal" lang="{lang}">' in text
     privacy = get('/privacy?lang='+lang).text
-    assert 'Dodo Payments' in privacy and 'GitHub' in privacy and 'Google' in privacy
+    assert 'Stripe' in privacy and 'GitHub' in privacy and 'Google' in privacy
     assert 'IP' in privacy and 'Redis' in privacy
 
 

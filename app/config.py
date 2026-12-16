@@ -75,39 +75,15 @@ class Settings(BaseSettings):
     READING_RATE_LIMIT: int = 20
     READING_RATE_WINDOW_SECONDS: int = 600
 
-    # Dodo Payments billing. Credentials and product IDs are environment-only.
-    DODO_API_KEY: str = ""
-    DODO_WEBHOOK_SECRET: str = Field(default="", repr=False)
-    DODO_LIVE_WEBHOOK_SECRET: str = Field(default="", repr=False)
-    DODO_WEBHOOK_KEY: str = Field(default="", repr=False)  # Test-only legacy fallback.
-
-    @property
-    def dodo_webhook_secret_name(self) -> str:
-        if self.DODO_ENVIRONMENT == "live_mode":
-            return "DODO_LIVE_WEBHOOK_SECRET"
-        return "DODO_WEBHOOK_SECRET" if self.DODO_WEBHOOK_SECRET else "DODO_WEBHOOK_KEY"
-
-    @property
-    def dodo_webhook_secret(self) -> str:
-        return getattr(self, self.dodo_webhook_secret_name)
-
-    DODO_ENVIRONMENT: str = "test_mode"
-    DODO_PRODUCT_ID: str = ""
-    DODO_TEST_RETURN_URL: str = ""
+    # Stripe billing. Credentials and the Price id are environment-only;
+    # test mode is decided by the secret key prefix (sk_test_ vs sk_live_).
+    # Billing stays degraded (billing_enabled=false) until both the secret
+    # key and Price id are configured, even when BILLING_ENABLED=true.
     BILLING_ENABLED: bool = False
-
-    # Payment provider switch: "dodo" (default, current production behavior)
-    # or "stripe". Stripe credentials/price are environment-only; test mode
-    # is decided by the secret key prefix (sk_test_ vs sk_live_).
-    BILLING_PROVIDER: str = "dodo"
     STRIPE_SECRET_KEY: str = Field(default="", repr=False)
     STRIPE_WEBHOOK_SECRET: str = Field(default="", repr=False)
     STRIPE_PRICE_ID: str = ""
     STRIPE_PUBLISHABLE_KEY: str = ""
-
-    @property
-    def billing_provider(self) -> str:
-        return "stripe" if self.BILLING_PROVIDER.strip().lower() == "stripe" else "dodo"
 
     @property
     def stripe_environment(self) -> str:

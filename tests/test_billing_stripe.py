@@ -23,7 +23,6 @@ WEBHOOK_SECRET = "whsec_" + "c3RyaXBlLXRlc3Qtc2VjcmV0"
 
 @pytest.fixture(autouse=True)
 def stripe_settings(monkeypatch):
-    monkeypatch.setattr(settings, "BILLING_PROVIDER", "stripe")
     monkeypatch.setattr(settings, "BILLING_ENABLED", True)
     monkeypatch.setattr(settings, "STRIPE_SECRET_KEY", "sk_test_dummy")
     monkeypatch.setattr(settings, "STRIPE_WEBHOOK_SECRET", WEBHOOK_SECRET)
@@ -128,13 +127,53 @@ async def test_public_config_stripe_test_and_live(monkeypatch):
 
 
 @pytest.mark.asyncio
-async def test_public_config_dodo_default(monkeypatch):
-    monkeypatch.setattr(settings, "BILLING_PROVIDER", "dodo")
-    monkeypatch.setattr(settings, "DODO_ENVIRONMENT", "test_mode")
+@pytest.mark.parametrize("missing", ["STRIPE_SECRET_KEY", "STRIPE_PRICE_ID"])
+async def test_public_config_degrades_without_stripe_config(monkeypatch, missing):
+    # BILLING_ENABLED=true alone must not expose checkout before keys exist.
+    monkeypatch.setattr(settings, missing, "")
     config = await billing.public_config()
-    assert config["provider"] == "dodo"
-    assert config["environment"] == "test_mode"
+    assert config["billing_enabled"] is False
+    assert config["provider"] == "stripe"
     assert config["price_usd"] == 9.99
+    assert billing._status_payload(None)["billing_enabled"] is False
+
+
+@pytest.mark.asyncio
+async def test_status_billing_enabled_matches_public_config(monkeypatch):
+    from unittest.mock import AsyncMock
+    monkeypatch.setattr(billing, "usage_limits", AsyncMock(return_value={"limits": {}}))
+    user = make_user()
+    status = await billing.billing_status(user, FakeDB(user=user))
+    assert status["billing_enabled"] is True
+    monkeypatch.setattr(settings, "STRIPE_SECRET_KEY", "")
+    status = await billing.billing_status(user, FakeDB(user=user))
+    assert status["billing_enabled"] is False
+    assert (await billing.public_config())["billing_enabled"] is False
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("missing", ["STRIPE_SECRET_KEY", "STRIPE_PRICE_ID"])
+async def test_checkout_without_stripe_config_is_503_not_500(monkeypatch, missing):
+    fake_stripe(monkeypatch)
+    monkeypatch.setattr(settings, missing, "")
+    with pytest.raises(HTTPException) as error:
+        await billing.checkout(make_user(), FakeDB(user=make_user()))
+    assert error.value.status_code == 503
+    assert error.value.detail["detail"] == "billing_unavailable"
+    assert error.value.detail["message"]
+
+
+@pytest.mark.asyncio
+async def test_cancel_without_stripe_key_is_503(monkeypatch):
+    fake_stripe(monkeypatch)
+    monkeypatch.setattr(settings, "STRIPE_SECRET_KEY", "")
+    user = make_user()
+    sub = Subscription(user_id=user.id, plan="pro", status="active",
+                       stripe_subscription_id="sub_123")
+    with pytest.raises(HTTPException) as error:
+        await billing.cancel(user, FakeDB(user=user, subscription=sub))
+    assert error.value.status_code == 503
+    assert sub.status == "active" and not sub.cancel_at_period_end
 
 
 @pytest.mark.asyncio
@@ -296,8 +335,79 @@ async def test_stripe_cancel_at_period_end(monkeypatch):
 async def test_stripe_cancel_without_stripe_subscription_404(monkeypatch):
     fake_stripe(monkeypatch)
     user = make_user()
-    sub = Subscription(user_id=user.id, plan="pro", status="active",
-                       dodo_subscription_id="sub_dodo")
+    sub = Subscription(user_id=user.id, plan="pro", status="active")
     with pytest.raises(HTTPException) as error:
         await billing.cancel(user, FakeDB(user=user, subscription=sub))
     assert error.value.status_code == 404
+
+
+from stripe._http_client import HTTPClient as _StripeHTTPClient
+
+
+class CaptureTransport(_StripeHTTPClient):
+    """Stripe SDK mock transport: captures the real HTTP request the SDK
+    serializes and returns canned API responses, no network involved."""
+
+    name = "capture"
+
+    def __init__(self):
+        super().__init__()
+        self.calls = []
+
+    def request(self, method, url, headers, post_data=None, **kwargs):
+        self.calls.append((method, url, headers, post_data or ""))
+        if url.endswith("/v1/checkout/sessions"):
+            body = {"id": "cs_test_1", "object": "checkout.session",
+                    "url": "https://checkout.stripe.test/session"}
+        else:
+            body = {"id": "sub_123", "object": "subscription",
+                    "cancel_at_period_end": True, "current_period_end": 1893456000}
+        return json.dumps(body), 200, {}
+
+
+@pytest.fixture
+def stripe_transport(monkeypatch):
+    transport = CaptureTransport()
+    monkeypatch.setattr(billing.stripe, "default_http_client", transport)
+    return transport
+
+
+@pytest.mark.asyncio
+async def test_checkout_request_shape_via_sdk_transport(stripe_transport):
+    from urllib.parse import parse_qsl
+    user = make_user()
+    response = await billing.checkout(user, FakeDB(user=user))
+    assert response == {"checkout_url": "https://checkout.stripe.test/session"}
+    method, url, headers, post_data = stripe_transport.calls[0]
+    assert method == "post"
+    assert url == "https://api.stripe.com/v1/checkout/sessions"
+    assert headers["Authorization"] == "Bearer sk_test_dummy"
+    params = dict(parse_qsl(post_data))
+    assert params["mode"] == "subscription"
+    # Card only: no Alipay/WeChat Pay may ever appear for this product.
+    assert params["payment_method_types[0]"] == "card"
+    assert "payment_method_types[1]" not in params
+    assert params["line_items[0][price]"] == "price_test_pro"
+    assert params["line_items[0][quantity]"] == "1"
+    assert params["client_reference_id"] == str(user.id)
+    assert params["metadata[user_id]"] == str(user.id)
+    assert params["subscription_data[metadata][user_id]"] == str(user.id)
+    assert params["customer_email"] == user.email
+    assert params["success_url"] == billing.RETURN_URL
+    assert params["cancel_url"] == billing.CANCEL_URL
+
+
+@pytest.mark.asyncio
+async def test_cancel_request_shape_via_sdk_transport(stripe_transport):
+    user = make_user()
+    sub = Subscription(user_id=user.id, plan="pro", status="active",
+                       stripe_subscription_id="sub_123",
+                       current_period_end=datetime.now(timezone.utc) + timedelta(days=1))
+    response = await billing.cancel(user, FakeDB(user=user, subscription=sub))
+    method, url, headers, post_data = stripe_transport.calls[0]
+    assert method == "post"
+    assert url == "https://api.stripe.com/v1/subscriptions/sub_123"
+    assert post_data == "cancel_at_period_end=true"
+    # Period end from the real SDK StripeObject response is applied.
+    assert sub.current_period_end == datetime.fromtimestamp(1893456000, tz=timezone.utc)
+    assert response["plan"] == "pro" and response["cancel_at_period_end"] is True

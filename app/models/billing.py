@@ -17,6 +17,8 @@ class Subscription(Base):
     user_id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), unique=True, nullable=False
     )
+    # Legacy columns from the previous payment provider, retained to avoid a
+    # destructive migration; no code reads or writes them anymore.
     dodo_customer_id: Mapped[str | None] = mapped_column(String(100), index=True)
     dodo_subscription_id: Mapped[str | None] = mapped_column(String(100), unique=True)
     stripe_customer_id: Mapped[str | None] = mapped_column(String(100), index=True)

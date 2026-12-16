@@ -45,7 +45,7 @@
             "id": "providers",
             "heading": "第三方服务",
             "paragraphs": [
-              "Dodo Payments 处理托管订阅结账、支付信息与客户账单管理；应用接收订阅状态和付款引用，不接收完整银行卡资料。已配置的 SMTP 服务发送验证码邮件；选择 GitHub 或 Google 登录时，相应 OAuth 服务处理登录资料。托管、数据库及 AI 服务商处理运行所需信息，可能在你所在国家以外处理数据，其隐私政策亦适用。"
+              "Stripe 处理托管订阅结账、支付信息与客户账单管理；应用接收订阅状态和付款引用，不接收完整银行卡资料。已配置的 SMTP 服务发送验证码邮件；选择 GitHub 或 Google 登录时，相应 OAuth 服务处理登录资料。托管、数据库及 AI 服务商处理运行所需信息，可能在你所在国家以外处理数据，其隐私政策亦适用。"
             ]
           },
           {
@@ -107,7 +107,7 @@
             "id": "providers",
             "heading": "Service providers",
             "paragraphs": [
-              "Dodo Payments handles hosted subscription checkout, payment information and customer billing management; the application receives subscription status and payment references rather than your full card details. Configured SMTP infrastructure delivers verification emails. GitHub and Google OAuth process login details when you choose those options. Hosting, database and AI providers process the information needed to operate the service and may process it outside your country. Their own privacy policies also apply."
+              "Stripe handles hosted subscription checkout, payment information and customer billing management; the application receives subscription status and payment references rather than your full card details. Configured SMTP infrastructure delivers verification emails. GitHub and Google OAuth process login details when you choose those options. Hosting, database and AI providers process the information needed to operate the service and may process it outside your country. Their own privacy policies also apply."
             ]
           },
           {
@@ -169,7 +169,7 @@
             "id": "providers",
             "heading": "サービス提供事業者",
             "paragraphs": [
-              "Dodo Payments は、外部の決済ページでのサブスクリプション申し込み、支払い情報、顧客の請求管理を取り扱います。このアプリケーションが受け取るのはサブスクリプションの状態と支払いの参照情報であり、カード情報の全体ではありません。設定済みのSMTP基盤が確認メールを送信します。GitHubまたはGoogleでのログインを選択した場合は、それぞれのOAuthサービスがログイン情報を処理します。ホスティング、データベース、AIの事業者は、サービスの運営に必要な情報を処理し、居住国以外で処理する場合があります。各事業者のプライバシーポリシーも適用されます。"
+              "Stripe は、外部の決済ページでのサブスクリプション申し込み、支払い情報、顧客の請求管理を取り扱います。このアプリケーションが受け取るのはサブスクリプションの状態と支払いの参照情報であり、カード情報の全体ではありません。設定済みのSMTP基盤が確認メールを送信します。GitHubまたはGoogleでのログインを選択した場合は、それぞれのOAuthサービスがログイン情報を処理します。ホスティング、データベース、AIの事業者は、サービスの運営に必要な情報を処理し、居住国以外で処理する場合があります。各事業者のプライバシーポリシーも適用されます。"
             ]
           },
           {
@@ -231,7 +231,7 @@
             "id": "providers",
             "heading": "서비스 제공업체",
             "paragraphs": [
-              "Dodo Payments는 외부 결제 페이지에서 구독 결제, 결제 정보, 고객 청구 관리를 처리합니다. 애플리케이션은 전체 카드 정보가 아닌 구독 상태와 결제 참조 정보를 받습니다. 설정된 SMTP 인프라가 인증 이메일을 발송합니다. GitHub 또는 Google 로그인을 선택하면 해당 OAuth 서비스에서 로그인 정보를 처리합니다. 호스팅, 데이터베이스, AI 제공업체는 서비스 운영에 필요한 정보를 처리하며 거주 국가 밖에서 처리할 수 있습니다. 해당 업체의 개인정보 처리방침도 적용됩니다."
+              "Stripe는 외부 결제 페이지에서 구독 결제, 결제 정보, 고객 청구 관리를 처리합니다. 애플리케이션은 전체 카드 정보가 아닌 구독 상태와 결제 참조 정보를 받습니다. 설정된 SMTP 인프라가 인증 이메일을 발송합니다. GitHub 또는 Google 로그인을 선택하면 해당 OAuth 서비스에서 로그인 정보를 처리합니다. 호스팅, 데이터베이스, AI 제공업체는 서비스 운영에 필요한 정보를 처리하며 거주 국가 밖에서 처리할 수 있습니다. 해당 업체의 개인정보 처리방침도 적용됩니다."
             ]
           },
           {
@@ -293,7 +293,7 @@
             "id": "providers",
             "heading": "Proveedores de servicios",
             "paragraphs": [
-              "Dodo Payments gestiona el pago de suscripciones en su página de pago alojada, la información de pago y la gestión de facturación del cliente; la aplicación recibe el estado de la suscripción y las referencias de pago, no los datos completos de tu tarjeta. La infraestructura SMTP configurada envía los correos de verificación. GitHub y Google OAuth tratan los datos de acceso cuando eliges esas opciones. Los proveedores de alojamiento, bases de datos e IA tratan la información necesaria para operar el servicio y pueden hacerlo fuera de tu país. También se aplican sus propias políticas de privacidad."
+              "Stripe gestiona el pago de suscripciones en su página de pago alojada, la información de pago y la gestión de facturación del cliente; la aplicación recibe el estado de la suscripción y las referencias de pago, no los datos completos de tu tarjeta. La infraestructura SMTP configurada envía los correos de verificación. GitHub y Google OAuth tratan los datos de acceso cuando eliges esas opciones. Los proveedores de alojamiento, bases de datos e IA tratan la información necesaria para operar el servicio y pueden hacerlo fuera de tu país. También se aplican sus propias políticas de privacidad."
             ]
           },
           {
@@ -355,7 +355,7 @@
             "id": "providers",
             "heading": "Prestataires de services",
             "paragraphs": [
-              "Dodo Payments gère le paiement des abonnements sur sa page de paiement hébergée, les informations de paiement et la gestion de la facturation client ; l’application reçoit l’état de l’abonnement et les références de paiement, et non les données complètes de votre carte bancaire. L’infrastructure SMTP configurée envoie les e-mails de vérification. GitHub et Google OAuth traitent les informations de connexion lorsque vous choisissez ces options. Les fournisseurs d’hébergement, de bases de données et d’IA traitent les informations nécessaires au fonctionnement du service et peuvent le faire en dehors de votre pays. Leurs propres politiques de confidentialité s’appliquent également."
+              "Stripe gère le paiement des abonnements sur sa page de paiement hébergée, les informations de paiement et la gestion de la facturation client ; l’application reçoit l’état de l’abonnement et les références de paiement, et non les données complètes de votre carte bancaire. L’infrastructure SMTP configurée envoie les e-mails de vérification. GitHub et Google OAuth traitent les informations de connexion lorsque vous choisissez ces options. Les fournisseurs d’hébergement, de bases de données et d’IA traitent les informations nécessaires au fonctionnement du service et peuvent le faire en dehors de votre pays. Leurs propres politiques de confidentialité s’appliquent également."
             ]
           },
           {
@@ -417,7 +417,7 @@
             "id": "providers",
             "heading": "Dienstleister",
             "paragraphs": [
-              "Dodo Payments übernimmt den Abschluss von Abonnements über seine gehostete Zahlungsseite, die Verarbeitung von Zahlungsdaten und die Verwaltung der Kundenabrechnung. Die Anwendung erhält den Abonnementstatus und Zahlungsreferenzen, nicht deine vollständigen Kartendaten. Die konfigurierte SMTP-Infrastruktur versendet Bestätigungs-E-Mails. GitHub und Google OAuth verarbeiten Anmeldedaten, wenn du diese Anmeldeoptionen wählst. Hosting-, Datenbank- und KI-Anbieter verarbeiten die für den Betrieb erforderlichen Informationen und können dies außerhalb deines Landes tun. Es gelten auch ihre jeweiligen Datenschutzerklärungen."
+              "Stripe übernimmt den Abschluss von Abonnements über seine gehostete Zahlungsseite, die Verarbeitung von Zahlungsdaten und die Verwaltung der Kundenabrechnung. Die Anwendung erhält den Abonnementstatus und Zahlungsreferenzen, nicht deine vollständigen Kartendaten. Die konfigurierte SMTP-Infrastruktur versendet Bestätigungs-E-Mails. GitHub und Google OAuth verarbeiten Anmeldedaten, wenn du diese Anmeldeoptionen wählst. Hosting-, Datenbank- und KI-Anbieter verarbeiten die für den Betrieb erforderlichen Informationen und können dies außerhalb deines Landes tun. Es gelten auch ihre jeweiligen Datenschutzerklärungen."
             ]
           },
           {
@@ -467,7 +467,7 @@
             "id": "subscriptions",
             "heading": "Pro 订阅与支付",
             "paragraphs": [
-              "Pro 展示价格为每月 US$9.99，确认前以 Dodo Payments 结账页列明的价格、币种与税费为准。正式订阅在取消前自动续费。可通过个人页的账单或客户门户管理和取消续费；无法访问时请联系我们。取消通常停止下次续费，权益持续至记录的已付周期结束，具体以订阅状态及结账条款为准。退款通过支付服务商处理，按其实际政策与适用法律执行，不承诺无条件退款。测试模式结账仅用于测试，并非正式购买。积分系统关闭期间，抽牌不需要消费积分。"
+              "Pro 展示价格为每月 US$9.99，确认前以 Stripe 结账页列明的价格、币种与税费为准。正式订阅在取消前自动续费。可通过个人页的账单或客户门户管理和取消续费；无法访问时请联系我们。取消通常停止下次续费，权益持续至记录的已付周期结束，具体以订阅状态及结账条款为准。退款通过支付服务商处理，按其实际政策与适用法律执行，不承诺无条件退款。测试模式结账仅用于测试，并非正式购买。积分系统关闭期间，抽牌不需要消费积分。"
             ]
           },
           {
@@ -522,7 +522,7 @@
             "id": "subscriptions",
             "heading": "Pro subscriptions and payments",
             "paragraphs": [
-              "Pro is displayed at US$9.99per month; the Dodo Payments checkout shows the applicable price, currency and taxes before confirmation. A live subscription renews automatically unless canceled. Manage or cancel renewal through the billing/customer portal accessible from your profile, or contact us if you cannot access it. Cancellation normally stops the next renewal while access continues until the recorded paid period ends; the subscription status and checkout terms govern. Refund requests are handled through the payment provider, subject to its actual policy and applicable law; no unconditional refund is promised. Test-mode checkout is for testing, not a live purchase. Credits are not required for draws while the credits system is disabled."
+              "Pro is displayed at US$9.99per month; the Stripe checkout shows the applicable price, currency and taxes before confirmation. A live subscription renews automatically unless canceled. Manage or cancel renewal through the billing/customer portal accessible from your profile, or contact us if you cannot access it. Cancellation normally stops the next renewal while access continues until the recorded paid period ends; the subscription status and checkout terms govern. Refund requests are handled through the payment provider, subject to its actual policy and applicable law; no unconditional refund is promised. Test-mode checkout is for testing, not a live purchase. Credits are not required for draws while the credits system is disabled."
             ]
           },
           {
@@ -577,7 +577,7 @@
             "id": "subscriptions",
             "heading": "Proサブスクリプションと支払い",
             "paragraphs": [
-              "Proの表示価格は月額US$9.99です。確定前に、Dodo Paymentsの決済画面で適用される価格、通貨、税金が表示されます。本番のサブスクリプションは、解約するまで自動更新されます。プロフィールからアクセスできる請求・顧客ポータルで、更新の管理や停止を行ってください。アクセスできない場合は、お問い合わせください。通常、解約により次回の更新が停止し、記録されている支払済み期間が終了するまで利用権が継続しますが、サブスクリプションの状態と決済時の条件が適用されます。返金の依頼は決済事業者を通じ、その実際の方針と適用法に従って処理されます。無条件の返金は約束しません。テストモードの決済は試験用であり、本番の購入ではありません。クレジットシステムが無効の間は、カードを引くためにクレジットを消費する必要はありません。"
+              "Proの表示価格は月額US$9.99です。確定前に、Stripeの決済画面で適用される価格、通貨、税金が表示されます。本番のサブスクリプションは、解約するまで自動更新されます。プロフィールからアクセスできる請求・顧客ポータルで、更新の管理や停止を行ってください。アクセスできない場合は、お問い合わせください。通常、解約により次回の更新が停止し、記録されている支払済み期間が終了するまで利用権が継続しますが、サブスクリプションの状態と決済時の条件が適用されます。返金の依頼は決済事業者を通じ、その実際の方針と適用法に従って処理されます。無条件の返金は約束しません。テストモードの決済は試験用であり、本番の購入ではありません。クレジットシステムが無効の間は、カードを引くためにクレジットを消費する必要はありません。"
             ]
           },
           {
@@ -632,7 +632,7 @@
             "id": "subscriptions",
             "heading": "Pro 구독과 결제",
             "paragraphs": [
-              "Pro 표시 가격은 월 미화 US$9.99이며, 확정 전에 Dodo Payments 결제 화면에 적용 가격, 통화, 세금이 표시됩니다. 실제 구독은 취소할 때까지 자동 갱신됩니다. 프로필에서 연결되는 청구·고객 포털에서 갱신을 관리하거나 취소할 수 있으며, 접근할 수 없으면 연락해 주세요. 일반적으로 취소하면 다음 갱신이 중단되고 기록된 유료 이용 기간이 끝날 때까지 이용 권한이 유지되지만, 구독 상태와 결제 조건이 적용됩니다. 환불 요청은 결제 제공업체를 통해 해당 업체의 실제 정책과 적용 법률에 따라 처리되며 무조건적인 환불을 약속하지 않습니다. 테스트 모드 결제는 시험용이며 실제 구매가 아닙니다. 크레딧 시스템이 비활성화된 동안에는 카드 뽑기에 크레딧이 필요하지 않습니다."
+              "Pro 표시 가격은 월 미화 US$9.99이며, 확정 전에 Stripe 결제 화면에 적용 가격, 통화, 세금이 표시됩니다. 실제 구독은 취소할 때까지 자동 갱신됩니다. 프로필에서 연결되는 청구·고객 포털에서 갱신을 관리하거나 취소할 수 있으며, 접근할 수 없으면 연락해 주세요. 일반적으로 취소하면 다음 갱신이 중단되고 기록된 유료 이용 기간이 끝날 때까지 이용 권한이 유지되지만, 구독 상태와 결제 조건이 적용됩니다. 환불 요청은 결제 제공업체를 통해 해당 업체의 실제 정책과 적용 법률에 따라 처리되며 무조건적인 환불을 약속하지 않습니다. 테스트 모드 결제는 시험용이며 실제 구매가 아닙니다. 크레딧 시스템이 비활성화된 동안에는 카드 뽑기에 크레딧이 필요하지 않습니다."
             ]
           },
           {
@@ -687,7 +687,7 @@
             "id": "subscriptions",
             "heading": "Suscripciones Pro y pagos",
             "paragraphs": [
-              "Pro se anuncia a US$9.99dólares estadounidenses al mes; la página de pago de Dodo Payments muestra el precio, la moneda y los impuestos aplicables antes de la confirmación. Una suscripción real se renueva automáticamente hasta que se cancele. Puedes gestionar o cancelar la renovación desde el portal de facturación o del cliente accesible en tu perfil, o contactarnos si no puedes acceder a él. Normalmente, la cancelación detiene la siguiente renovación y el acceso continúa hasta que termina el período pagado registrado; rigen el estado de la suscripción y las condiciones de contratación de la página de pago. Las solicitudes de reembolso se tramitan a través del proveedor de pagos, conforme a su política efectiva y a la legislación aplicable; no se promete un reembolso incondicional. El pago en modo de prueba sirve para hacer pruebas y no constituye una compra real. No se necesitan créditos para las tiradas mientras el sistema de créditos esté desactivado."
+              "Pro se anuncia a US$9.99dólares estadounidenses al mes; la página de pago de Stripe muestra el precio, la moneda y los impuestos aplicables antes de la confirmación. Una suscripción real se renueva automáticamente hasta que se cancele. Puedes gestionar o cancelar la renovación desde el portal de facturación o del cliente accesible en tu perfil, o contactarnos si no puedes acceder a él. Normalmente, la cancelación detiene la siguiente renovación y el acceso continúa hasta que termina el período pagado registrado; rigen el estado de la suscripción y las condiciones de contratación de la página de pago. Las solicitudes de reembolso se tramitan a través del proveedor de pagos, conforme a su política efectiva y a la legislación aplicable; no se promete un reembolso incondicional. El pago en modo de prueba sirve para hacer pruebas y no constituye una compra real. No se necesitan créditos para las tiradas mientras el sistema de créditos esté desactivado."
             ]
           },
           {
@@ -742,7 +742,7 @@
             "id": "subscriptions",
             "heading": "Abonnements Pro et paiements",
             "paragraphs": [
-              "Pro est affiché à US$9.99dollars américains par mois ; la page de paiement Dodo Payments indique le prix, la devise et les taxes applicables avant confirmation. Un abonnement réel se renouvelle automatiquement tant qu’il n’est pas résilié. Vous pouvez gérer ou annuler le renouvellement depuis le portail de facturation ou le portail client accessible dans votre profil, ou nous contacter si vous n’y avez pas accès. La résiliation arrête normalement le prochain renouvellement, tandis que l’accès se poursuit jusqu’à la fin de la période payée enregistrée ; l’état de l’abonnement et les conditions de la page de paiement font foi. Les demandes de remboursement sont traitées par l’intermédiaire du prestataire de paiement, selon sa politique effective et le droit applicable ; aucun remboursement inconditionnel n’est promis. Le paiement en mode test sert aux essais et ne constitue pas un achat réel. Les tirages ne nécessitent pas de crédits tant que le système de crédits est désactivé."
+              "Pro est affiché à US$9.99dollars américains par mois ; la page de paiement Stripe indique le prix, la devise et les taxes applicables avant confirmation. Un abonnement réel se renouvelle automatiquement tant qu’il n’est pas résilié. Vous pouvez gérer ou annuler le renouvellement depuis le portail de facturation ou le portail client accessible dans votre profil, ou nous contacter si vous n’y avez pas accès. La résiliation arrête normalement le prochain renouvellement, tandis que l’accès se poursuit jusqu’à la fin de la période payée enregistrée ; l’état de l’abonnement et les conditions de la page de paiement font foi. Les demandes de remboursement sont traitées par l’intermédiaire du prestataire de paiement, selon sa politique effective et le droit applicable ; aucun remboursement inconditionnel n’est promis. Le paiement en mode test sert aux essais et ne constitue pas un achat réel. Les tirages ne nécessitent pas de crédits tant que le système de crédits est désactivé."
             ]
           },
           {
@@ -797,7 +797,7 @@
             "id": "subscriptions",
             "heading": "Pro-Abonnements und Zahlungen",
             "paragraphs": [
-              "Pro wird mit US$9.99US-Dollar pro Monat ausgewiesen. Die Zahlungsseite von Dodo Payments zeigt vor der Bestätigung den geltenden Preis, die Währung und die Steuern an. Ein echtes Abonnement verlängert sich automatisch, sofern es nicht gekündigt wird. Die Verlängerung kannst du über das in deinem Profil erreichbare Abrechnungs- oder Kundenportal verwalten oder kündigen. Kontaktiere uns, wenn du darauf nicht zugreifen kannst. Eine Kündigung verhindert normalerweise die nächste Verlängerung; der Zugang bleibt bis zum Ende des erfassten bezahlten Zeitraums bestehen. Maßgeblich sind der Abonnementstatus und die Bedingungen beim Zahlungsabschluss. Erstattungsanträge werden über den Zahlungsanbieter nach dessen tatsächlich geltenden Richtlinien und dem anwendbaren Recht bearbeitet. Eine bedingungslose Erstattung wird nicht zugesichert. Zahlungen im Testmodus dienen nur Tests und sind keine echten Käufe. Solange das Credits-System deaktiviert ist, werden für Ziehungen keine Credits benötigt."
+              "Pro wird mit US$9.99US-Dollar pro Monat ausgewiesen. Die Zahlungsseite von Stripe zeigt vor der Bestätigung den geltenden Preis, die Währung und die Steuern an. Ein echtes Abonnement verlängert sich automatisch, sofern es nicht gekündigt wird. Die Verlängerung kannst du über das in deinem Profil erreichbare Abrechnungs- oder Kundenportal verwalten oder kündigen. Kontaktiere uns, wenn du darauf nicht zugreifen kannst. Eine Kündigung verhindert normalerweise die nächste Verlängerung; der Zugang bleibt bis zum Ende des erfassten bezahlten Zeitraums bestehen. Maßgeblich sind der Abonnementstatus und die Bedingungen beim Zahlungsabschluss. Erstattungsanträge werden über den Zahlungsanbieter nach dessen tatsächlich geltenden Richtlinien und dem anwendbaren Recht bearbeitet. Eine bedingungslose Erstattung wird nicht zugesichert. Zahlungen im Testmodus dienen nur Tests und sind keine echten Käufe. Solange das Credits-System deaktiviert ist, werden für Ziehungen keine Credits benötigt."
             ]
           },
           {

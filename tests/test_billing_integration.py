@@ -87,24 +87,31 @@ async def test_atomic_allowance_success_failure_and_reset(monkeypatch, feature, 
 
 @pytest.mark.asyncio
 async def test_concurrent_webhook_is_idempotent(monkeypatch):
+    import hashlib
+    import hmac
     import json
-    from standardwebhooks import Webhook
+    import time
     from sqlalchemy import select, func
     from app.models import WebhookEvent
     from app.routers.billing import webhook
-    secret = "whsec_" + "dGVzdC1zZWNyZXQ"
-    monkeypatch.setattr(settings, "DODO_ENVIRONMENT", "test_mode")
-    monkeypatch.setattr(settings, "DODO_WEBHOOK_SECRET", secret)
+    secret = "whsec_" + "c3RyaXBlLXRlc3Qtc2VjcmV0"
+    monkeypatch.setattr(settings, "STRIPE_WEBHOOK_SECRET", secret)
     engine = create_async_engine(URL)
     sessions = async_sessionmaker(engine, expire_on_commit=False)
     async with engine.begin() as c:
         await c.run_sync(Base.metadata.create_all)
-    uid, event_id = uuid.uuid4(), str(uuid.uuid4())
+    uid, event_id = uuid.uuid4(), f"evt_{uuid.uuid4().hex}"
     async with sessions.begin() as db:
         db.add(User(id=uid, email=f"{uid}@example.test", name="Webhook", plan="free"))
-    body = json.dumps({"type":"subscription.active","data":{"subscription_id":str(uuid.uuid4()),"metadata":{"user_id":str(uid)},"next_billing_date":(datetime.now(timezone.utc)+timedelta(days=30)).isoformat()}}).encode()
-    stamp = datetime.now(timezone.utc)
-    headers = {"webhook-id":event_id,"webhook-timestamp":str(int(stamp.timestamp())),"webhook-signature":Webhook(secret).sign(event_id,stamp,body)}
+    body = json.dumps({"id": event_id, "type": "checkout.session.completed",
+                       "data": {"object": {"id": "cs_test", "object": "checkout.session",
+                                           "client_reference_id": str(uid),
+                                           "customer": "cus_test", "subscription": f"sub_{uuid.uuid4().hex}",
+                                           "payment_status": "paid",
+                                           "metadata": {"user_id": str(uid)}}}}).encode()
+    timestamp = int(time.time())
+    signature = hmac.new(secret.encode(), f"{timestamp}.".encode() + body, hashlib.sha256).hexdigest()
+    headers = {"stripe-signature": f"t={timestamp},v1={signature}"}
     class Request:
         def __init__(self):
             self.headers = headers
@@ -112,11 +119,11 @@ async def test_concurrent_webhook_is_idempotent(monkeypatch):
             return body
     async def deliver():
         async with sessions.begin() as db:
-            return await webhook(Request(),db)
+            return await webhook(Request(), db)
     results = await asyncio.gather(*(deliver() for _ in range(8)))
     assert sum(not r.get("duplicate") for r in results) == 1
     async with sessions() as db:
-        assert (await db.execute(select(func.count(WebhookEvent.webhook_id)).where(WebhookEvent.webhook_id==event_id))).scalar_one() == 1
-        user = await db.get(User,uid)
-        assert await user_is_pro(db,user)
+        assert (await db.execute(select(func.count(WebhookEvent.webhook_id)).where(WebhookEvent.webhook_id == f"stripe:{event_id}"))).scalar_one() == 1
+        user = await db.get(User, uid)
+        assert await user_is_pro(db, user)
     await engine.dispose()
