@@ -139,6 +139,8 @@ async def checkout(
             _stripe().checkout.Session.create,
             mode="subscription",
             allowed_payment_method_types=["card"],
+            # USD only: pricing page quotes USD 9.99; never auto-convert.
+            adaptive_pricing={"enabled": False},
             line_items=[{"price": settings.STRIPE_PRICE_ID, "quantity": 1}],
             client_reference_id=str(user.id),
             customer_email=user.email,
