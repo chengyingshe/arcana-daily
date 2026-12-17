@@ -138,7 +138,7 @@ async def checkout(
         session = await asyncio.to_thread(
             _stripe().checkout.Session.create,
             mode="subscription",
-            payment_method_types=["card"],
+            allowed_payment_method_types=["card"],
             line_items=[{"price": settings.STRIPE_PRICE_ID, "quantity": 1}],
             client_reference_id=str(user.id),
             customer_email=user.email,

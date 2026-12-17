@@ -184,7 +184,7 @@ async def test_stripe_checkout_session_parameters(monkeypatch):
     assert response == {"checkout_url": "https://checkout.stripe.test/session"}
     params = calls["create"]
     assert params["mode"] == "subscription"
-    assert params["payment_method_types"] == ["card"]
+    assert params["allowed_payment_method_types"] == ["card"]
     assert params["line_items"] == [{"price": "price_test_pro", "quantity": 1}]
     assert params["client_reference_id"] == str(user.id)
     assert params["metadata"] == {"user_id": str(user.id)}
@@ -385,8 +385,8 @@ async def test_checkout_request_shape_via_sdk_transport(stripe_transport):
     params = dict(parse_qsl(post_data))
     assert params["mode"] == "subscription"
     # Card only: no Alipay/WeChat Pay may ever appear for this product.
-    assert params["payment_method_types[0]"] == "card"
-    assert "payment_method_types[1]" not in params
+    assert params["allowed_payment_method_types[0]"] == "card"
+    assert "allowed_payment_method_types[1]" not in params
     assert params["line_items[0][price]"] == "price_test_pro"
     assert params["line_items[0][quantity]"] == "1"
     assert params["client_reference_id"] == str(user.id)

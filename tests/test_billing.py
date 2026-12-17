@@ -162,7 +162,7 @@ async def test_checkout_success(monkeypatch):
 
     def create(**kwargs):
         assert kwargs["metadata"]["user_id"] == str(user.id)
-        assert kwargs["payment_method_types"] == ["card"]
+        assert kwargs["allowed_payment_method_types"] == ["card"]
         return SimpleNamespace(url="https://checkout.test/session")
 
     fake_stripe(monkeypatch, create=create)
