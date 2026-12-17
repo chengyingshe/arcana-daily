@@ -184,7 +184,7 @@ async def test_stripe_checkout_session_parameters(monkeypatch):
     assert response == {"checkout_url": "https://checkout.stripe.test/session"}
     params = calls["create"]
     assert params["mode"] == "subscription"
-    assert params["allowed_payment_method_types"] == ["card"]
+    assert params["allowed_payment_method_types"] == ["card", "link"]
     assert params["adaptive_pricing"] == {"enabled": False}
     assert params["line_items"] == [{"price": "price_test_pro", "quantity": 1}]
     assert params["client_reference_id"] == str(user.id)
@@ -244,6 +244,63 @@ async def test_stripe_webhook_checkout_completed_activates_pro():
     db.event = event
     duplicate = await billing.webhook(signed_stripe_request(payload), db)
     assert duplicate == {"ok": True, "duplicate": True}
+
+
+@pytest.mark.asyncio
+async def test_stripe_webhook_completed_unpaid_does_not_grant_pro():
+    user = make_user()
+    db = FakeDB(user=user)
+    payload = {"id": "evt_unpaid", "type": "checkout.session.completed",
+               "data": {"object": {
+                   "id": "cs_unpaid", "object": "checkout.session",
+                   "client_reference_id": str(user.id),
+                   "customer": "cus_123", "subscription": "sub_123",
+                   "payment_status": "unpaid",
+                   "metadata": {"user_id": str(user.id)},
+               }}}
+    response = await billing.webhook(signed_stripe_request(payload), db)
+    assert response == {"ok": True}
+    assert db.subscription is None
+    assert user.plan == "free"
+
+
+@pytest.mark.asyncio
+async def test_stripe_webhook_async_payment_succeeded_activates_pro():
+    user = make_user()
+    db = FakeDB(user=user)
+    payload = {"id": "evt_async_ok",
+               "type": "checkout.session.async_payment_succeeded",
+               "data": {"object": {
+                   "id": "cs_async", "object": "checkout.session",
+                   "client_reference_id": str(user.id),
+                   "customer": "cus_123", "subscription": "sub_123",
+                   "payment_status": "paid",
+                   "metadata": {"user_id": str(user.id)},
+               }}}
+    response = await billing.webhook(signed_stripe_request(payload), db)
+    assert response == {"ok": True}
+    assert db.subscription.status == "active"
+    assert db.subscription.stripe_subscription_id == "sub_123"
+    assert user.plan == "pro"
+
+
+@pytest.mark.asyncio
+async def test_stripe_webhook_async_payment_failed_does_not_grant_pro():
+    user = make_user()
+    db = FakeDB(user=user)
+    payload = {"id": "evt_async_fail",
+               "type": "checkout.session.async_payment_failed",
+               "data": {"object": {
+                   "id": "cs_async", "object": "checkout.session",
+                   "client_reference_id": str(user.id),
+                   "customer": "cus_123", "subscription": "sub_123",
+                   "payment_status": "unpaid",
+                   "metadata": {"user_id": str(user.id)},
+               }}}
+    response = await billing.webhook(signed_stripe_request(payload), db)
+    assert response == {"ok": True}
+    assert db.subscription.status == "past_due"
+    assert user.plan == "free"
 
 
 @pytest.mark.asyncio
@@ -387,8 +444,8 @@ async def test_checkout_request_shape_via_sdk_transport(stripe_transport):
     assert params["mode"] == "subscription"
     # Card only: no Alipay/WeChat Pay may ever appear for this product.
     assert params["allowed_payment_method_types[0]"] == "card"
+    assert params["allowed_payment_method_types[1]"] == "link"
     assert params["adaptive_pricing[enabled]"] == "false"
-    assert "allowed_payment_method_types[1]" not in params
     assert params["line_items[0][price]"] == "price_test_pro"
     assert params["line_items[0][quantity]"] == "1"
     assert params["client_reference_id"] == str(user.id)

@@ -133,12 +133,16 @@ async def checkout(
     if await user_is_pro(db, user):
         raise HTTPException(409, "already_pro")
     try:
-        # Card only: Alipay/WeChat Pay terms prohibit tarot/fortune-telling
-        # services, so those methods must never be enabled for this product.
+        # Card + Link (user decision 2026-12-17: keep the Bank option).
+        # The hosted page Bank option is Instant Bank Payments via Link
+        # (US bank account through Link), so link is listed explicitly
+        # instead of relying on account-level payment method settings.
+        # Alipay/WeChat Pay terms prohibit tarot/fortune-telling services,
+        # so those methods must never be enabled for this product.
         session = await asyncio.to_thread(
             _stripe().checkout.Session.create,
             mode="subscription",
-            allowed_payment_method_types=["card"],
+            allowed_payment_method_types=["card", "link"],
             # USD only: pricing page quotes USD 9.99; never auto-convert.
             adaptive_pricing={"enabled": False},
             line_items=[{"price": settings.STRIPE_PRICE_ID, "quantity": 1}],
@@ -317,7 +321,10 @@ async def webhook(request: Request, db: Annotated[AsyncSession, Depends(get_db)]
             subscription.stripe_customer_id = customer_id
         return subscription
 
-    if user and event_type == "checkout.session.completed":
+    if user and event_type in {"checkout.session.completed",
+                                "checkout.session.async_payment_succeeded"}:
+        # Delayed bank payments complete the session unpaid first; only
+        # grant Pro once payment actually succeeded.
         if obj.get("payment_status") in {"paid", "no_payment_required"}:
             sub = ensure_subscription()
             if isinstance(obj.get("subscription"), str):
@@ -325,6 +332,16 @@ async def webhook(request: Request, db: Annotated[AsyncSession, Depends(get_db)]
             sub.status = "active"
             sub.cancel_at_period_end = False
             await sync_user_plan(db, user, sub)
+    elif user and event_type == "checkout.session.async_payment_failed":
+        # Delayed payment failed: never grant Pro from this event. Move a
+        # not-yet-active subscription to past_due so plan syncs to free;
+        # an already-active subscription is left to invoice events.
+        sub = ensure_subscription()
+        if isinstance(obj.get("subscription"), str):
+            sub.stripe_subscription_id = obj["subscription"]
+        if sub.status in {"pending", "past_due"}:
+            sub.status = "past_due"
+        await sync_user_plan(db, user, sub)
     elif user and event_type in {"customer.subscription.updated", "customer.subscription.deleted"}:
         sub = ensure_subscription()
         if isinstance(obj.get("id"), str):
