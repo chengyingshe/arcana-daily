@@ -4,6 +4,8 @@ AI tarot web app for entertainment and self-reflection: deterministic daily card
 
 Live demo: https://tarot.maxime-she.site
 
+[中文说明](README.zh-CN.md)
+
 No real payments are accepted in the demo deployment. Readings are not predictions or professional advice. 18+.
 
 ## Tech stack
