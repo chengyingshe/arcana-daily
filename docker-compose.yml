@@ -7,12 +7,12 @@ services:
       POSTGRES_DB: tarot
       POSTGRES_USER: tarot
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
-    volumes: [/data/disk/projects/tarot-prod/postgres:/var/lib/postgresql/data]
+    volumes: [./volumes/postgres:/var/lib/postgresql/data]
     healthcheck: {test: [CMD-SHELL, "pg_isready -U tarot -d tarot"], interval: 5s, timeout: 5s, retries: 20}
   redis:
     image: redis:7-alpine
     restart: unless-stopped
-    volumes: [/data/disk/projects/tarot-prod/redis:/data]
+    volumes: [./volumes/redis:/data]
     healthcheck: {test: [CMD, redis-cli, ping], interval: 5s, timeout: 3s, retries: 20}
   tarot:
     build: .
@@ -25,7 +25,7 @@ services:
     depends_on:
       postgres: {condition: service_healthy}
       redis: {condition: service_healthy}
-    volumes: [/data/disk/projects/tarot-prod/app:/data]
+    volumes: [./volumes/app:/data]
     labels:
       - traefik.enable=true
       - traefik.docker.network=traefik-net
